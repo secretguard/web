@@ -500,6 +500,10 @@
               <span class="sg-drop-item-title">Splunk SOC Guide</span>
               <span class="sg-drop-item-desc">Hands-on Splunk guide for security operations</span>
             </a>
+            <a href="/forensics-lab/" class="sg-drop-item" role="menuitem" data-sg-nav="forensics">
+              <span class="sg-drop-item-title">Digital Forensics Case</span>
+              <span class="sg-drop-item-desc">Free evidence pack, 22 labs and a data leak to solve</span>
+            </a>
             <a href="https://labs.sarathg.me" class="sg-drop-item sg-all" role="menuitem" data-sg-nav="alllabs" target="_blank" rel="noopener">
               <span class="sg-drop-item-title">All Labs →</span>
               <span class="sg-drop-item-desc">Full lab directory · labs.sarathg.me</span>
@@ -680,6 +684,10 @@
             Splunk SOC Guide
             <span class="sg-sub-label">Hands-on Splunk guide for security operations</span>
           </a>
+          <a href="/forensics-lab/" onclick="SG.toggleMobile()" data-sg-nav="forensics">
+            Digital Forensics Case
+            <span class="sg-sub-label">Free evidence pack, 22 labs and a data leak to solve</span>
+          </a>
           <a href="https://labs.sarathg.me" onclick="SG.toggleMobile()" data-sg-nav="alllabs" target="_blank" rel="noopener" style="color:#ef4444;">
             All Labs →
             <span class="sg-sub-label">Full lab directory · labs.sarathg.me</span>
@@ -807,7 +815,7 @@
 
     // Light the dropdown button that owns the current page
     const isLearn = isGuide || isBlog || path === '/gethired' || path === '/gethired.html' || path === '/dare' || path === '/dare.html';
-    const isLabPage = isLabs || ['/pivoting', '/pandora', '/soc_splunk'].some(x => path === x || path === x + '.html');
+    const isLabPage = isLabs || path.startsWith('/forensics-lab') || ['/pivoting', '/pandora', '/soc_splunk'].some(x => path === x || path === x + '.html');
     const lit = { 'sg-services-dd': isServices, 'sg-labs-dd': isLabPage, 'sg-learn-dd': isLearn };
     Object.keys(lit).forEach(id => {
       const btn = document.querySelector('#' + id + ' .sg-dropdown-btn');

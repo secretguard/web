@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ML4GP9590F');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Digital Forensics Lab: Solve a Data Leak Case | Sarath G</title>
+<meta name="description" content="Solve a fictional data-leak case with a free evidence pack: USB image, pcap, emails, logs, phone and memory. 22 hands-on labs, 17 flags, free tools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sarathg.me/forensics-lab/">
+<meta name="author" content="Sarath G">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Free Digital Forensics Lab: Solve a Data Leak Case",
+      "description": "A free digital forensics case file with a downloadable evidence pack (USB image, network capture, emails, logs, phone databases, memory image), 22 labs, 17 flags and a report template. The company, people and data are fictional.",
+      "image": "https://sarathg.me/assets/og/forensics-lab.png",
+      "url": "https://sarathg.me/forensics-lab/",
+      "mainEntityOfPage": "https://sarathg.me/forensics-lab/",
+      "datePublished": "2026-11-26",
+      "dateModified": "2026-11-26",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Case study",
+      "author": { "@id": "https://sarathg.me/#sarath" },
+      "publisher": { "@id": "https://sarathg.me/#org" },
+      "about": [
+        { "@type": "Thing", "name": "Digital forensics" },
+        { "@type": "Thing", "name": "Incident response" },
+        { "@type": "Thing", "name": "Disk forensics" },
+        { "@type": "Thing", "name": "Network forensics" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sarathg.me/#sarath",
+      "name": "Sarath G",
+      "jobTitle": "Application Security Consultant & International Cybersecurity Trainer",
+      "url": "https://sarathg.me/",
+      "sameAs": [
+        "https://www.linkedin.com/in/sarathcybersec/",
+        "https://github.com/secretguard",
+        "https://sarathg.medium.com/",
+        "https://youtube.com/@i_sarathg",
+        "https://www.instagram.com/i.sarathg/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sarathg.me/#org",
+      "name": "Sarath G",
+      "url": "https://sarathg.me/",
+      "logo": "https://sarathg.me/assets/og-image.jpg",
+      "founder": { "@id": "https://sarathg.me/#sarath" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sarathg.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Digital Forensics Lab", "item": "https://sarathg.me/forensics-lab/" }
+      ]
+    }
+  ]
+}
+</script>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Free Digital Forensics Lab: Solve a Data Leak Case | Sarath G" />
+<meta property="og:description" content="Solve a fictional data-leak case with a free evidence pack: USB image, pcap, emails, logs, phone and memory. 22 hands-on labs, 17 flags, free tools." />
+<meta property="og:url" content="https://sarathg.me/forensics-lab/" />
+<meta property="og:image" content="https://sarathg.me/assets/og/forensics-lab.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Digital Forensics Lab: the Solvanta data leak case | Sarath G" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free Digital Forensics Lab: Solve a Data Leak Case | Sarath G" />
+<meta name="twitter:description" content="A free evidence pack and 22 labs: USB image, pcap, emails, logs, phone and memory from a fictional data leak." />
+<meta name="twitter:image" content="https://sarathg.me/assets/og/forensics-lab.png" />
+<link rel="stylesheet" href="/assets/fonts/gf/fraunces-ibm-plex-mono-plus-jakarta-sans-7a6348.css">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --bg:#17191e; --surface:#1d2027; --surface2:#22262e;
+  --border:#2c3038; --hair:#262a31;
+  --text:#e7e9ee; --text2:#a5abb6; --text3:#727884;
+  --accent:#e2685f; --accent-soft:rgba(226,104,95,.13); --accent-line:rgba(226,104,95,.4);
+  --code-bg:#121419; --code-text:#d3d8e0; --code-dim:#6a7280; --code-accent:#e2857c;
+  --mono:'IBM Plex Mono',monospace; --serif:'Fraunces',serif; --sans:'Plus Jakarta Sans',sans-serif;
+  --measure:70ch;
+}
+html { scroll-behavior:smooth; }
+body { font-family:var(--sans); background:var(--bg); color:var(--text); line-height:1.72; font-size:16.5px; -webkit-font-smoothing:antialiased; }
+::selection { background:var(--accent-soft); }
+* { scrollbar-color:var(--border) transparent; }
+
+.wrap { max-width:820px; margin:0 auto; padding:0 28px; }
+
+/* HERO */
+.hero { padding:88px 0 44px; border-bottom:1px solid var(--hair); }
+.hero .lede { font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; color:var(--accent); margin-bottom:26px; }
+h1 { font-family:var(--serif); font-size:clamp(36px,5.4vw,54px); font-weight:600; line-height:1.1; letter-spacing:-.02em; margin-bottom:22px; }
+.hero-desc { font-size:18px; color:var(--text2); max-width:60ch; line-height:1.66; }
+.hero-xref { margin-top:20px; font-size:15px; color:var(--text2); max-width:60ch; }
+.hero-meta { margin-top:26px; font-size:14.5px; color:var(--text3); display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; }
+.hero-meta b { color:var(--text); font-weight:600; }
+.hero-meta .sep { color:var(--border); }
+
+/* STICKY CONTENTS NAV */
+.toc { position:sticky; top:64px; z-index:150; background:rgba(23,25,30,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--hair); }
+.toc-inner { max-width:820px; margin:0 auto; padding:0 28px; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+.toc-inner::-webkit-scrollbar { display:none; }
+.toc a { font-size:12.5px; font-weight:500; color:var(--text3); padding:13px 11px; white-space:nowrap; text-decoration:none; border-bottom:2px solid transparent; transition:color .15s,border-color .15s; }
+.toc a:hover { color:var(--text2); }
+.toc a.on { color:var(--text); border-bottom-color:var(--accent); }
+
+/* SECTIONS */
+main { padding-bottom:96px; }
+.sec { padding:52px 0; border-bottom:1px solid var(--hair); scroll-margin-top:112px; }
+.sec:last-of-type { border-bottom:none; }
+.sec-h { display:flex; align-items:baseline; gap:14px; margin-bottom:8px; }
+.sec-h .n { font-family:var(--mono); font-size:13px; font-weight:500; color:var(--text3); }
+h2 { font-family:var(--serif); font-size:29px; font-weight:600; letter-spacing:-.015em; line-height:1.2; }
+h3 { font-family:var(--serif); font-size:20px; font-weight:600; letter-spacing:-.01em; margin:30px 0 10px; }
+.sec > p, .sec > ul, .sec > ol { max-width:var(--measure); }
+p { color:var(--text2); margin-bottom:15px; font-size:16.5px; }
+p strong { color:var(--text); font-weight:600; }
+a.inl { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-line); }
+a.inl:hover { border-bottom-color:var(--accent); }
+ul, ol { padding-left:20px; color:var(--text2); margin-bottom:16px; }
+li { margin-bottom:8px; padding-left:4px; }
+li::marker { color:var(--text3); }
+.lead-in { font-size:18px; color:var(--text2); }
+
+/* PART LABEL */
+.part { font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--text3); padding:44px 0 0; }
+
+/* SPEC LIST */
+.spec { border:1px solid var(--border); border-radius:12px; margin:26px 0; overflow:hidden; }
+.spec-row { display:grid; grid-template-columns:150px 1fr; gap:18px; padding:15px 22px; border-bottom:1px solid var(--hair); align-items:baseline; }
+.spec-row:last-child { border-bottom:none; }
+.spec-row .k { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); }
+.spec-row .v { font-size:16px; color:var(--text); }
+.spec-row .v .big { font-family:var(--serif); font-size:20px; font-weight:600; color:var(--accent); margin-right:8px; }
+.spec-row .v small { color:var(--text2); font-size:14.5px; }
+
+/* MODULE LIST */
+.mods { list-style:none; padding:0; margin:24px 0; display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
+.mods li { display:grid; grid-template-columns:24px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--hair); margin:0; }
+.mods li .mn { font-family:var(--mono); font-size:12.5px; color:var(--text3); padding-top:1px; }
+.mods li .mt { font-size:15.5px; color:var(--text); font-weight:500; line-height:1.4; }
+.mods li .mt span { display:block; font-size:13.5px; color:var(--text3); font-weight:400; margin-top:2px; }
+
+/* CALLOUT */
+.callout { border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin:22px 0; background:var(--surface); }
+.callout .cl-label { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text3); margin-bottom:8px; }
+.callout p { margin:0; font-size:15.5px; color:var(--text2); }
+.callout p + p { margin-top:8px; }
+.callout.key { border-color:var(--accent-line); }
+.callout.key .cl-label { color:var(--accent); }
+.callout ul { margin:8px 0 0; }
+.callout li { font-size:15px; }
+
+/* H4H PANEL */
+.panel { border:1px solid var(--border); border-radius:14px; padding:28px 26px; margin:24px 0; }
+.panel h3 { margin-top:0; font-size:22px; }
+.panel .figs { display:flex; flex-wrap:wrap; gap:28px 34px; margin-top:22px; padding-top:20px; border-top:1px solid var(--hair); }
+.panel .fig .num { font-family:var(--serif); font-size:25px; font-weight:600; color:var(--accent); line-height:1; }
+.panel .fig .lbl { font-size:13px; color:var(--text3); margin-top:6px; }
+
+/* TABLES */
+.tbl-wrap { overflow-x:auto; margin:22px 0; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th { text-align:left; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.07em; text-transform:uppercase; color:var(--text3); padding:0 18px 10px 0; border-bottom:1px solid var(--border); }
+td { padding:13px 18px 13px 0; border-bottom:1px solid var(--hair); color:var(--text2); vertical-align:top; line-height:1.6; }
+tr:last-child td { border-bottom:none; }
+td:first-child { color:var(--text); font-weight:500; white-space:nowrap; }
+td .mono, th.mono, td.mono { font-family:var(--mono); font-size:13px; color:var(--accent); font-weight:400; }
+
+/* ATTACK ENTRY */
+.atk { padding:22px 0; border-top:1px solid var(--hair); }
+.atk:first-of-type { border-top:none; padding-top:6px; }
+.atk-name { font-size:16.5px; font-weight:600; color:var(--text); display:flex; align-items:baseline; gap:11px; letter-spacing:-.01em; }
+.atk-name::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none; transform:translateY(-2px); }
+.atk-note { font-size:14.5px; color:var(--text2); margin:6px 0 0 17px; max-width:66ch; line-height:1.6; }
+.atk-note code { font-size:12.5px; }
+
+/* CODE (labelled block) + CMD (bare block under an attack) */
+.code { margin:20px 0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--code-bg); }
+.code-top { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-bottom:1px solid rgba(255,255,255,.05); }
+.code-label { font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--code-dim); }
+.cmd { position:relative; margin:12px 0 0 17px; border:1px solid var(--border); border-radius:10px; background:var(--code-bg); }
+.cmd pre { padding:15px 48px 15px 16px; }
+.copy { font-family:var(--mono); font-size:11px; color:var(--code-dim); background:none; border:1px solid transparent; padding:3px 8px; border-radius:6px; cursor:pointer; transition:color .15s,background .15s; }
+.copy:hover { color:var(--code-text); background:rgba(255,255,255,.06); }
+.copy.ok { color:var(--accent); }
+.cmd .copy { position:absolute; top:9px; right:9px; background:rgba(255,255,255,.04); }
+pre { font-family:var(--mono); font-size:13px; line-height:1.9; padding:18px; overflow-x:auto; color:var(--code-text); }
+.cm { color:var(--code-dim); }
+.pr { color:var(--code-accent); }
+code { font-family:var(--mono); font-size:13.5px; background:var(--surface2); color:var(--text); padding:1px 6px; border-radius:5px; }
+
+/* RELATED */
+.related { border-top:1px solid var(--hair); padding:44px 0 8px; }
+.related .rl-label { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--text3); margin-bottom:20px; }
+.related ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:18px 34px; }
+.related li { margin:0; padding:0; }
+.related li a { color:var(--text); font-weight:600; font-size:16px; text-decoration:none; border:none; }
+.related li a:hover { color:var(--accent); }
+.related li span { display:block; color:var(--text3); font-size:14px; margin-top:3px; font-weight:400; }
+.related .foot { margin-top:26px; padding-top:18px; border-top:1px solid var(--hair); font-size:14.5px; color:var(--text3); }
+.related .foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+.related .foot a:hover { text-decoration:underline; }
+
+@media(max-width:680px){
+  .wrap{padding:0 20px;} .toc-inner{padding:0 20px;}
+  .mods{grid-template-columns:1fr;} .related ul{grid-template-columns:1fr;}
+  .spec-row{grid-template-columns:1fr; gap:5px;}
+  h2{font-size:25px;} .hero{padding:64px 0 38px;}
+  .cmd{margin-left:0;} .atk-note{margin-left:17px;}
+}
+</style>
+<style>
+/* forensics-lab additions, on top of the CPENT page stylesheet */
+.hero-actions { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px 14px; align-items:center; }
+.btn { display:inline-block; font-family:var(--sans); font-size:15px; font-weight:600; padding:12px 20px; border-radius:10px; text-decoration:none; border:1px solid var(--accent); background:var(--accent); color:#fff; line-height:1.2; }
+.btn:hover { filter:brightness(1.07); }
+.btn.ghost { background:transparent; color:var(--text); border-color:var(--border); }
+.btn.ghost:hover { border-color:var(--accent-line); color:var(--accent); filter:none; }
+.facts { margin-top:26px; display:flex; flex-wrap:wrap; gap:10px 26px; font-size:14.5px; color:var(--text3); }
+.facts b { color:var(--text); font-family:var(--serif); font-size:20px; font-weight:600; margin-right:5px; }
+.pack { border:1px solid var(--border); border-radius:12px; margin:30px 0 0; overflow:hidden; background:var(--surface); }
+.pack-row { display:grid; grid-template-columns:130px 1fr; gap:16px; padding:12px 20px; border-bottom:1px solid var(--hair); align-items:baseline; font-size:15px; }
+.pack-row:last-child { border-bottom:none; }
+.pack-row .k { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); }
+.pack-row .v { color:var(--text); word-break:break-all; }
+.pack-row .v.hash { font-family:var(--mono); font-size:12.5px; color:var(--text2); }
+
+.labs-tools { display:flex; gap:10px; margin:6px 0 18px; }
+.labs-tools button { font-family:var(--sans); font-size:13px; color:var(--text2); background:none; border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; }
+.labs-tools button:hover { color:var(--text); border-color:var(--accent-line); }
+
+.labs { margin:18px 0 6px; }
+details.lab, details.ref { border:1px solid var(--border); border-radius:12px; margin:0 0 12px; background:var(--surface); scroll-margin-top:118px; }
+details.lab > summary, details.ref > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:12px; padding:15px 20px; }
+details.lab > summary::-webkit-details-marker, details.ref > summary::-webkit-details-marker { display:none; }
+details.lab > summary::after, details.ref > summary::after { content:'+'; margin-left:auto; font-family:var(--mono); color:var(--text3); font-size:18px; line-height:1; }
+details[open].lab > summary::after, details[open].ref > summary::after { content:'\2212'; }
+details.lab > summary:hover .lab-t, details.ref > summary:hover { color:var(--accent); }
+details.lab > summary:focus-visible, details.ref > summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:10px; }
+.lab-n { font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); white-space:nowrap; }
+.lab-t { font-family:var(--serif); font-size:18px; font-weight:600; letter-spacing:-.01em; color:var(--text); }
+.lab-flag { font-family:var(--mono); font-size:11px; color:var(--accent); border:1px solid var(--accent-line); border-radius:999px; padding:2px 9px; white-space:nowrap; }
+.lab-flag.soft { color:var(--text3); border-color:var(--border); }
+.lab-body { padding:2px 22px 18px; border-top:1px solid var(--hair); }
+.lab-body > *:first-child { margin-top:16px; }
+.lab-meta { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:14px; color:var(--text2); margin-bottom:14px; }
+.lab-meta b { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); margin-right:6px; font-weight:500; }
+.lab-body p { font-size:16px; }
+.lab-body p strong { color:var(--text); }
+.lab-body ol, .lab-body ul { max-width:none; }
+.hint { border:1px dashed var(--border); border-radius:10px; padding:11px 15px; background:var(--surface2); font-size:15px; }
+.hint strong { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-right:8px; }
+
+/* readability: goal, numbered steps and the questions box */
+.goal { color:var(--text) !important; background:var(--surface2); border-radius:10px; padding:12px 16px; font-size:16.5px !important; }
+.goal strong { font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) !important; margin-right:10px; }
+.sec ol:not(.qs) { list-style:none; counter-reset:step; padding-left:0; }
+.sec ol:not(.qs) > li { counter-increment:step; position:relative; padding-left:40px; color:var(--text); margin-bottom:12px; line-height:1.65; }
+.sec ol:not(.qs) > li::before { content:counter(step); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; border:1px solid var(--accent-line); color:var(--accent); font-family:var(--mono); font-size:12.5px; display:flex; align-items:center; justify-content:center; }
+.qbox { border:1px solid var(--accent-line); border-left:4px solid var(--accent); border-radius:10px; background:var(--accent-soft); padding:14px 18px 6px; margin:20px 0 16px; }
+.qbox .qlabel { font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+ol.qs { list-style:none; counter-reset:q; padding-left:0; margin:0; }
+ol.qs > li { counter-increment:q; position:relative; padding-left:40px; color:var(--text); font-weight:500; margin-bottom:10px; line-height:1.6; }
+ol.qs > li::before { content:"Q" counter(q); position:absolute; left:0; top:1px; font-family:var(--mono); font-size:12.5px; font-weight:500; color:var(--accent); }
+.lab-meta span { border:1px solid var(--border); border-radius:8px; padding:5px 10px; background:var(--bg); }
+.sec li { color:var(--text); }
+.lab-verify { margin:14px 0 0; padding-top:12px; border-top:1px dashed var(--hair); font-size:14.5px; color:var(--text3); }
+details.ref > summary { font-family:var(--serif); font-size:17px; font-weight:600; color:var(--text); }
+.ref-body { padding:2px 22px 14px; border-top:1px solid var(--hair); }
+.ref-body > *:first-child { margin-top:14px; }
+.sec h3 { scroll-margin-top:118px; }
+.sec .tbl-wrap td:first-child { white-space:normal; }
+.pack .copy { margin-left:8px; }
+@media(max-width:680px){
+  .pack-row { grid-template-columns:1fr; gap:4px; }
+  details.lab > summary { flex-wrap:wrap; gap:4px 10px; padding-right:48px; position:relative; }
+  details.lab > summary::after { position:absolute; right:18px; top:14px; }
+  .lab-body { padding:2px 16px 16px; }
+  .lab-t { font-size:17px; }
+}
+
+</style>
+<style id="sg-theme">
+/* Light theme: navbar.js toggles html.light. Absent = dark (site default). */
+html.light{
+  --bg:#faf9f7; --surface:#ffffff; --surface2:#f1efeb;
+  --border:#e3e0da; --hair:#ece9e3;
+  --text:#1a1c21; --text2:#565d68; --text3:#8b909a;
+  --accent:#c8443c; --accent-soft:rgba(200,68,60,.1); --accent-line:rgba(200,68,60,.35);
+  --code-bg:#1b1e24; --code-text:#d8dce3; --code-dim:#7a828f; --code-accent:#e2857c;
+}
+html.light .toc{background:rgba(250,249,247,.92);}
+html.light code{background:#f1efeb;color:#1a1c21;}
+html.light .copy:hover{background:rgba(255,255,255,.08);}
+html.light .cmd .copy{background:rgba(255,255,255,.06);}
+</style>
+</head>
+<body>
+<script src="/navbar.js" defer></script>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <p class="lede">Digital forensics / free evidence pack</p>
+    <h1>Solve a data leak: a digital forensics case you can work yourself</h1>
+    <p class="hero-desc">A fictional company lost its pricing sheet and client list to a competitor. You get the evidence: a USB image, a network capture, emails, logs, a phone and a memory dump. Work out what happened, how it left, who is most likely responsible, and what you can and cannot prove.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/forensics-lab/solvanta-case-pack-v1.zip" download>Download the evidence pack (1.0 MB)</a>
+      <a class="btn ghost" href="/forensics-lab/verify/">Check a flag</a>
+    </div>
+    <p class="facts"><span><b>22</b>labs</span><span><b>9</b>evidence items</span><span><b>17</b>flags</span><span>Free tools, Windows 10 or 11</span></p>
+    <div class="pack" aria-label="Evidence pack details">
+      <div class="pack-row"><span class="k">File</span><span class="v">solvanta-case-pack-v1.zip</span></div>
+      <div class="pack-row"><span class="k">SHA-256</span><span class="v hash" id="zsha">cbf33ef1b2aab6c6362d39074e77410415a4f1d6b46c369ebe27f11fd1e57a70</span></div>
+      <div class="pack-row"><span class="k">Contents</span><span class="v">36 files: case brief, nine evidence items, helper scripts, hash list</span></div>
+    </div>
+    <p class="hero-meta"><b>Sarath G</b> <span class="sep">/</span> Everything in the case is fictional, including all names, companies, IP addresses and domains <span class="sep">/</span> No real malware</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-inner">
+    <a href="#case" class="on">Case</a>
+    <a href="#setup">Set up</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#usb">USB drive</a>
+    <a href="#hidden">Hidden data</a>
+    <a href="#network">Network</a>
+    <a href="#email-browser">Email &amp; browser</a>
+    <a href="#devices">Devices</a>
+    <a href="#report">Law &amp; report</a>
+    <a href="#reference">Reference</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<div class="labs-tools" aria-label="Lab controls"><button type="button" id="open-all">Expand all labs</button><button type="button" id="close-all">Collapse all labs</button></div>
+
+<section class="sec" id="case"><div class="sec-h"><span class="n">01</span><h2>The case</h2></div>
+<p><strong>CASE-2026-SLV-017.</strong> Solvanta Infotech Pvt Ltd (SLV) sells cybersecurity products and managed
+services to mid-market firms through partners. Head office is in Kasol.</p>
+<p>On 16 October 2026 a key client, Kaveri Freights Ltd, told Solvanta's sales head that a competitor,
+Telvo Corp, had quoted it a Managed SOC price just under Solvanta's own partner price. Only one
+document holds that number: the confidential Q3 partner pricing sheet. The client list may have
+left with it.</p>
+<p>Solvanta has engaged you as an outside forensic examiner. Its IT team sealed a USB drive and a
+phone, and copied two workstations and the server logs under supervision. Your job is to find out
+how it happened, what was taken, how it left the network, who is most likely responsible, and what
+the evidence can and cannot prove.</p>
+<p>Everything in this case is fictional: people, companies, IP addresses, domains and files. Domains
+end in <code>.example</code> and IP addresses are documentation ranges. Do not contact anyone.</p>
+<h3>Who is who</h3><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rakesh Joshi</td>
+<td>CEO. His name was spoofed.</td>
+</tr>
+<tr>
+<td>Meera Rawat</td>
+<td>Finance Manager, PC SLV-WS-042 (192.168.10.42)</td>
+</tr>
+<tr>
+<td>Karan Bisht</td>
+<td>Contract network engineer, PC SLV-WS-077 (192.168.10.77). Owns the USB drive and the phone.</td>
+</tr>
+<tr>
+<td>Vikram Anand</td>
+<td>Head of IT and Security. Your contact.</td>
+</tr>
+<tr>
+<td>Nisha Kapoor</td>
+<td>Legal and Compliance Counsel. Will ask for the legal map.</td>
+</tr>
+<tr>
+<td>Sandeep Rao</td>
+<td>HR Manager. Karan's contract ends 31 Oct 2026.</td>
+</tr>
+<tr>
+<td>Pradeep Nair</td>
+<td>Systems administrator. Uses the shared <code>sysadmin</code> account from 192.168.10.15.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Systems and outside addresses</h3><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLV-FS01, Windows file server</td>
+<td>192.168.10.5</td>
+</tr>
+<tr>
+<td>Mail gateway</td>
+<td>192.168.10.25</td>
+</tr>
+<tr>
+<td>jump01, Linux admin host</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>Public web server</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>External VPS</td>
+<td>198.51.100.77</td>
+</tr>
+<tr>
+<td>Look-alike phishing site</td>
+<td>198.51.100.88</td>
+</tr>
+<tr>
+<td>Telvo Corp FTP server</td>
+<td>203.0.113.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every address in the logs matters. Some are ordinary visitors. Working out which is part of the job.</p>
+<h3>Solvanta&#x27;s data classification</h3><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td>Fine to publish</td>
+<td>Marketing pages, list prices</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>Staff only</td>
+<td>Intranet, the Public share (by design)</td>
+</tr>
+<tr>
+<td>Confidential</td>
+<td>Business harm if leaked</td>
+<td>The Q3 partner pricing sheet. Finance group only, no USB, no external mail.</td>
+</tr>
+<tr>
+<td>Restricted</td>
+<td>Legal or contractual harm</td>
+<td>The client list with contacts, credentials. Named people only, logged, encrypted.</td>
+</tr>
+</tbody>
+</table></div>
+<p>As you go, decide which tier each item belongs to, and whether it was handled that way.</p>
+<h3>The six questions</h3><ol>
+<li>How did the intruder first get access?</li>
+<li>What was taken, from where, how did it move, and which classification tier is each item?</li>
+<li>How was the data hidden and sent out?</li>
+<li>Who is the most likely culprit, and how strong is the link?</li>
+<li>Which laws are engaged (IT Act, BNS, BSA Section 63)?</li>
+<li>What should Solvanta do next?</li>
+</ol>
+<h3>The evidence</h3><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td>USB drive image (FAT32)</td>
+<td>The USB drive</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>Network capture (pcap)</td>
+<td>The network and the logs</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Two emails (.eml)</td>
+<td>Email and browser</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>Browser history database</td>
+<td>Email and browser</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Windows, web server and SSH logs</td>
+<td>The network and the logs</td>
+</tr>
+<tr>
+<td>E06</td>
+<td>Steganography and hidden-data samples</td>
+<td>Hidden in plain sight</td>
+</tr>
+<tr>
+<td>E07</td>
+<td>Phone databases and photos</td>
+<td>Phone, photos, memory, malware</td>
+</tr>
+<tr>
+<td>E08</td>
+<td>Memory simulation (raw)</td>
+<td>Phone, photos, memory, malware</td>
+</tr>
+<tr>
+<td>E09</td>
+<td>Malware triage artifacts (simulated)</td>
+<td>Phone, photos, memory, malware</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ground rules</h3><ol>
+<li>Hash every item before you open it. Work on copies. Never modify the originals.</li>
+<li>Record each item in an evidence register and a chain of custody form.</li>
+<li>Note every finding with: what, where (file, offset, packet or row), when, and how you know.</li>
+<li>Times in the logs are IST (UTC+5:30) unless stated.</li>
+<li>Separate <strong>fact</strong> (what the evidence shows) from <strong>inference</strong> (what you conclude). Say what you could not prove.</li>
+</ol>
+<h3>Before you start: safety and law</h3><ul>
+<li>Everything here is a training scenario. Use these skills only on systems and data you own or have written permission to examine. Unauthorised access is a crime under the IT Act, 2000.</li>
+<li>The pack contains no real malware. Do not run or install anything from it. All analysis is done by reading and viewing files.</li>
+<li>One file (a "dropper" sample in E09) is an encoded command that only prints a message. Your antivirus may still flag it. Read it, do not run it. If you would rather be safe, do the whole case inside a virtual machine.</li>
+</ul>
+<div class="callout key"><p class="cl-label">How flags work</p><p>Seventeen items hidden in the pack look like <code>SLV{something}</code>. Each is proof that you found a
+specific artefact, not part of the story. Found one? Open the verify page, paste it, and it tells
+you whether it is right. Nothing is sent anywhere: your browser compares a hash. There are no
+spoilers on the page. A few answers are plain words, not flags: the lab will say so.</p><p><a class="inl" href="/forensics-lab/verify/">Open the verify page</a></p></div></section>
+<section class="sec" id="setup"><div class="sec-h"><span class="n">02</span><h2>Set up</h2></div><p><strong>You need:</strong> a Windows 10 or 11 laptop, 8 GB RAM (16 GB is better), 10 GB free disk, and
+permission to install software. Most labs also work on Linux or macOS, but the commands here are
+Windows. A virtual machine is the safest choice: snapshot it before you start.</p>
+<h3>Steps</h3>
+<ol>
+<li>Download the evidence pack zip from this page. Check its SHA-256 against the value shown next to the button.</li>
+<li>Unzip it to <code>C:\DF_Lab\pack</code>. Keep a second folder, <code>C:\DF_Lab\work</code>, for your copies. You never edit <code>pack</code>.</li>
+<li>Install the tools. Either run <code>scripts\Setup_Tools.ps1</code> from an administrator PowerShell (it uses winget and carries on if one install fails), or install them by hand from the table.</li>
+<li>Run <code>scripts\Verify_Hashes.ps1</code>. Every line must say OK. If one does not, download the pack again.</li>
+<li>Install FTK Imager and Autopsy by hand (large, free, FTK needs a registration form).</li>
+<li>Test: open Wireshark, HxD, DB Browser for SQLite, 7-Zip, Notepad++ and FTK Imager. Note anything missing now.</li>
+</ol>
+<p>A note on antivirus: do not switch it off and do not add an exclusion for a whole drive. If a
+tool or a sample is flagged, read what it is first. If you still want an exclusion, make it for
+one dedicated folder, on a machine you can afford to rebuild.</p>
+<h3>Tools</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Used for</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FTK Imager (Exterro)</td>
+<td>Imaging, browsing, hashing</td>
+<td>Manual download, free registration</td>
+</tr>
+<tr>
+<td>Autopsy (Basis Technology)</td>
+<td>Case analysis, recovery, timeline</td>
+<td>Manual. Needs 8 GB RAM, 16 GB is better</td>
+</tr>
+<tr>
+<td>Wireshark</td>
+<td>Packet analysis</td>
+<td><code>winget install Wireshark.Wireshark</code></td>
+</tr>
+<tr>
+<td>HxD</td>
+<td>Hex editor</td>
+<td><code>winget install MHNexus.HxD</code></td>
+</tr>
+<tr>
+<td>DB Browser for SQLite</td>
+<td>Browser and phone databases</td>
+<td><code>winget install DBBrowserForSQLite.DBBrowserForSQLite</code></td>
+</tr>
+<tr>
+<td>7-Zip</td>
+<td>Archives</td>
+<td><code>winget install 7zip.7zip</code></td>
+</tr>
+<tr>
+<td>Notepad++</td>
+<td>Text with visible whitespace</td>
+<td><code>winget install Notepad++.Notepad++</code></td>
+</tr>
+<tr>
+<td>ExifTool</td>
+<td>Metadata</td>
+<td><code>winget install OliverBetz.ExifTool</code></td>
+</tr>
+<tr>
+<td>CyberChef (GCHQ)</td>
+<td>Decode and transform. Use an offline copy</td>
+<td>Download the release zip once</td>
+</tr>
+<tr>
+<td>Audacity</td>
+<td>Spectrograms</td>
+<td><code>winget install Audacity.Audacity</code></td>
+</tr>
+<tr>
+<td>Python 3.12 with pillow, numpy, pyzipper</td>
+<td>Lab scripts</td>
+<td><code>winget install Python.Python.3.12</code>, then <code>pip install pillow numpy pyzipper</code></td>
+</tr>
+<tr>
+<td>Sysinternals Suite</td>
+<td>strings, Autoruns, Process Explorer</td>
+<td><code>winget install Microsoft.Sysinternals.Suite</code></td>
+</tr>
+<tr>
+<td>PEStudio or Detect It Easy</td>
+<td>Static triage of a harmless file such as notepad.exe</td>
+<td>Manual download</td>
+</tr>
+<tr>
+<td>Volatility 3 (optional)</td>
+<td>Memory analysis</td>
+<td><code>pip install volatility3</code></td>
+</tr>
+<tr>
+<td>TestDisk and PhotoRec (optional)</td>
+<td>Recovery and carving</td>
+<td>Manual download</td>
+</tr>
+</tbody>
+</table></div>
+<p>No practice disk yet? <code>scripts\make_practice_vhd.ps1</code> builds a small FAT32 virtual disk with two
+deleted files, so you can image and recover your own data before touching the case.</p></section>
+<section class="sec" id="evidence"><div class="sec-h"><span class="n">03</span><h2>Secure the evidence</h2></div>
+<p>Before you analyse anything, prove the evidence is intact and that you can show who held it.
+Courts care more about this than about clever findings.</p>
+<div class="labs">
+<details class="lab" id="lab-1"><summary><span class="lab-n">Lab 1</span><span class="lab-t">Verify the evidence pack</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> whole pack</span><span><b>Tools</b> PowerShell, Python</span></p><p class="goal"><strong>Goal</strong> prepare your machine and prove the pack arrived intact.</p>
+<ol>
+<li>Unzip the pack to <code>C:\DF_Lab</code> as above.</li>
+<li>Run <code>scripts\Verify_Hashes.ps1</code>. Every line must say OK.</li>
+<li>Open <code>00_CASE_BRIEF.txt</code> and read it fully. Write the six questions in your notebook.</li>
+<li>Install check: open each tool once and note what is missing.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>How many evidence items are in the pack?</li>
+<li>Why verify hashes before you open evidence?</li>
+</ol></div></div></details>
+<details class="lab" id="lab-2"><summary><span class="lab-n">Lab 2</span><span class="lab-t">Chain of custody and the evidence register</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> case brief, templates below</span><span><b>Tools</b> pen or a spreadsheet</span></p><p class="goal"><strong>Goal</strong> practise the paperwork that makes evidence usable.</p>
+<ol>
+<li>Fill the evidence register for E01 to E09: item number, description, source, date and time received, SHA-256 (the first 16 characters are enough for practice).</li>
+<li>Fill one chain of custody form for E01 as if you received the USB image from Vikram Anand, Head of IT. Include the reason for transfer.</li>
+<li>Swap forms with someone, or review your own after a break. Find one gap: a missing signature, a missing time, a vague description.</li>
+<li>Write two sentences: what could the other side argue if this form had that gap?</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What must a chain of custody show?</li>
+<li>Why give every item a unique evidence number?</li>
+</ol></div></div></details>
+<details class="lab" id="lab-3"><summary><span class="lab-n">Lab 3</span><span class="lab-t">Hashing and integrity</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E01_usb_image\wordlist.txt</code>, any text file</span><span><b>Tools</b> PowerShell, certutil, FTK Imager</span></p><p class="goal"><strong>Goal</strong> compute and compare hashes, and see the avalanche effect.</p>
+<ol>
+<li>Create <code>hello.txt</code> containing <code>Hello DF</code>. In PowerShell run <code>Get-FileHash .\hello.txt -Algorithm SHA256</code>.</li>
+<li>Also run <code>Get-FileHash .\hello.txt -Algorithm MD5</code> and <code>certutil -hashfile hello.txt SHA1</code>.</li>
+<li>Change one letter to lowercase and hash again. Compare the outputs.</li>
+<li>Copy <code>E01_karan_usb.dd</code> to <code>C:\DF_Lab\work\</code> and hash both copies. Compare with <code>SHA256SUMS.txt</code>.</li>
+<li>In FTK Imager choose File, Add Evidence Item, Image File. Right-click the image and choose Verify Drive/Image. Note the hash FTK shows.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Do the two hashes of <code>hello.txt</code> share any pattern?</li>
+<li>What is the SHA-256 of <code>E01_karan_usb.dd</code>?</li>
+</ol></div>
+<p>If a hash does not match, your copy is damaged or you downloaded an altered pack. Download it
+again rather than analysing it anyway. That is the habit this lab builds.</p></div></details>
+</div>
+</section>
+<section class="sec" id="usb"><div class="sec-h"><span class="n">04</span><h2>The USB drive (E01)</h2></div>
+<p>E01 is a forensic image of a 64 MB USB drive that belongs to Karan Bisht. A file system is only
+bytes with structure. These labs take it apart: open the image, read it by hand, find files that
+lie about what they are, recover what was deleted, and break a weak password.</p>
+<div class="labs">
+<details class="lab" id="lab-4"><summary><span class="lab-n">Lab 4</span><span class="lab-t">Open and explore a forensic image</span><span class="lab-flag soft">see Lab 7</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E01_karan_usb.dd</code></span><span><b>Tools</b> FTK Imager</span></p><p class="goal"><strong>Goal</strong> load a disk image read-only and list its contents, including deleted files.</p>
+<ol>
+<li>FTK Imager: File, Add Evidence Item, Image File, then choose <code>E01_karan_usb.dd</code>.</li>
+<li>Expand the tree. Note the volume label, the file system and the folders.</li>
+<li>Find files marked with a red cross (deleted). Write down their names and sizes.</li>
+<li>Select a deleted file and read its contents in the lower pane. Export one with right-click, Export Files.</li>
+<li>Export a directory listing: File, Export Directory Listing. Open the CSV in a spreadsheet.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What are the volume label and the file system?</li>
+<li>Which files are deleted?</li>
+<li>What does <code>passwords.txt</code> reveal?</li>
+<li>Why does it matter that the deleted files were company data?</li>
+</ol></div>
+<p>If your tool says the image has no partition table, that is correct for a whole-device image.
+Mount it as a logical drive image instead.</p></div></details>
+<details class="lab" id="lab-5"><summary><span class="lab-n">Lab 5</span><span class="lab-t">Read a FAT32 boot sector by hand</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E01_karan_usb.dd</code></span><span><b>Tools</b> HxD</span></p><p class="goal"><strong>Goal</strong> decode key fields from the boot sector, to see that the structure is just bytes.</p>
+<ol>
+<li>HxD, File, Open, and choose your copy of the <code>.dd</code> in <code>C:\DF_Lab\work</code>.</li>
+<li>Offset <code>0x0B</code> (2 bytes, little endian): bytes per sector.</li>
+<li>Offset <code>0x0D</code>: sectors per cluster. Offset <code>0x0E</code> (2 bytes): reserved sectors.</li>
+<li>Offset <code>0x10</code>: number of FATs. Offset <code>0x52</code>: file system type text.</li>
+<li>Scroll to find the volume label text. Note its offset.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>How many bytes per sector?</li>
+<li>How many FATs are there?</li>
+<li>What does "little endian" mean for the two bytes <code>00 02</code>?</li>
+</ol></div>
+<p>Offsets can differ slightly between formatting tools. The method matters: accept what your tool shows.</p></div></details>
+<details class="lab" id="lab-6"><summary><span class="lab-n">Lab 6</span><span class="lab-t">File signature analysis</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> files exported from E01</span><span><b>Tools</b> FTK Imager, HxD, 7-Zip</span></p><p class="goal"><strong>Goal</strong> prove that file extensions can lie.</p>
+<ol>
+<li>Export <code>Music\summer_mix.mp3</code> and <code>DCIM\holiday_goa.jpg</code> from the image to <code>C:\DF_Lab\work</code>.</li>
+<li>Open <code>summer_mix.mp3</code> in HxD. What are its first 8 bytes? Compare them with the PNG signature <code>89 50 4E 47 0D 0A 1A 0A</code>.</li>
+<li>Rename a copy to <code>.png</code> and open it. What does the picture show?</li>
+<li>Open <code>holiday_goa.jpg</code> in HxD. Search for hex <code>FF D9</code> (end of a JPEG). Is there more data after it? Look for <code>50 4B 03 04</code>.</li>
+<li>Rename a copy of <code>holiday_goa.jpg</code> to <code>.zip</code> and open it with 7-Zip. List the contents.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is <code>summer_mix.mp3</code> really?</li>
+<li>What is hidden in <code>holiday_goa.jpg</code>?</li>
+<li>Why does an image viewer still show the photo?</li>
+</ol></div>
+<p class="hint"><strong>Stuck?</strong> The first bytes of a file say what it is. The name says what someone wants you to think.</p></div></details>
+<details class="lab" id="lab-7"><summary><span class="lab-n">Lab 7</span><span class="lab-t">Recover deleted files with Autopsy</span><span class="lab-flag">3 flags</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E01_karan_usb.dd</code></span><span><b>Tools</b> Autopsy</span></p><p class="goal"><strong>Goal</strong> run an Autopsy case and recover the deleted evidence.</p>
+<ol>
+<li>Autopsy, New Case. Name it <code>DF-SLV-017</code> and add yourself as the examiner.</li>
+<li>Add Data Source, Disk Image or VM File, then <code>E01_karan_usb.dd</code>. Choose the ingest modules File Type Identification, Extension Mismatch Detector, Embedded File Extractor, and optionally Recent Activity.</li>
+<li>While ingest runs, open File Views, Deleted Files. Right-click each file and choose Extract File(s).</li>
+<li>Run a keyword search for <code>Goa</code>, <code>Telvo</code> and <code>pricing</code>. Review the hits.</li>
+<li>Open <code>Misc\readme.txt</code> and the Hex tab. Scroll past the end of the 14 byte file into the slack area.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Which deleted files could you recover, and what do they contain?</li>
+<li>What was in the slack space of <code>readme.txt</code>?</li>
+<li>Which module flags the <code>.mp3</code> that is really a PNG?</li>
+</ol></div>
+<p>Autopsy needs minutes to ingest even a small image and wants 8 GB RAM. Start the ingest first and
+read while it runs. If it fails, export with FTK Imager and use HxD: the questions are the same.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-8"><summary><span class="lab-n">Lab 8</span><span class="lab-t">Crack a weak zip password</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>Docs\backup.zip</code> from E01, plus <code>wordlist.txt</code></span><span><b>Tools</b> Python, pyzipper</span></p><p class="goal"><strong>Goal</strong> see how context-based wordlists break weak passwords.</p>
+<ol>
+<li>Export <code>Docs\backup.zip</code> from the image.</li>
+<li>In PowerShell, in the folder holding <code>crack_zip.py</code>, run <code>python crack_zip.py backup.zip wordlist.txt</code>.</li>
+<li>Open the extracted file. What does it contain?</li>
+<li>Add your own guess to the wordlist and watch how a longer list changes the time.</li>
+<li>Write one defensive recommendation about passwords.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is the password?</li>
+<li>What are the contents?</li>
+<li>Why did this work?</li>
+</ol></div>
+<p>A password built from words about the suspect's own world is a context guess. You may find the
+word turns up somewhere else in the evidence. Note where.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+</div>
+</section>
+<section class="sec" id="hidden"><div class="sec-h"><span class="n">05</span><h2>Hidden in plain sight (E06)</h2></div>
+<p>E06 is a folder of six samples that hide data in images, audio, text and file-system tricks. The
+same ideas turn up inside the case. Learn them here, then watch for them later. Some answers are
+flags in the <code>SLV{...}</code> form; one is a plain word, and the lab says which.</p>
+<div class="labs">
+<details class="lab" id="lab-9"><summary><span class="lab-n">Lab 9</span><span class="lab-t">Extract LSB-hidden data from an image</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E06\s1_pier_view.png</code></span><span><b>Tools</b> Python, <code>lsb_extract.py</code></span></p><p class="goal"><strong>Goal</strong> recover a message hidden in the blue channel of a PNG.</p>
+<ol>
+<li>Open <code>s1_pier_view.png</code> in any viewer. Does anything look odd?</li>
+<li>Run <code>python lsb_extract.py s1_pier_view.png</code>.</li>
+<li>Read the script. How many bits hold the length? Which colour channel is used?</li>
+<li>Optional: use Stegsolve or a bit-plane viewer on the blue channel, plane 0.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is the hidden message?</li>
+<li>Where is it hidden?</li>
+</ol></div><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-10"><summary><span class="lab-n">Lab 10</span><span class="lab-t">Appended archives and metadata</span><span class="lab-flag">2 flags</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E06\s2_sunset.jpg</code>, <code>s3_family.jpg</code></span><span><b>Tools</b> HxD, 7-Zip, ExifTool, CyberChef</span></p><p class="goal"><strong>Goal</strong> find data hidden after an image and inside its metadata.</p>
+<ol>
+<li><code>s2_sunset.jpg</code>: in HxD search for <code>FF D9</code>. Note the offset of <code>PK</code>. Rename a copy to <code>.zip</code> and extract it.</li>
+<li><code>s3_family.jpg</code>: run <code>exiftool s3_family.jpg</code> and look at the UserComment and comment fields.</li>
+<li>Copy the Base64 text into CyberChef and apply From Base64.</li>
+<li>Compare file sizes. Why is <code>s2_sunset.jpg</code> larger than a picture of that size should be?</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is hidden in <code>s2</code>?</li>
+<li>What is hidden in <code>s3</code>?</li>
+<li>What does the key mentioned in <code>s3</code> connect to?</li>
+</ol></div><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-11"><summary><span class="lab-n">Lab 11</span><span class="lab-t">Audio and text steganography</span><span class="lab-flag">2 flags + 1 word</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E06\s4_voicemail.wav</code>, <code>s5_strange_noise.wav</code>, <code>s6_meeting_notes.txt</code></span><span><b>Tools</b> Python, Audacity, Notepad++</span></p><p class="goal"><strong>Goal</strong> recover hidden data from audio and from whitespace in text.</p>
+<ol>
+<li>Run <code>python lsb_extract.py s4_voicemail.wav</code>.</li>
+<li>Open <code>s5_strange_noise.wav</code> in Audacity. Click the track name arrow, choose Spectrogram, and zoom the frequency axis.</li>
+<li>Open <code>s6_meeting_notes.txt</code> in Notepad++. Use View, Show Symbol, Show White Space and Tab.</li>
+<li>Each line ends in a space (0) or a tab (1). Write the bit string for the first 8 lines and decode it as ASCII.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is the <code>s4</code> message?</li>
+<li>What does the <code>s5</code> spectrogram show?</li>
+<li>What is the <code>s6</code> whitespace message? (This one is a plain word, not an <code>SLV{}</code> flag.)</li>
+</ol></div>
+<p class="hint"><strong>Stuck?</strong> Time runs along the horizontal axis of a spectrogram and frequency along the vertical.
+Text can be drawn there if someone synthesises sound to match the picture.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-12"><summary><span class="lab-n">Lab 12</span><span class="lab-t">NTFS alternate data streams</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E06\ads_demo.cmd</code></span><span><b>Tools</b> cmd, PowerShell</span></p><p class="goal"><strong>Goal</strong> create, find and read an alternate data stream.</p>
+<ol>
+<li>Copy <code>ads_demo.cmd</code> to a folder on <code>C:</code> (an NTFS volume). Do not use a USB drive or a zip.</li>
+<li>Read the script first so you know what it does. Then run it.</li>
+<li>Compare <code>dir carrier.txt</code> with <code>dir /r carrier.txt</code>.</li>
+<li>Run <code>Get-Item .\carrier.txt -Stream *</code>.</li>
+<li>Try copying <code>carrier.txt</code> to a FAT USB drive. What happens to the stream?</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What does the hidden stream contain?</li>
+<li>Why does a plain <code>dir</code> not show it?</li>
+<li>What happens on FAT?</li>
+</ol></div><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+</div>
+</section>
+<section class="sec" id="network"><div class="sec-h"><span class="n">06</span><h2>The network and the logs (E02, E05)</h2></div>
+<p>The USB drive tells you what left the building. The network capture and the server logs tell you
+how someone got in. Together they give you a timeline. All times in the logs are IST.</p>
+<div class="labs">
+<details class="lab" id="lab-13"><summary><span class="lab-n">Lab 13</span><span class="lab-t">Recon and triage commands (warm-up)</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> your own laptop</span><span><b>Tools</b> cmd, PowerShell</span></p><p class="goal"><strong>Goal</strong> run core network commands and read the output like an investigator. Use your own
+machine only.</p>
+<ol>
+<li><code>ipconfig /all</code>: note the IP, gateway, DNS and MAC. Is the IP private?</li>
+<li><code>arp -a</code>: list the neighbours. Which one is the gateway?</li>
+<li><code>netstat -ano</code>: find an ESTABLISHED connection. Match its PID in Task Manager (Details tab).</li>
+<li><code>nslookup example.com</code> and <code>tracert example.com</code>, if your network allows it.</li>
+<li>Document five facts in a table: command, finding, why it matters.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Which command maps connections to processes?</li>
+<li>Is <code>192.168.x.x</code> a public address?</li>
+</ol></div></div></details>
+<details class="lab" id="lab-14"><summary><span class="lab-n">Lab 14</span><span class="lab-t">Wireshark analysis of the case capture</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> <code>E02_network_capture.pcap</code></span><span><b>Tools</b> Wireshark</span></p><p class="goal"><strong>Goal</strong> reconstruct the phishing, the scan and the exfiltration from one capture.</p>
+<ol>
+<li>Open the capture. Statistics, Conversations, then Protocol Hierarchy. Which IPs are most active?</li>
+<li>Filter <code>smtp</code>. Find <code>MAIL FROM</code> and the message. Who sent it, and from where?</li>
+<li>Filter <code>http.request.method==POST</code> and Follow TCP Stream. What credentials were submitted, and to which site?</li>
+<li>Filter <code>tcp.flags.syn==1 &amp;&amp; tcp.flags.ack==0</code>. Identify the scanning host and the open ports (look for SYN/ACK replies).</li>
+<li>Filter <code>ftp</code>. Find <code>USER</code> and <code>PASS</code>. Follow the stream and note the file that was transferred.</li>
+<li>Rebuild the uploaded file: File, Export Objects, FTP-DATA, or Follow TCP Stream on the data connection, Show data as Raw, Save as. Hash it.</li>
+<li>Filter <code>dns</code>. Look for unusual TXT queries to a suspicious domain.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Where did the spoofed email really come from?</li>
+<li>What credentials were posted to the phishing site?</li>
+<li>Which host scanned the file server, and which ports were open?</li>
+<li>What was exfiltrated over FTP?</li>
+<li>Is there a flag in the capture?</li>
+<li>What is odd about the DNS traffic?</li>
+</ol></div>
+<p class="hint"><strong>Stuck?</strong> A conversation is two directions of one connection. Follow the stream, then look at
+the other side of it. Note which ports are the control channel and which carries the data.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-15"><summary><span class="lab-n">Lab 15</span><span class="lab-t">Logs, intrusion detection and the attack timeline</span><span class="lab-flag">2 flags</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E05 logs (Windows events CSV, web server log, SSH log)</span><span><b>Tools</b> Notepad++, a spreadsheet or PowerShell, the timeline template</span></p><p class="goal"><strong>Goal</strong> find the intrusion in three log files and build one merged timeline.</p>
+<ol>
+<li>Windows events CSV: filter EventID <code>4625</code> and count failures by account and source IP. Which source is unusual?</li>
+<li>Find the first <code>4624</code> with LogonType <code>10</code> for <code>m.rawat</code> from an external IP. Record the time.</li>
+<li>List the <code>4688</code>, <code>4720</code>, <code>4732</code> and <code>1102</code> events after that logon. Note the times and the commands.</li>
+<li>Web server log: search for <code>sqlmap</code> and <code>UNION SELECT</code>. Count the requests from <code>198.51.100.77</code>.</li>
+<li>SSH log: count the <code>Failed password</code> lines and the usernames tried.</li>
+<li>Write a Snort-style rule that would have alerted on the <code>sqlmap</code> user agent (a sketch is fine).</li>
+<li>Enter each key event in the timeline template with its IST time and source file. Mark each FACT or INFERENCE.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>When did the RDP logon from an external IP happen?</li>
+<li>What did the attacker do afterwards?</li>
+<li>What does the web log show?</li>
+<li>What does the SSH log show?</li>
+<li>Is there a USB event?</li>
+<li>What would your Snort rule look like?</li>
+</ol></div>
+<p>Not every odd-looking line is an attack. Ordinary visitors and a routine admin login are in these
+logs on purpose. Say why each is, or is not, part of the story.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+</div>
+</section>
+<section class="sec" id="email-browser"><div class="sec-h"><span class="n">07</span><h2>Email and browser (E03, E04)</h2></div>
+<p>A person's emails and browser history show what they meant to do. Headers tell you where a message
+came from. Search terms and timestamps tell you what someone was planning.</p>
+<div class="labs">
+<details class="lab" id="lab-16"><summary><span class="lab-n">Lab 16</span><span class="lab-t">Email header analysis</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E03, two <code>.eml</code> files</span><span><b>Tools</b> Notepad++</span></p><p class="goal"><strong>Goal</strong> show whether the "CEO" email was spoofed.</p>
+<ol>
+<li>Open both <code>.eml</code> files. Read the <code>Received</code> lines from the bottom up for each.</li>
+<li>Compare the <code>From</code>, <code>Reply-To</code>, <code>Return-Path</code> and <code>Message-ID</code> domains.</li>
+<li>Read <code>Authentication-Results</code>: SPF, DKIM and DMARC.</li>
+<li>Find <code>X-Originating-IP</code> and <code>X-Mailer</code>.</li>
+<li>List five indicators of spoofing in the suspicious email.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Where did the spoofed message originate?</li>
+<li>What are the SPF, DKIM and DMARC results?</li>
+<li>Which indicators point to spoofing?</li>
+<li>What does the genuine email look like by comparison?</li>
+</ol></div>
+<p>The genuine email is the control. Always compare against one. A policy of "no enforcement" on the
+company's own domain is a finding too.</p></div></details>
+<details class="lab" id="lab-17"><summary><span class="lab-n">Lab 17</span><span class="lab-t">Browser history forensics</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E04, <code>E04_Chrome_History.sqlite</code></span><span><b>Tools</b> DB Browser for SQLite</span></p><p class="goal"><strong>Goal</strong> build a timeline of intent from browser history.</p>
+<ol>
+<li>Open the database read only. Browse the tables <code>urls</code>, <code>visits</code>, <code>downloads</code> and <code>keyword_search_terms</code>.</li>
+<li>
+<p>Run:
+   <code>SELECT datetime(last_visit_time/1000000-11644473600+19800,'unixepoch') AS ist, title, url FROM urls ORDER BY last_visit_time;</code></p>
+</li>
+<li>
+<p>Group the searches by day. What was being planned on 12, 13 and 14 October?</p>
+</li>
+<li>Look at the downloads. What was downloaded, and where is it?</li>
+<li>Write five sentences describing the suspect's planning, with timestamps.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What happened on the evening of 12 October?</li>
+<li>What happened on 13 October?</li>
+<li>What happened on 14 October?</li>
+<li>What was downloaded?</li>
+<li>What is the caveat when you attribute browsing to a person?</li>
+</ol></div>
+<p>Chrome stores time as microseconds since 1 January 1601 (WebKit time). The <code>+19800</code> shifts UTC to
+IST (5 hours 30 minutes in seconds). Browser history shows what a profile did. It does not show
+who was at the keyboard.</p></div></details>
+</div>
+</section>
+<section class="sec" id="devices"><div class="sec-h"><span class="n">08</span><h2>Phone, photos, memory, malware (E07, E08, E09)</h2></div>
+<p>The last evidence is the most personal (a phone) and the most volatile (memory). Work in this
+order in real cases: memory is lost when the power goes, so it is collected first. Here you study
+it last, with the whole story in your head.</p>
+<div class="labs">
+<details class="lab" id="lab-19"><summary><span class="lab-n">Lab 19</span><span class="lab-t">Mobile databases and deleted messages</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E07, <code>sms.db</code>, <code>calllog.db</code>, <code>contacts.db</code></span><span><b>Tools</b> DB Browser for SQLite, HxD, <code>strings</code></span></p><p class="goal"><strong>Goal</strong> read phone artefacts and recover a deleted text message.</p>
+<ol>
+<li>Open <code>sms.db</code> in DB Browser. Note the visible rows and their timestamps (milliseconds since the Unix epoch).</li>
+<li>Convert them: <code>SELECT datetime(date/1000,'unixepoch','+5.5 hours'), address, body FROM sms;</code></li>
+<li>Open <code>calllog.db</code> and <code>contacts.db</code>. Which number appears most? Who is it saved as?</li>
+<li>Run <code>strings.exe sms.db</code> (Sysinternals), or search the file in HxD for readable text. Find messages DB Browser does not show.</li>
+<li>Reconstruct the conversation timeline and relate it to the case.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Who is <code>+919000000011</code>?</li>
+<li>What are the visible messages?</li>
+<li>What are the deleted messages?</li>
+<li>Why can deleted rows often be recovered?</li>
+</ol></div>
+<p class="hint"><strong>Stuck?</strong> A database deletes a row by marking space as free, not by wiping it. The bytes stay
+until something overwrites them.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-20"><summary><span class="lab-n">Lab 20</span><span class="lab-t">Photo metadata and tampering</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E07, the <code>photos</code> folder</span><span><b>Tools</b> ExifTool</span></p><p class="goal"><strong>Goal</strong> detect an edited photo and read GPS data.</p>
+<ol>
+<li>Run <code>exiftool</code> on each file in <code>photos</code>.</li>
+<li>Compare Software, DateTimeOriginal and ModifyDate, and Make and Model.</li>
+<li>Convert the GPS coordinates and check them on a map.</li>
+<li>Find the file edited in an image editor. What does the mismatch show?</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Which photo was edited?</li>
+<li>What does the GPS data show?</li>
+<li>What can you not conclude from it?</li>
+</ol></div>
+<p>Metadata can be edited, stripped by messaging apps, or wrong. It is a lead, not proof.</p></div></details>
+<details class="lab" id="lab-21"><summary><span class="lab-n">Lab 21</span><span class="lab-t">Memory dump analysis (simulation)</span><span class="lab-flag">2 flags</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E08, <code>E08_memory_simulation.raw</code></span><span><b>Tools</b> Python, <code>strings</code>, HxD, Volatility 3 (optional)</span></p><p class="goal"><strong>Goal</strong> extract artefacts from a raw memory image.</p>
+<ol>
+<li>Hash the file. Open it in HxD and note its size.</li>
+<li>Search ASCII strings (<code>strings -n 8</code>), then UTF-16 strings (<code>strings -el</code> on Linux, or Sysinternals <code>strings.exe</code>, which shows both). What differs?</li>
+<li>Find the process list and the command lines.</li>
+<li>Locate the PNG header <code>89 50 4E 47</code> at offset <code>0x800000</code>. Carve to the end of the PNG and open it.</li>
+<li>Optional: explain what you would run with Volatility 3 on a real dump.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Which processes are of interest?</li>
+<li>Which commands are in memory?</li>
+<li>Are there credentials in memory?</li>
+<li>Is anything hidden in UTF-16 text?</li>
+<li>What does the carved image show?</li>
+</ol></div>
+<p>This is a simulation: a small file built to teach the method, not a full Windows dump. On a real
+one you would use Volatility 3 (<code>windows.pslist</code>, <code>windows.cmdline</code>, <code>windows.netscan</code>,
+<code>windows.malfind</code>). The skill is the same: find what the machine was doing at the moment of capture.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+<details class="lab" id="lab-22"><summary><span class="lab-n">Lab 22</span><span class="lab-t">Malware triage of the dropper (simulation)</span><span class="lab-flag">1 flag</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> E09 files</span><span><b>Tools</b> CyberChef, PEStudio or Detect It Easy (on <code>notepad.exe</code>), Sysinternals ideas</span></p><p class="goal"><strong>Goal</strong> spot the malicious process, its persistence and its command-and-control address from triage artefacts.</p>
+<ol>
+<li>Open <code>E09_process_list.csv</code>. Find the process with the wrong name, path or parent.</li>
+<li>Check <code>E09_netstat.txt</code> for its connections. Note the remote IP and port.</li>
+<li>Open the autoruns file and list persistence entries that are not verified.</li>
+<li>Decode <code>E09_dropper_encoded.txt</code> in CyberChef: From Base64, then Decode text with UTF-16LE. <strong>Do not run it.</strong></li>
+<li>Look up the fictional hashes in <code>E09_file_hashes.csv</code> as you would on VirusTotal. Why can a hash lookup fail?</li>
+<li>Write the list of indicators of compromise (IOCs).</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>Which process is malicious?</li>
+<li>How does it persist?</li>
+<li>What does the decoded command say?</li>
+<li>What are the IOCs?</li>
+<li>Why can a hash lookup fail?</li>
+</ol></div>
+<p>The sample is harmless and only prints a message. The habit is the point: decode, read, never run.</p><p class="lab-verify">Found one? <a class="inl" href="/forensics-lab/verify/">Check it on the verify page</a>.</p></div></details>
+</div>
+</section>
+<section class="sec" id="report"><div class="sec-h"><span class="n">09</span><h2>Law and the report</h2></div>
+<p>Findings only matter if they hold up. This stage turns lab notes into a report someone else can
+act on, and ties the facts to the law. Say plainly: you are an examiner, not a lawyer. The legal
+map is for learning, and Nisha Kapoor, Solvanta's counsel, makes the final call.</p>
+<div class="labs">
+<details class="lab" id="lab-18"><summary><span class="lab-n">Lab 18</span><span class="lab-t">Map the law to the case</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> case facts and the legal map below</span><span><b>Tools</b> the legal map, the certificate template</span></p><p class="goal"><strong>Goal</strong> match actions to statutes and draft a Section 63(4) certificate.</p>
+<ol>
+<li>List six actions in the case: phishing, unauthorised access, data theft, account creation, log clearing, and the sale of data.</li>
+<li>Map each to IT Act sections and BNS sections using the legal map.</li>
+<li>Draft a Section 63(4) BSA style certificate for the USB image: device, hash, tool, examiner declaration.</li>
+<li>Write what additional evidence a court would want.</li>
+<li>Note which duties actually apply to Solvanta today (see "Reporting duties" below).</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>What is a sample mapping of actions to sections?</li>
+<li>What goes in a 63(4) certificate?</li>
+<li>What is the disclaimer you must attach to a legal map?</li>
+</ol></div></div></details>
+<details class="lab" id="lab-c1"><summary><span class="lab-n">Capstone</span><span class="lab-t">Write the report</span></summary><div class="lab-body"><p class="lab-meta"><span><b>Evidence</b> all of E01 to E09</span><span><b>Tools</b> everything</span></p><p class="goal"><strong>Goal</strong> answer the six case questions in a written report and a 10 minute talk.</p>
+<ol>
+<li>Decide roles if you are working with others: lead, disk and mobile, network and logs, reporting. Alone, do each in turn.</li>
+<li>Fill the evidence register and the timeline template from your lab notes.</li>
+<li>Answer questions 1 to 6 with evidence references (file, offset or packet, and time).</li>
+<li>Separate fact from inference and list your limitations.</li>
+<li>Write the report using the template. Present it aloud for 10 minutes, to a friend or to a recording.</li>
+</ol>
+<div class="qbox"><p class="qlabel">Questions to answer</p><ol class="qs">
+<li>How did the intruder first get access?</li>
+<li>What was taken, from where, how did it move, and which tier is each item?</li>
+<li>How was it hidden, and how did it leave?</li>
+<li>Who is the most likely culprit, and how strong is the link?</li>
+<li>Which laws are engaged?</li>
+<li>What should Solvanta do next?</li>
+</ol></div>
+<p>Two traps decide how good a report is. First, shared infrastructure is not the same as a shared
+person: an address that appears in two places links two events but does not prove who sat at
+either keyboard. Second, report what you could not prove as clearly as what you could.</p>
+</div></details>
+</div>
+<div class="callout key"><p class="cl-label">Reporting duties in Oct 2026 (for Lab 18 and question 6)</p>
+<ul>
+<li><strong>CERT-In Directions (April 2022).</strong> Body corporates must report listed cyber incidents to CERT-In within 6 hours of noticing them and keep logs for a rolling 180 days within India.</li>
+<li><strong>DPDP Act 2023.</strong> The Act is law. The Rules were notified in November 2025, but the personal data breach notification duty (Rule 7) is in the second phase and is not due to be enforceable until about May 2027. Check the Gazette for the exact date. In Oct 2026 a client list with contact details still raises a personal-data question, but not yet a statutory breach-notification deadline.</li>
+<li><strong>BSA 2023, section 63.</strong> Electronic records produced as evidence need a certificate under section 63(4), with the record's hash value, completed by the party and by an expert. This is why Labs 2 and 3 matter.</li>
+</ul>
+<p>All of this is for learning. Laws change and facts matter. Confirm with counsel.</p></div>
+<h3>After you finish</h3><p>Write the report (Lab C1), then compare your method, not just your answers, with a friend or a
+colleague. The skill that matters is separating what you can prove from what you only suspect.</p></section>
+<section class="sec" id="reference"><div class="sec-h"><span class="n">10</span><h2>Cheat sheets, templates and glossary</h2></div>
+<p class="lead-in">Keep these open next to the labs. Click a title to open it.</p>
+<details class="ref"><summary>Cheat sheet: hashing</summary><div class="ref-body"><div class="cmd"><button class="copy" onclick="cp(this)" type="button">Copy</button><pre>Get-FileHash .\file -Algorithm SHA256
+certutil -hashfile file SHA1
+sha256sum file            (Linux)</pre></div></div></details>
+<details class="ref"><summary>Cheat sheet: Windows triage commands</summary><div class="ref-body"><div class="cmd"><button class="copy" onclick="cp(this)" type="button">Copy</button><pre>ipconfig /all      arp -a            netstat -ano
+tasklist /v        nslookup domain   tracert host
+whoami /all        net users         schtasks /query /fo LIST /v</pre></div></div></details>
+<details class="ref"><summary>Cheat sheet: Wireshark display filters</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One host</td>
+<td><code>ip.addr == 192.168.10.77</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>tcp.port == 21</code></td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><code>http</code>, <code>dns</code>, <code>ftp</code>, <code>smtp</code></td>
+</tr>
+<tr>
+<td>HTTP POST</td>
+<td><code>http.request.method == "POST"</code></td>
+</tr>
+<tr>
+<td>SYN scan</td>
+<td><code>tcp.flags.syn==1 &amp;&amp; tcp.flags.ack==0</code></td>
+</tr>
+<tr>
+<td>Text search</td>
+<td><code>frame contains "password"</code></td>
+</tr>
+<tr>
+<td>DNS names</td>
+<td><code>dns.qry.name contains "exfil"</code></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Cheat sheet: file signatures</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Hex header</th>
+<th>Footer or note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG</td>
+<td><code>FF D8 FF</code></td>
+<td>ends <code>FF D9</code></td>
+</tr>
+<tr>
+<td>PNG</td>
+<td><code>89 50 4E 47 0D 0A 1A 0A</code></td>
+<td>ends <code>49 45 4E 44 AE 42 60 82</code></td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td><code>50 4B 03 04</code></td>
+<td>central directory <code>50 4B 01 02</code></td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>25 50 44 46</code></td>
+<td>ends <code>%%EOF</code></td>
+</tr>
+<tr>
+<td>EXE (PE)</td>
+<td><code>4D 5A</code></td>
+<td>MZ header</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>53 51 4C 69 74 65</code></td>
+<td>"SQLite format 3"</td>
+</tr>
+<tr>
+<td>WAV</td>
+<td><code>52 49 46 46 .. 57 41 56 45</code></td>
+<td>RIFF WAVE</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Cheat sheet: Windows Security event IDs</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4624</td>
+<td>Successful logon (type 3 network, type 10 RDP)</td>
+</tr>
+<tr>
+<td>4625</td>
+<td>Failed logon</td>
+</tr>
+<tr>
+<td>4688</td>
+<td>Process created</td>
+</tr>
+<tr>
+<td>4720</td>
+<td>User account created</td>
+</tr>
+<tr>
+<td>4732</td>
+<td>Member added to a local group</td>
+</tr>
+<tr>
+<td>1102</td>
+<td>Audit log cleared</td>
+</tr>
+<tr>
+<td>6416</td>
+<td>External device recognised</td>
+</tr>
+<tr>
+<td>5145</td>
+<td>Network share object accessed</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Cheat sheet: strings and carving (memory)</summary><div class="ref-body"><div class="cmd"><button class="copy" onclick="cp(this)" type="button">Copy</button><pre>strings -n 8 file        ASCII
+strings -el file         UTF-16 little endian (Linux)
+strings.exe file         Sysinternals, shows both
+vol -f dump windows.pslist | windows.cmdline | windows.netscan | windows.malfind</pre></div></div></details>
+<details class="ref"><summary>Cheat sheet: time conversions</summary><div class="ref-body"><div class="cmd"><button class="copy" onclick="cp(this)" type="button">Copy</button><pre>Chrome:  datetime(last_visit_time/1000000-11644473600,'unixepoch')
+Android: datetime(date/1000,'unixepoch')
+IST = UTC + 5:30</pre></div></div></details>
+<details class="ref"><summary>Legal map (for learning, confirm with counsel)</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Offence or need</th>
+<th>IT Act 2000</th>
+<th>BNS or other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phishing and spoofed identity emails</td>
+<td>s.66C (identity theft), s.66D (cheating by personation using a computer resource)</td>
+<td>BNS s.318 (cheating)</td>
+</tr>
+<tr>
+<td>Unauthorised access to systems or accounts</td>
+<td>s.43 (civil), s.66 (offence with dishonest intent)</td>
+<td></td>
+</tr>
+<tr>
+<td>Data theft and copying files</td>
+<td>s.43(b), s.66</td>
+<td>BNS property and trust provisions, as advised</td>
+</tr>
+<tr>
+<td>Tampering with logs or records</td>
+<td>s.65 (tampering with computer source documents), s.66</td>
+<td></td>
+</tr>
+<tr>
+<td>Breach of confidentiality</td>
+<td>s.72</td>
+<td></td>
+</tr>
+<tr>
+<td>Cyber stalking</td>
+<td></td>
+<td>BNS s.78</td>
+</tr>
+<tr>
+<td>Defamation online</td>
+<td></td>
+<td>BNS s.356</td>
+</tr>
+<tr>
+<td>Obscene content or CSAM</td>
+<td>s.67, 67A, 67B</td>
+<td></td>
+</tr>
+<tr>
+<td>Interception or monitoring by the state</td>
+<td>s.69</td>
+<td></td>
+</tr>
+<tr>
+<td>Electronic evidence admissibility</td>
+<td></td>
+<td>BSA 2023 s.63, with the s.63(4) certificate</td>
+</tr>
+<tr>
+<td>Search, seizure, investigation procedure</td>
+<td></td>
+<td>BNSS 2023</td>
+</tr>
+<tr>
+<td>Incident reporting and logs</td>
+<td>CERT-In Directions 2022: report within 6 hours, retain logs 180 days</td>
+<td></td>
+</tr>
+<tr>
+<td>Personal data breach</td>
+<td>DPDP Act 2023 (breach notification not yet enforceable, see above)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Template: evidence register</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Description</th>
+<th>Source</th>
+<th>Received (date, time)</th>
+<th>SHA-256 (first 16)</th>
+<th>Received by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0_</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>(One row per item, E01 to E09.)</p></div></details>
+<details class="ref"><summary>Template: chain of custody form</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Date and time</th>
+<th>Released by</th>
+<th>Received by</th>
+<th>Purpose</th>
+<th>Condition and hash checked</th>
+<th>Signatures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Template: attack timeline (IST)</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Date and time</th>
+<th>Event</th>
+<th>Source (file, row, packet)</th>
+<th>FACT or INFERENCE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="ref"><summary>Template: report outline</summary><div class="ref-body"><ol>
+<li>Executive summary (5 lines, plain language)</li>
+<li>Scope and authority</li>
+<li>Evidence list with hashes</li>
+<li>Method and tools (versions)</li>
+<li>Findings (each with an evidence reference)</li>
+<li>Timeline</li>
+<li>Conclusions: facts, inferences, what is not proven</li>
+<li>Legal mapping (draft, subject to counsel)</li>
+<li>Recommendations</li>
+<li>Appendices: screenshots, tool output, glossary</li>
+</ol></div></details>
+<details class="ref"><summary>Template: Section 63(4) BSA certificate (training format)</summary><div class="ref-body"><p>The real certificate is a Schedule to the Act with a part for the party and a part for an expert.
+This is a simplified practice version.</p>
+<blockquote>
+<p>I, ____________, (role) ____________, certify that: (a) the electronic record ____________ was
+produced by the device ____________ (make, model, serial); (b) the device was operating
+properly; (c) the data was copied using ____________ (tool and version) on ____________;
+(d) the SHA-256 hash of the record is ____________; (e) the contents are true to the best of
+my knowledge. Signed: ____________ (person in charge) ____________ (expert).</p>
+</blockquote></div></details>
+<details class="ref"><summary>Glossary</summary><div class="ref-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash</td>
+<td>A fixed-length fingerprint of data. Change one bit and it changes completely.</td>
+</tr>
+<tr>
+<td>Chain of custody</td>
+<td>The record of who held evidence, when, and why.</td>
+</tr>
+<tr>
+<td>Forensic image</td>
+<td>A bit-for-bit copy of a drive, including deleted data.</td>
+</tr>
+<tr>
+<td>Slack space</td>
+<td>Unused bytes at the end of a file's last cluster, which can hold old data.</td>
+</tr>
+<tr>
+<td>Unallocated space</td>
+<td>Disk areas not assigned to any file, where deleted data may remain.</td>
+</tr>
+<tr>
+<td>File signature</td>
+<td>The first bytes of a file that say what it really is.</td>
+</tr>
+<tr>
+<td>LSB steganography</td>
+<td>Hiding data in the least significant bits of pixels or audio samples.</td>
+</tr>
+<tr>
+<td>Alternate data stream</td>
+<td>A hidden named stream attached to a file on NTFS.</td>
+</tr>
+<tr>
+<td>IOC</td>
+<td>Indicator of compromise: an address, hash, filename or behaviour that marks an attack.</td>
+</tr>
+<tr>
+<td>Spoofing</td>
+<td>Forging a sender or origin so a message looks genuine.</td>
+</tr>
+<tr>
+<td>SPF, DKIM, DMARC</td>
+<td>Email checks that say whether a sender is allowed to use a domain.</td>
+</tr>
+<tr>
+<td>WebKit time</td>
+<td>Microseconds since 1 January 1601, used by Chrome.</td>
+</tr>
+<tr>
+<td>Carving</td>
+<td>Recovering files by their signatures, without a file system.</td>
+</tr>
+<tr>
+<td>Fact and inference</td>
+<td>What the evidence shows, and what you conclude from it. Keep them apart.</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</section>
+
+</div><!-- /wrap -->
+
+<div class="wrap">
+<div id="coaching-cta-strip" data-lead="Want to turn this into a security career?" data-tail="I mentor people into security roles 1:1, from first lab to first job. Free intake call first." style="min-height:64px;margin:8px 0 0"></div>
+
+<nav class="related" aria-label="Related pages">
+  <p class="rl-label">Go deeper</p>
+  <ul>
+    <li><a href="/soc_splunk.html">Splunk SOC guide</a><span>Hunt in logs like the ones in this case</span></li>
+    <li><a href="/wazuh.html">Wazuh SOC lab</a><span>Windows event IDs mapped to alerts</span></li>
+    <li><a href="/osint.html">OSINT guide</a><span>Investigation methods for people and infrastructure</span></li>
+    <li><a href="/start.html">Start here: career roadmap</a><span>Where forensics fits in a security career</span></li>
+  </ul>
+  <p class="foot">Want a hand turning this into a career move? <a href="/coaching/">1:1 mentorship</a> &middot; <a href="/start.html">Career roadmap</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
+</nav>
+</div>
+
+</main>
+
+<script src="/cta-coaching.js" defer></script>
+<script src="/footer.js" defer></script>
+
+<script>
+function cp(btn){
+  var box = btn.closest('.cmd, .code');
+  var pre = box.querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent = 'Copied'; btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+  });
+}
+var ids = ["case","setup","evidence","usb","hidden","network","email-browser","devices","report","reference"];
+var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+window.addEventListener('scroll', function(){
+  var cur = ids[0];
+  ids.forEach(function(id){ var el = document.getElementById(id); if (el && window.scrollY >= el.offsetTop - 130) cur = id; });
+  links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+  var active = document.querySelector('.toc a.on');
+  // scroll the contents bar sideways only; scrollIntoView would also move the page and fight the reader
+  if (active) { var bar = active.parentNode; bar.scrollLeft += active.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - active.offsetWidth) / 2; }
+}, { passive:true });
+// Labs are collapsed. Open the one a link points to, and let the visitor open or close them all.
+function openTarget(){
+  var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+}
+window.addEventListener('hashchange', openTarget);
+document.addEventListener('DOMContentLoaded', openTarget);
+document.getElementById('open-all').onclick = function(){ document.querySelectorAll('details.lab').forEach(function(d){ d.open = true; }); };
+document.getElementById('close-all').onclick = function(){ document.querySelectorAll('details.lab').forEach(function(d){ d.open = false; }); };
+</script>
+</body>
+</html>

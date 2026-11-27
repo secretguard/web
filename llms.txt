@@ -31,6 +31,7 @@
 - [How Tor works](https://sarathg.me/tor.html)
 - [Bug bounty for beginners](https://sarathg.me/bugbounty.html)
 - [Pandora SAST and DAST lab](https://sarathg.me/pandora.html)
+- [Digital forensics case: solve a data leak (free evidence pack, 22 labs)](https://sarathg.me/forensics-lab/)
 - [Start here: cybersecurity career roadmap](https://sarathg.me/start.html)
 - [All labs](https://labs.sarathg.me/)
 - [DARE Framework](https://dare.sarathg.me/)
