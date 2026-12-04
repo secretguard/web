@@ -29,7 +29,7 @@
     { label: 'Labs',      href: 'https://labs.sarathg.me' },
     { label: 'Blog',      href: '/blog/' },
     { label: 'Cybersec Guide', href: '/start.html' },
-    { label: '1:1 Mentorship', href: '/coaching/', placement: 'footer-site' },
+    { label: '1:1 Mentorship', href: 'https://folio.sarathg.me/', placement: 'footer-site' },
     { label: '12-week programme', href: '/programme/' }
   ];
 
@@ -118,7 +118,7 @@
     + '    <div class="sgf-heading">Work together</div>'
     + '    <p class="sgf-cta-text">Have a project, an assessment, or a training need? Let\'s talk it through.</p>'
     + '    <a class="sgf-cta-btn" href="https://meet.sarathg.me/" target="_blank" rel="noopener">Book a consultation →</a>'
-    + '    <p class="sgf-alt"><a href="/coaching/" data-sg-placement="footer-alt">Looking for 1:1 mentorship instead? →</a></p>'
+    + '    <p class="sgf-alt"><a href="https://folio.sarathg.me/" data-sg-placement="footer-alt">Looking for 1:1 mentorship instead? →</a></p>'
     + '  </div>'
     + '</div>'
     + '<div class="sgf-bottom">'

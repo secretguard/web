@@ -2,7 +2,7 @@
  * cta-coaching.js — sarathg.me shared "1:1 mentorship" call-to-action
  *
  * Renders ONE compact inline CTA strip on the site's free technical pages
- * (labs, guides, tutorials), pointing at /coaching/. Copy and styling live here
+ * (labs, guides, tutorials), pointing to Folio. Copy and styling live here
  * only — never copy-pasted into a page.
  *
  * Include it exactly like navbar.js / footer.js, root-relative from the page:
@@ -51,7 +51,7 @@
   if (/^\/coaching\/?/.test(location.pathname)) return;
   if (document.getElementById('sg-coach-css')) return; // double-injection guard
 
-  var HREF = 'https://sarathg.me/coaching/';
+  var HREF = 'https://folio.sarathg.me/';
 
   var css = ''
     /* Palette: the navbar's mint mentorship colour, dropped to a darker green

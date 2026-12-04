@@ -585,7 +585,7 @@
           </div>
         </div>
 
-        <a href="/coaching/" class="sg-link sg-link-coach" data-sg-nav="coaching" data-sg-placement="nav-desktop">1:1 Mentorship</a>
+        <a href="https://folio.sarathg.me/" class="sg-link sg-link-coach" data-sg-nav="coaching" data-sg-placement="nav-desktop">1:1 Mentorship</a>
 
         <button onclick="SG.toggleMode()" class="sg-mode-btn"
           aria-label="Toggle dark/light mode" title="Toggle theme" id="sg-mode-btn">
@@ -597,7 +597,7 @@
 
       <!-- Mobile controls -->
       <div class="sg-mobile-controls">
-        <a href="/coaching/" class="sg-mob-pill" data-sg-nav="coaching" data-sg-placement="nav-pill" aria-label="1:1 Mentorship">1:1 Mentorship</a>
+        <a href="https://folio.sarathg.me/" class="sg-mob-pill" data-sg-nav="coaching" data-sg-placement="nav-pill" aria-label="1:1 Mentorship">1:1 Mentorship</a>
         <button onclick="SG.toggleMode()" class="sg-mode-btn"
           aria-label="Toggle theme" id="sg-mode-btn-mob">☀</button>
         <button onclick="SG.toggleMobile()" class="sg-hamburger"
@@ -758,7 +758,7 @@
           </a>
         </div>
 
-        <a href="/coaching/" class="sg-mobile-link sg-link-coach" onclick="SG.toggleMobile()" data-sg-nav="coaching" data-sg-placement="nav-mobile-menu">1:1 Mentorship</a>
+        <a href="https://folio.sarathg.me/" class="sg-mobile-link sg-link-coach" onclick="SG.toggleMobile()" data-sg-nav="coaching" data-sg-placement="nav-mobile-menu">1:1 Mentorship</a>
         <a href="/#contact" class="sg-mobile-cta" onclick="SG.toggleMobile()">Contact Me</a>
       </div>
     </div>
