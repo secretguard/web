@@ -137,3 +137,48 @@
     document.body.appendChild(footer);
   }
 })();
+
+/* ── Folio link labels ──────────────────────────────────────────────────────
+   Folio saves a `source` with each sign-up, so a label naming this page shows
+   which page led to it, e.g. ?source=web-wazuh or ?source=web-blog-how-to-pass-cpent.
+   Lives here because footer.js is on every page.
+
+   - Added when a link is used, so the HTML keeps clean URLs for crawlers.
+   - `source`, not utm_source: utm tags would replace "Google search" as the
+     visit's origin if Folio ever runs the same Google Analytics property.
+   - Links that already carry source/utm_source keep it.
+   - Folio accepts letters, digits, dot, underscore and hyphen, 40 at most. */
+(function () {
+  if (window.__sgFolioSource) return;
+  window.__sgFolioSource = true;
+
+  var ENTRY_PATHS = /^\/(apply|join)?\/?$/; // the Folio pages that read `source`
+
+  function pageLabel() {
+    var slug = location.pathname.toLowerCase()
+      .replace(/(index)?\.html$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return ('web-' + (slug || 'home')).slice(0, 40);
+  }
+
+  function label(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.hostname !== 'folio.sarathg.me' || !ENTRY_PATHS.test(a.pathname)) return;
+    if (/[?&](utm_)?source=/.test(a.search)) return;
+    a.search += (a.search ? '&' : '?') + 'source=' + pageLabel();
+  }
+
+  // navbar.js and cta-coaching.js count clicks only on mentorship links that carry
+  // data-sg-placement. Links inside articles had none, so tag them. Links with
+  // data-cta are counted by /programme/ itself.
+  document.querySelectorAll('a[href]:not([data-sg-placement]):not([data-cta])').forEach(function (a) {
+    var toFolio = a.hostname === 'folio.sarathg.me' && ENTRY_PATHS.test(a.pathname);
+    var toCoaching = a.hostname === location.hostname && /^\/coaching\/?$/.test(a.pathname);
+    if (toFolio || toCoaching) a.setAttribute('data-sg-placement', 'in-text');
+  });
+
+  // pointerdown covers middle-click and "open in new tab"; click covers the keyboard.
+  document.addEventListener('pointerdown', label, true);
+  document.addEventListener('click', label, true);
+})();

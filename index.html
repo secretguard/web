@@ -1664,7 +1664,7 @@
   <!-- ═══════════════════════════════════════════════════════════ -->
 </main>
   <script src="cta-coaching.js" defer></script>
-  <script src="footer.js" defer></script>
+  <script src="footer.js?v=20261223" defer></script>
 
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- SCRIPTS -->
@@ -1897,6 +1897,7 @@
       try {
         // Primary: Atlas, which files the message as a lead in Docket.
         let sent = false;
+        let confirmed = false;
         try {
           const res = await fetch(ATLAS_URL, {
             method: 'POST',
@@ -1909,7 +1910,7 @@
             showError(body.message || 'Please check the form and try again.');
             return;
           }
-          sent = res.ok;
+          sent = confirmed = res.ok;
         } catch { /* network failure: fall through to the fallback */ }
         // Fallback: the original Apps Script sheet (no-cors, so unconfirmable).
         if (!sent) {
@@ -1922,6 +1923,15 @@
         }
         statusDiv.textContent = '✓ Message sent successfully!';
         statusDiv.className = 'text-center text-sm mt-3 text-green-400 block';
+        // GA4 lead, same event name as Meet. No form contents are sent, and a
+        // filled honeypot (a bot) is not counted. The fallback can't confirm
+        // delivery, so its leads say so.
+        if (!data.website && typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            lead_source: 'contact-form',
+            delivery: confirmed ? 'confirmed' : 'unconfirmed'
+          });
+        }
         form.reset();
       } catch {
         showError('Error sending. Please email directly.');
