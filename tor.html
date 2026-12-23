@@ -868,7 +868,7 @@ html.light .progress-track{background:rgba(0,0,0,.06)}
   </div>
   <p class="fogtext reveal">Three different Circuit IDs, three separate local labels. Each relay only ever knows its own two immediate neighbors — never the full path.</p>
 
-  <div class="statetable reveal">
+  <div class="statetable reveal" tabindex="0" role="region" aria-label="Entry relay circuit-state table (scrollable)">
     <table>
       <thead><tr><th>In: neighbor</th><th>In: Circuit ID</th><th>Out: neighbor</th><th>Out: Circuit ID</th></tr></thead>
       <tbody>
@@ -1387,6 +1387,8 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
       var dot = document.createElement('button');
       dot.className = 'step-dot';
       dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-selected', 'false');
       dot.setAttribute('aria-label', 'Go to step ' + i);
       dot.dataset.step = i;
       dotsWrap.appendChild(dot);
@@ -1398,7 +1400,9 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
         p.classList.toggle('is-active', parseInt(p.dataset.step,10) === current);
       });
       dots.forEach(function(d){
-        d.classList.toggle('is-active', parseInt(d.dataset.step,10) === current);
+        var on = parseInt(d.dataset.step,10) === current;
+        d.classList.toggle('is-active', on);
+        d.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       prevBtn.disabled = current === 1;
       nextBtn.disabled = current === total;
@@ -1420,6 +1424,6 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
 
 <script src="cta-coaching.js?v=20261226" defer></script>
 <div id="footer-placeholder"></div>
-<script src="/footer.js?v=20261226" defer></script>
+<script src="/footer.js?v=20261227" defer></script>
 </body>
 </html>

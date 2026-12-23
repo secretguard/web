@@ -73,7 +73,7 @@
     /* #dc2626 fallback (red-600) on white text = 4.83:1, meets WCAG AA; the old
        #ef4444 fallback only reached 3.76:1. Pages that define their own --accent
        (e.g. the green services theme) still use that color here unchanged. */
-    + '#sg-footer .sgf-cta-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--accent, #dc2626); color:#fff; text-decoration:none; font-family:var(--font-mono, "JetBrains Mono", monospace); font-size:13px; font-weight:500; padding:10px 16px; border-radius:7px; transition:transform .15s ease, opacity .15s ease; }'
+    + '#sg-footer .sgf-cta-btn{ display:inline-flex; align-items:center; gap:8px; background:#b91c1c; color:#fff; text-decoration:none; font-family:var(--font-mono, "JetBrains Mono", monospace); font-size:13px; font-weight:500; padding:10px 16px; border-radius:7px; transition:transform .15s ease, opacity .15s ease; }'
     + '#sg-footer .sgf-cta-btn:hover{ transform:translateY(-1px); opacity:.92; }'
     + '#sg-footer .sgf-alt{ margin:14px 0 0; font-size:13px; line-height:1.5; }'
     + '#sg-footer .sgf-alt a{ color:var(--t-secondary, #9a9a9a); text-decoration:none; border-bottom:1px solid var(--b-subtle, #242424); transition:color .15s ease, border-color .15s ease; }'
