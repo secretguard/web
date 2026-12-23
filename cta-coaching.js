@@ -51,7 +51,15 @@
   if (/^\/coaching\/?/.test(location.pathname)) return;
   if (document.getElementById('sg-coach-css')) return; // double-injection guard
 
-  var HREF = 'https://folio.sarathg.me/';
+  // Where the button goes and what it says. A page picks one with data-offer;
+  // without it the strip points at Folio's homepage.
+  var FOLIO = 'https://folio.sarathg.me/';
+  var OFFERS = {
+    plans: { href: FOLIO + '#plans', label: 'See the plans' },
+    soc: { href: FOLIO + 'mentorship/soc-analyst-splunk-sentinel', label: 'See the SOC programme' },
+    web: { href: FOLIO + 'mentorship/web-application-security-practitioner', label: 'See the web app programme' }
+  };
+  var DEFAULT_OFFER = { href: FOLIO, label: '1:1 Mentorship' };
 
   var css = ''
     /* Palette: the navbar's mint mentorship colour, dropped to a darker green
@@ -131,6 +139,7 @@
      A page opts in by placing an empty slot where its opening section ends:
        <div id="coaching-cta-strip" data-lead="Building this lab alone?"
             data-tail="I mentor people through exactly this, 1:1." style="min-height:64px"></div>
+     data-offer (plans, soc, web) picks the destination, see OFFERS above.
      data-lead is the bold hook (page-specific, a few words); data-tail is the
      plain continuation. Both fall back to the defaults below. The inline
      min-height reserves the space before this script runs so nothing shifts. */
@@ -141,15 +150,16 @@
   }
   function buildStrip(slot) {
     var lead = slot.getAttribute('data-lead') || 'Working through this on your own?';
-    var tail = slot.getAttribute('data-tail') || 'I mentor people through exactly this, 1:1. Free intake call first.';
+    var tail = slot.getAttribute('data-tail') || 'I mentor people through exactly this, 1:1.';
+    var offer = OFFERS[slot.getAttribute('data-offer')] || DEFAULT_OFFER;
     slot.setAttribute('role', 'note');
     slot.setAttribute('aria-label', '1:1 mentorship');
     slot.innerHTML = ''
       + '<div class="sgs-row">'
       + '  <p class="sgs-copy"><span class="sgs-lead">' + escapeHtml(lead) + '</span> '
       + '    <span>' + escapeHtml(tail) + '</span></p>'
-      + '  <a class="sgs-btn" href="' + HREF + '" data-cta="strip-coaching" data-sg-placement="strip"'
-      + '     data-src="' + SRC + '">1:1 Mentorship <span aria-hidden="true">&rarr;</span></a>'
+      + '  <a class="sgs-btn" href="' + offer.href + '" data-cta="strip-coaching" data-sg-placement="strip"'
+      + '     data-src="' + SRC + '">' + offer.label + ' <span aria-hidden="true">&rarr;</span></a>'
       + '</div>';
   }
 
@@ -175,6 +185,7 @@
       if (!target || !target.parentNode) return;
       var slot = document.createElement('div');
       slot.id = 'coaching-cta-strip';
+      if (mainEl.getAttribute('data-offer')) slot.setAttribute('data-offer', mainEl.getAttribute('data-offer'));
       if (mainEl.getAttribute('data-lead')) slot.setAttribute('data-lead', mainEl.getAttribute('data-lead'));
       if (mainEl.getAttribute('data-tail')) slot.setAttribute('data-tail', mainEl.getAttribute('data-tail'));
       if (inside && !after) target.appendChild(slot);

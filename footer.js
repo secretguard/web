@@ -152,7 +152,7 @@
   if (window.__sgFolioSource) return;
   window.__sgFolioSource = true;
 
-  var ENTRY_PATHS = /^\/(apply|join)?\/?$/; // the Folio pages that read `source`
+  var ENTRY_PATHS = /^\/(apply|join|mentorship\/[a-z0-9-]+)?\/?$/; // the Folio pages that read `source`
 
   function pageLabel() {
     var slug = location.pathname.toLowerCase()
