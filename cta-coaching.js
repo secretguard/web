@@ -56,6 +56,7 @@
   var FOLIO = 'https://folio.sarathg.me/';
   var OFFERS = {
     plans: { href: FOLIO + '#plans', label: 'See the plans' },
+    explorer: { href: FOLIO + '?plan=explorer#plans', label: 'See the Explorer plan', name: 'Explorer plan on Folio' },
     soc: { href: FOLIO + 'mentorship/soc-analyst-splunk-sentinel', label: 'See the SOC programme' },
     web: { href: FOLIO + 'mentorship/web-application-security-practitioner', label: 'See the web app programme' }
   };
@@ -139,7 +140,7 @@
      A page opts in by placing an empty slot where its opening section ends:
        <div id="coaching-cta-strip" data-lead="Building this lab alone?"
             data-tail="I mentor people through exactly this, 1:1." style="min-height:64px"></div>
-     data-offer (plans, soc, web) picks the destination, see OFFERS above.
+     data-offer (plans, explorer, soc, web) picks the destination, see OFFERS above.
      data-lead is the bold hook (page-specific, a few words); data-tail is the
      plain continuation. Both fall back to the defaults below. The inline
      min-height reserves the space before this script runs so nothing shifts. */
@@ -153,7 +154,7 @@
     var tail = slot.getAttribute('data-tail') || 'I mentor people through exactly this, 1:1.';
     var offer = OFFERS[slot.getAttribute('data-offer')] || DEFAULT_OFFER;
     slot.setAttribute('role', 'note');
-    slot.setAttribute('aria-label', '1:1 mentorship');
+    slot.setAttribute('aria-label', offer.name || '1:1 mentorship');
     slot.innerHTML = ''
       + '<div class="sgs-row">'
       + '  <p class="sgs-copy"><span class="sgs-lead">' + escapeHtml(lead) + '</span> '
