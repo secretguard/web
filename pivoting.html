@@ -27,7 +27,7 @@
       "url": "https://sarathg.me/pivoting.html",
       "mainEntityOfPage": "https://sarathg.me/pivoting.html",
       "datePublished": "2026-07-21",
-      "dateModified": "2026-09-04",
+      "dateModified": "2026-12-23",
       "author": {
         "@id": "https://sarathg.me/#sarath"
       },
@@ -40,8 +40,9 @@
       "@id": "https://sarathg.me/#sarath",
       "name": "Sarath G",
       "jobTitle": "Application Security Consultant & International Cybersecurity Trainer",
+      "description": "Sarath G is an application security consultant and international cybersecurity trainer with 9+ years of experience and 1,600+ instruction hours delivered to central banks, government agencies and Fortune 500 firms across 10+ countries.",
       "url": "https://sarathg.me/",
-      "image": "https://sarathg.me/assets/og/pivoting.png",
+      "image": "https://sarathg.me/assets/sarath-profile.jpg",
       "sameAs": [
         "https://www.linkedin.com/in/sarathcybersec/",
         "https://github.com/secretguard",
@@ -402,7 +403,7 @@ html:not(.light) #root #coaching-cta-strip{
 <main data-sg-strip-in=".concepts-inner" data-lead="Working this lab on your own?" data-tail="I mentor people through pivoting and AD labs, 1:1, and mark the write-ups. Free intake call first.">
     <div id="root"><div style="font-family:-apple-system,'Segoe UI',sans-serif;background:#0a0e14;color:#e2e8f0;padding:32px 20px;max-width:860px;margin:0 auto;line-height:1.6">
 <h1 style="font-size:2rem;font-weight:800;margin:0 0 12px">Pivoting, tunneling &amp; port forwarding: a hands-on lab</h1>
-<p style="font-size:1.05rem;color:#94a3b8;margin:0 0 28px;max-width:640px">Toggle between the four modes below and watch what actually changes.</p>
+<p style="font-size:1.05rem;color:#94a3b8;margin:0 0 28px;max-width:640px">Pivoting means using a machine you have already compromised as a relay to reach a network you cannot reach directly. Port forwarding moves one port through that relay; tunneling carries whole connections through it. Toggle the modes below to see each one, then practise in the free two-network lab.</p>
 <section id="setup" style="margin-bottom:40px">
   <h2 style="font-size:1.5rem;font-weight:700;color:#9c6b12;margin:0 0 6px">Lab Setup — Two Networks, Three Machines</h2>
   <p style="color:#94a3b8;margin:0 0 20px">The network topology IS the lesson. Get the two host-only networks wired correctly and pivoting stops being an abstract diagram.</p>
@@ -1375,7 +1376,7 @@ function ConceptsView({ onGoLab }) {
     h("div", { className: "concepts-inner" },
       h("p", { className: "concepts-eyebrow" }, "FOUR TERMS, ONE RELAY"),
       h("h1", { className: "concepts-title" }, "Pivoting, tunneling & port forwarding: a hands-on lab"),
-      h("p", { className: "concepts-sub" }, "Toggle between the four modes below and watch what actually changes."),
+      h("p", { className: "concepts-sub" }, "Pivoting means using a machine you have already compromised as a relay to reach a network you cannot reach directly. Port forwarding moves one port through that relay; tunneling carries whole connections through it. Toggle the modes below to see each one, then practise in the free two-network lab."),
       h("div", { className: "mode-switch" }, modes.map(m => h("button", {
         key: m.id,
         className: "mode-btn" + (m.id === modeId ? " active" : ""),
@@ -1542,7 +1543,7 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
       <li><a href="/cpent-cheatsheet">CPENT exam cheat sheet</a><span>Where double pivoting fits in the 24-hour exam</span></li>
       <li><a href="/blog/certified-not-capable.html">Certified but can't hack a live target?</a><span>Close the gap between the exam and the box</span></li>
     </ul>
-    <p class="sgr-foot">Working through this for a job, not a hobby? <a href="/coaching/">1:1 mentorship</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
+    <p class="sgr-foot">Working through this for a job, not a hobby? <a href="https://folio.sarathg.me/">1:1 mentorship</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
   </div>
 </nav>
 </main>
