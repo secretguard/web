@@ -259,6 +259,28 @@ body {
 .prose li::marker { color: var(--t-faint); }
 .prose ol li::marker { color: var(--t-meta); font-family: var(--font-mono); font-size: 0.9em; }
 
+/* ── Free-call box: the one offer at the end of a career post ── */
+.call-box {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--b-medium);
+  border-radius: 14px;
+}
+.prose .call-box p { margin-top: 0.4rem; }
+.prose .call-box .call-box-title { margin-top: 0; color: var(--t-primary); font-weight: 650; font-size: 1.1rem; }
+.call-box-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; margin-top: 1.1rem; }
+.prose .call-box-main {
+  padding: 0.75rem 1.3rem;
+  background: #dc2626;
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.prose .call-box-main:hover { background: #b91c1c; color: #fff; }
+@media (max-width: 480px) { .prose .call-box-main { width: 100%; text-align: center; } }
+
 /* ── Post footer nav ── */
 .post-nav {
   margin-top: 4rem;
