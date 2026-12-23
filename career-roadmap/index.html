@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ML4GP9590F');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cybersecurity Career Roadmap: zero to first job | Sarath G</title>
+<meta name="description" content="A free, step-by-step roadmap from beginner to your first penetration testing or SOC analyst job. Five stages, free resources for each, and what to show employers. By Sarath G.">
+<link rel="canonical" href="https://sarathg.me/career-roadmap/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Free Cybersecurity Career Roadmap | Sarath G">
+<meta property="og:description" content="Five stages from beginner to your first pentest or SOC job, with free resources for each.">
+<meta property="og:url" content="https://sarathg.me/career-roadmap/">
+<meta property="og:image" content="https://sarathg.me/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/assets/fonts/gf/inter-jetbrains-mono-outfit-42a2ff.css">
+<style>
+  :root{
+    --t-primary:#f5f5f5; --t-secondary:#b4b4b4; --t-muted:#8a8a8a;
+    --bg-page:#0a0a0a; --bg-card:#131313; --b-subtle:#262626;
+    --red:#ef4444; --green:#0B6B4A; --green-hi:#0e8a5f;
+  }
+  html.light{
+    --t-primary:#1a1a1a; --t-secondary:rgba(0,0,0,.70); --t-muted:rgba(0,0,0,.58);
+    --bg-page:#f2f0ec; --bg-card:#ffffff; --b-subtle:#d9d5cd; --red:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg-page);color:var(--t-primary);font-family:'Inter',sans-serif;line-height:1.65}
+  main{max-width:860px;margin:0 auto;padding:120px 22px 80px}
+  h1,h2,h3{font-family:'Outfit',sans-serif;line-height:1.15}
+  h1{font-size:clamp(2rem,5vw,3.2rem);margin:.6rem 0 1rem}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 .6rem}
+  h3{font-size:1.1rem;margin:1.2rem 0 .4rem}
+  p,li{color:var(--t-secondary)}
+  a{color:inherit}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-hi)}
+  html.light .eyebrow{color:var(--green)}
+  .lead{font-size:1.1rem;max-width:640px}
+  .card{background:var(--bg-card);border:1px solid var(--b-subtle);border-radius:22px;padding:28px}
+  .gets{list-style:none;margin:1.6rem 0;display:grid;gap:.6rem}
+  .gets li::before{content:"\2713";color:var(--green-hi);font-weight:700;margin-right:.6rem}
+  form{display:grid;gap:14px;margin-top:6px}
+  .row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media (max-width:600px){.row{grid-template-columns:1fr}}
+  label{display:grid;gap:6px;font-size:.8rem;color:var(--t-muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+  input,select{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;padding:12px 14px;border-radius:12px;border:1px solid var(--b-subtle);background:var(--bg-page);color:var(--t-primary)}
+  input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--green-hi);outline-offset:2px}
+  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;background:var(--green);color:#fff}
+  .btn:hover{background:var(--green-hi)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .fine{font-size:.8rem;color:var(--t-muted)}
+  #form-status{font-size:.9rem;color:var(--red)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #roadmap{margin-top:56px}
+  #roadmap[hidden]{display:none}
+  .stage{border-left:3px solid var(--green);padding:4px 0 4px 22px;margin:40px 0}
+  .stage .when{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--t-muted);text-transform:uppercase;letter-spacing:.1em}
+  .stage ul{margin:.4rem 0 0 1.1rem}
+  .tracks{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:12px}
+  @media (max-width:700px){.tracks{grid-template-columns:1fr}}
+  .tracks .card{padding:20px}
+  .done{margin-top:56px;text-align:left}
+  .tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .linkbtn{background:none;border:0;font:inherit;color:var(--t-muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  @media print{
+    #sg-navbar,#sg-footer,#capture,.tools,.done .btn{display:none!important}
+    body{background:#fff;color:#000} p,li{color:#222} main{padding:0}
+  }
+</style>
+</head>
+<body>
+<script src="/navbar.js?v=20261204"></script>
+
+<main>
+  <section id="capture">
+    <p class="eyebrow">Free guide</p>
+    <h1>The cybersecurity career roadmap: from zero to your first job</h1>
+    <p class="lead">The same plan I use to start one-to-one mentees, written down. Five stages, roughly six to nine months at 10 to 12 hours a week, with free resources for every step.</p>
+    <ul class="gets">
+      <li>What to learn first, and what to skip</li>
+      <li>How to choose between penetration testing and SOC analyst</li>
+      <li>The free labs and courses worth your time</li>
+      <li>What to show employers so your CV gets past screening</li>
+    </ul>
+    <div class="card">
+      <form id="roadmap-form" novalidate>
+        <div class="row">
+          <label>Name <input type="text" name="name" required autocomplete="name" maxlength="120"></label>
+          <label>Email <input type="email" name="email" required autocomplete="email" maxlength="200"></label>
+        </div>
+        <label>Where are you now?
+          <select name="stage" required>
+            <option value="">Choose one</option>
+            <option>Student, no security experience yet</option>
+            <option>Working in IT, want to move into security</option>
+            <option>Working in another field, switching careers</option>
+            <option>Already in security, want to level up</option>
+          </select>
+        </label>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div><button type="submit" class="btn" id="roadmap-btn">Get the free roadmap</button></div>
+        <p id="form-status" role="alert"></p>
+        <p class="fine">No spam. I may email you once or twice about mentorship; reply "stop" any time. See the <a href="/privacy/">privacy notice</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <article id="roadmap" hidden>
+    <p class="eyebrow">Your roadmap</p>
+    <h2>Five stages to your first cybersecurity job</h2>
+    <p>Work through these in order. The time estimates assume 10 to 12 hours a week. Going faster is fine; skipping stages is not.</p>
+
+    <section class="stage">
+      <p class="when">Stage 1 · Weeks 1 to 6</p>
+      <h3>Learn how computers and networks actually work</h3>
+      <p>Every security job assumes these basics. Most people who get stuck later skipped this.</p>
+      <ul>
+        <li>Networking: IP addresses, ports, TCP and UDP, DNS, HTTP and HTTPS.</li>
+        <li>Linux command line: moving around, files, permissions, processes.</li>
+        <li>Basic scripting in Python or Bash, enough to automate a small task.</li>
+        <li>Free: TryHackMe "Pre Security" path, OverTheWire Bandit, Professor Messer's Network+ videos.</li>
+      </ul>
+    </section>
+
+    <section class="stage">
+      <p class="when">Stage 2 · Week 7</p>
+      <h3>Pick one direction</h3>
+      <p>Trying to learn everything is the most common reason people stall. Pick one track for now; you can switch later.</p>
+      <div class="tracks">
+        <div class="card"><h3>Penetration testing (VAPT)</h3><p>You break into web apps and networks with permission and write up what you found. Suits people who enjoy puzzles and building things.</p></div>
+        <div class="card"><h3>SOC analyst</h3><p>You watch alerts, investigate suspicious activity and decide what is real. The larger number of entry-level openings in India. Suits calm, methodical people.</p></div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <p class="when">Stage 3 · Weeks 8 to 20</p>
+      <h3>Build the core skills of your track</h3>
+      <p><strong>Penetration testing:</strong></p>
+      <ul>
+        <li>The OWASP Top 10 and how to test each one.</li>
+        <li>Burp Suite for intercepting and changing web traffic.</li>
+        <li>Free: PortSwigger Web Security Academy (the best free web security course there is).</li>
+        <li>Practice boxes on TryHackMe or Hack The Box, then my free <a href="/pivoting.html">pivoting and tunnelling lab</a> and <a href="/osint.html">OSINT guide</a>.</li>
+      </ul>
+      <p style="margin-top:1rem"><strong>SOC analyst:</strong></p>
+      <ul>
+        <li>How a SIEM works, and reading Windows event logs.</li>
+        <li>MITRE ATT&amp;CK: mapping what you see to how attackers operate.</li>
+        <li>Triage: phishing emails, suspicious logins, malware alerts.</li>
+        <li>Free: my <a href="/wazuh.html">Wazuh lab</a>, <a href="/soc_splunk.html">Splunk SOC lab</a> and <a href="/forensics-lab/">digital forensics case</a>, plus Splunk's free training.</li>
+      </ul>
+    </section>
+
+    <section class="stage">
+      <p class="when">Stage 4 · Weeks 21 to 26</p>
+      <h3>Turn skills into proof</h3>
+      <p>Employers hire evidence, not course completions.</p>
+      <ul>
+        <li>Write three reports the way a real team would: what you found, how bad it is, how to fix it.</li>
+        <li>Put them on GitHub or a simple blog, alongside your lab write-ups.</li>
+        <li>Take one entry-level certification that job listings in your target city ask for (often CompTIA Security+, CEH or eJPT). One, not five.</li>
+      </ul>
+    </section>
+
+    <section class="stage">
+      <p class="when">Stage 5 · Week 27 onwards</p>
+      <h3>Get hired</h3>
+      <ul>
+        <li>A one-page CV where every skill points to something you built or tested.</li>
+        <li>A LinkedIn profile that matches it, with your reports linked.</li>
+        <li>Apply widely, and practise the interview: explain a finding, walk through an alert, talk about a lab you are proud of.</li>
+        <li>Track every application. Ten good applications a week beats fifty copies of the same CV.</li>
+      </ul>
+    </section>
+
+    <div class="done card">
+      <h2>Want someone to walk this with you?</h2>
+      <p>On Folio I turn this roadmap into your own plan, starting from where you are, with weekly one-to-one sessions, labs I review, and interview practice until you are hired.</p>
+      <div class="tools">
+        <a class="btn" href="https://folio.sarathg.me/?source=sarathg.me&amp;campaign=career-roadmap" data-sg-placement="roadmap-end">Start on Folio</a>
+        <button type="button" class="linkbtn" onclick="window.print()">Save this roadmap as a PDF</button>
+      </div>
+    </div>
+  </article>
+</main>
+
+<script>
+  (function () {
+    var KEY = 'sg_roadmap_unlocked';
+    var form = document.getElementById('roadmap-form');
+    var roadmap = document.getElementById('roadmap');
+    var status = document.getElementById('form-status');
+    var btn = document.getElementById('roadmap-btn');
+    // Same endpoint as the homepage contact form: Atlas files it as a Docket lead.
+    var ATLAS_URL = 'https://atlas.sarathg.me/api/inquiry';
+
+    function unlock(scroll) {
+      roadmap.hidden = false;
+      if (scroll) roadmap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      var d = Object.fromEntries(new FormData(form).entries());
+      if (!d.name.trim()) { status.textContent = 'Please tell me your name.'; return; }
+      if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(d.email.trim())) { status.textContent = 'Please enter a valid email address.'; return; }
+      if (!d.stage) { status.textContent = 'Please choose where you are now.'; return; }
+      btn.disabled = true; btn.textContent = 'Sending...';
+      if (!d.website) {
+        try {
+          var res = await fetch(ATLAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: d.name.trim(), email: d.email.trim(), website: d.website,
+              subject: 'Free career roadmap request',
+              message: 'Downloaded the free career roadmap. Current stage: ' + d.stage + '.',
+              page: location.href
+            })
+          });
+          if (res.status === 400) {
+            var body = await res.json().catch(function () { return {}; });
+            status.textContent = body.message || 'Please check the form and try again.';
+            btn.disabled = false; btn.textContent = 'Get the free roadmap';
+            return;
+          }
+        } catch (err) { /* never block the reader on a network error */ }
+      }
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      if (typeof window.gtag === 'function') gtag('event', 'generate_lead', { lead_source: 'career_roadmap' });
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'career-roadmap' });
+      btn.textContent = 'Sent. Your roadmap is below.';
+      unlock(true);
+    });
+  })();
+</script>
+<script src="/footer.js" defer></script>
+</body>
+</html>
