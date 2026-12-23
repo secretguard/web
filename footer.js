@@ -169,6 +169,15 @@
     a.search += (a.search ? '&' : '?') + 'source=' + pageLabel();
   }
 
+  // navbar.js and cta-coaching.js count clicks only on mentorship links that carry
+  // data-sg-placement. Links inside articles had none, so tag them. Links with
+  // data-cta are counted by /programme/ itself.
+  document.querySelectorAll('a[href]:not([data-sg-placement]):not([data-cta])').forEach(function (a) {
+    var toFolio = a.hostname === 'folio.sarathg.me' && ENTRY_PATHS.test(a.pathname);
+    var toCoaching = a.hostname === location.hostname && /^\/coaching\/?$/.test(a.pathname);
+    if (toFolio || toCoaching) a.setAttribute('data-sg-placement', 'in-text');
+  });
+
   // pointerdown covers middle-click and "open in new tab"; click covers the keyboard.
   document.addEventListener('pointerdown', label, true);
   document.addEventListener('click', label, true);
