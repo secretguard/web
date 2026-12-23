@@ -6,8 +6,7 @@
 > Southeast Asia, Europe, Africa and the Middle East, including central
 > banks, government agencies and Fortune 500 firms. 30,000+ people trained
 > across a career of corporate, college, bootcamp and public sessions.
-> Certifications: CEH Master, CPENT, LPT Master, CHFI, CEI, CASE .NET,
-> ISC2 CC, WAHS.
+> Certifications: CEH Master, CPENT, LPT Master, CHFI, CEI, ISC2 CC, WAHS.
 > Author of "Certified and Clueless" and the DARE training framework.
 
 ## Services
