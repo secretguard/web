@@ -62,6 +62,17 @@
   };
   var DEFAULT_OFFER = { href: FOLIO, label: '1:1 Mentorship' };
 
+  // Second, quieter link: the free 15-minute call on Meet. Every strip shows it
+  // except the Explorer ones, whose readers are beginners starting on their own.
+  // utm_campaign names the page, so Meet can show which page led to a booking.
+  function callHref() {
+    var slug = location.pathname.toLowerCase()
+      .replace(/(index)?\.html$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return 'https://meet.sarathg.me/?type=scoping&focus=1&utm_source=sarathg.me&utm_medium=referral&utm_campaign=call-' + (slug || 'home');
+  }
+
   var css = ''
     /* Palette: the navbar's mint mentorship colour, dropped to a darker green
        on the light theme for contrast. */
@@ -110,6 +121,14 @@
     + '  background:var(--sgc-accent); color:var(--sgc-on-accent); text-decoration:none;'
     + '}'
     + '#coaching-cta-strip .sgs-btn:focus-visible{ outline:2px solid var(--sgc-accent); outline-offset:3px; }'
+    + '#coaching-cta-strip .sgs-actions{ flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; }'
+    + '#coaching-cta-strip .sgs-call{'
+    + '  display:inline-flex; align-items:center; min-height:28px; padding:2px 6px;'
+    + '  color:var(--sgc-ink-2); font-size:13px; line-height:1.3;'
+    + '  text-decoration:underline; text-underline-offset:3px;'
+    + '}'
+    + '#coaching-cta-strip .sgs-call:hover{ color:var(--sgc-ink); }'
+    + '#coaching-cta-strip .sgs-call:focus-visible{ outline:2px solid var(--sgc-accent); outline-offset:3px; }'
     + '@media (prefers-reduced-motion:no-preference){'
     + '  #coaching-cta-strip .sgs-btn{ transition:background-color .18s ease, color .18s ease; }'
     + '}'
@@ -120,7 +139,9 @@
     + '    border-left:1px solid var(--sgc-border); border-top:4px solid var(--sgc-bar);'
     + '  }'
     + '  #coaching-cta-strip .sgs-copy{ font-size:14.5px; }'
+    + '  #coaching-cta-strip .sgs-actions{ align-items:stretch; }'
     + '  #coaching-cta-strip .sgs-btn{ justify-content:center; width:100%; min-height:42px; }'
+    + '  #coaching-cta-strip .sgs-call{ justify-content:center; min-height:40px; font-size:14px; }'
     + '}'
     + '@media (forced-colors:active){'
     + '  #coaching-cta-strip .sgs-row{ border:1px solid CanvasText; }'
@@ -159,8 +180,10 @@
       + '<div class="sgs-row">'
       + '  <p class="sgs-copy"><span class="sgs-lead">' + escapeHtml(lead) + '</span> '
       + '    <span>' + escapeHtml(tail) + '</span></p>'
-      + '  <a class="sgs-btn" href="' + offer.href + '" data-cta="strip-coaching" data-sg-placement="strip"'
+      + '  <div class="sgs-actions"><a class="sgs-btn" href="' + offer.href + '" data-cta="strip-coaching" data-sg-placement="strip"'
       + '     data-src="' + SRC + '">' + offer.label + ' <span aria-hidden="true">&rarr;</span></a>'
+      + (offer === OFFERS.explorer ? '' : '<a class="sgs-call" href="' + callHref().replace(/&/g, '&amp;') + '" data-call="strip">or book a free 15-minute call</a>')
+      + '</div>'
       + '</div>';
   }
 

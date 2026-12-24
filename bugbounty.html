@@ -1172,6 +1172,8 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
       var dot = document.createElement('button');
       dot.className = 'step-dot';
       dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-selected', 'false');
       dot.setAttribute('aria-label', 'Go to step ' + i);
       dot.dataset.step = i;
       dotsWrap.appendChild(dot);
@@ -1183,7 +1185,9 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
         p.classList.toggle('is-active', parseInt(p.dataset.step,10) === current);
       });
       dots.forEach(function(d){
-        d.classList.toggle('is-active', parseInt(d.dataset.step,10) === current);
+        var on = parseInt(d.dataset.step,10) === current;
+        d.classList.toggle('is-active', on);
+        d.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       prevBtn.disabled = current === 1;
       nextBtn.disabled = current === total;
@@ -1203,8 +1207,8 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
 })();
 </script>
 
-<script src="cta-coaching.js?v=20261225" defer></script>
+<script src="cta-coaching.js?v=20261226" defer></script>
 <div id="footer-placeholder"></div>
-<script src="/footer.js?v=20261224" defer></script>
+<script src="/footer.js?v=20261227" defer></script>
 </body>
 </html>

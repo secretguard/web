@@ -12,7 +12,7 @@ If you work in IT support, helpdesk, sysadmin work, or general development, you 
 
 Knowing how a network works is not the same as knowing how it's attacked. This layer has to be built deliberately.
 
-**TryHackMe's "Pre Security" and "Complete Beginner" paths** are free or very low cost, and structured specifically for this transition, they assume general IT knowledge and build security-specific concepts on top of it, which fits your starting point better than a path built for someone with zero technical background.
+**TryHackMe's "Pre Security" and "Cyber Security 101" paths** are free or very low cost, and structured specifically for this transition, they assume general IT knowledge and build security-specific concepts on top of it, which fits your starting point better than a path built for someone with zero technical background.
 
 Work through this before touching offensive tooling. It's tempting to skip straight to "hacking" content, resist that, the fundamentals underneath it are what make the tooling make sense later instead of feeling like memorized commands.
 

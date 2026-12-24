@@ -136,6 +136,7 @@
     "@type": "Book",
     "@id": "https://sarathg.me/#certified-and-clueless",
     "name": "Certified and Clueless",
+    "isbn": "9789360381264",
     "author": {"@id": "https://sarathg.me/#sarath"},
     "about": "Cybersecurity training design and the DARE Framework",
     "url": "https://dare.sarathg.me/"
@@ -193,7 +194,7 @@
       /* Text */
       --t-primary:        rgba(255,255,255,0.92);
       --t-secondary:      rgba(255,255,255,0.65);
-      --t-muted:          rgba(255,255,255,0.44);
+      --t-muted:          rgba(255,255,255,0.58);
       --t-faint:          rgba(255,255,255,0.22);
       --t-input:          rgba(255,255,255,1);
       --t-placeholder:    rgba(255,255,255,0.22);
@@ -860,7 +861,7 @@
     <div class="container mx-auto max-w-7xl px-4 sm:px-6">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x divide-[var(--b-subtle)]">
         <div class="text-center px-4 fade-in-scroll">
-          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="10">0</div>
+          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="10">10+</div>
           <div class="text-[10px] sm:text-xs font-mono t-muted uppercase tracking-widest mt-1">Countries</div>
         </div>
         <div class="text-center px-4 fade-in-scroll">
@@ -868,11 +869,11 @@
           <div class="text-[10px] sm:text-xs font-mono t-muted uppercase tracking-widest mt-1">Participants</div>
         </div>
         <div class="text-center px-4 fade-in-scroll">
-          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="20">0</div>
+          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="20">20+</div>
           <div class="text-[10px] sm:text-xs font-mono t-muted uppercase tracking-widest mt-1">Organizations</div>
         </div>
         <div class="text-center px-4 fade-in-scroll">
-          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="10">0</div>
+          <div class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-1 counter" data-target="7" data-suffix="">7</div>
           <div class="text-[10px] sm:text-xs font-mono t-muted uppercase tracking-widest mt-1">Certifications</div>
         </div>
       </div>
@@ -1291,15 +1292,6 @@
           <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono t-faint"><span class="text-red-400">Awareness Demo</span><span>·</span><span>Social Engineering</span></div>
         </a>
 
-        <a href="https://tv.sarathg.me/" target="_blank" rel="noopener" class="group p-6 sm:p-8 rounded-3xl bg-card border b-subtle theme-card flex flex-col h-full fade-in-scroll">
-          <div class="flex justify-between items-center mb-5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 sm:w-10 sm:h-10 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 t-faint group-hover:text-[var(--t-primary)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </div>
-          <h3 class="text-lg sm:text-xl font-display font-bold t-primary mb-2.5 group-hover:text-red-400 transition-colors">vyu</h3>
-          <p class="t-muted text-sm leading-relaxed flex-grow">Live TV streaming for global channels with advanced content filtering and rapid auto-switching capabilities.</p>
-          <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono t-faint"><span>Streaming</span><span>·</span><span>Web Interface</span></div>
-        </a>
 
         <a href="https://parallax.sarathg.me/" target="_blank" rel="noopener" class="group p-6 sm:p-8 rounded-3xl bg-card border b-subtle theme-card flex flex-col h-full fade-in-scroll">
           <div class="flex justify-between items-center mb-5">
@@ -1387,30 +1379,6 @@
         <div class="section-eyebrow justify-center">Testimonials</div>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold t-primary mb-4">What People Say</h2>
         <p class="t-muted text-base sm:text-lg">Real feedback from training participants and mentees across the globe.</p>
-      </div>
-
-      <!--
-        OUTCOME STORIES: full name, role, and a measurable result. Hidden until filled.
-        To publish: replace each [placeholder], delete any card you have no story for,
-        then remove the `hidden` attribute on the section below. Get written consent
-        before using a full name, and keep a photo only if they sent one.
-      -->
-      <div id="outcomes" class="grid md:grid-cols-3 gap-5 mb-12 sm:mb-14" hidden>
-        <figure class="rounded-3xl bg-card border border-red-500/15 theme-card p-6 sm:p-7 flex flex-col">
-          <p class="text-xs font-mono uppercase tracking-widest text-red-500 mb-3">[Outcome, e.g. Hired as SOC Analyst L1]</p>
-          <blockquote class="t-secondary text-sm leading-relaxed mb-5">"[One or two sentences in their own words about what changed.]"</blockquote>
-          <figcaption class="mt-auto pt-4 border-t b-subtle"><p class="t-primary font-semibold text-sm">[Full Name]</p><p class="t-faint text-xs mt-0.5">[Role, Company] · [Mentee or Corporate training]</p></figcaption>
-        </figure>
-        <figure class="rounded-3xl bg-card border border-red-500/15 theme-card p-6 sm:p-7 flex flex-col">
-          <p class="text-xs font-mono uppercase tracking-widest text-red-500 mb-3">[Outcome, e.g. Team fixed 40 findings in 6 weeks]</p>
-          <blockquote class="t-secondary text-sm leading-relaxed mb-5">"[Quote]"</blockquote>
-          <figcaption class="mt-auto pt-4 border-t b-subtle"><p class="t-primary font-semibold text-sm">[Full Name]</p><p class="t-faint text-xs mt-0.5">[Role, Company]</p></figcaption>
-        </figure>
-        <figure class="rounded-3xl bg-card border border-red-500/15 theme-card p-6 sm:p-7 flex flex-col">
-          <p class="text-xs font-mono uppercase tracking-widest text-red-500 mb-3">[Outcome, e.g. Passed OSCP on first attempt]</p>
-          <blockquote class="t-secondary text-sm leading-relaxed mb-5">"[Quote]"</blockquote>
-          <figcaption class="mt-auto pt-4 border-t b-subtle"><p class="t-primary font-semibold text-sm">[Full Name]</p><p class="t-faint text-xs mt-0.5">[Role, Company]</p></figcaption>
-        </figure>
       </div>
 
       <!-- Masonry columns -->
@@ -1805,8 +1773,8 @@
   <!-- FOOTER -->
   <!-- ═══════════════════════════════════════════════════════════ -->
 </main>
-  <script src="cta-coaching.js?v=20261225" defer></script>
-  <script src="footer.js?v=20261224" defer></script>
+  <script src="cta-coaching.js?v=20261226" defer></script>
+  <script src="footer.js?v=20261227" defer></script>
 
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- SCRIPTS -->
@@ -1879,6 +1847,7 @@
       // Counter animation
       document.querySelectorAll('.counter').forEach(counter => {
         const target = parseInt(counter.getAttribute('data-target'));
+        const suffix = counter.hasAttribute('data-suffix') ? counter.getAttribute('data-suffix') : '+';
         ScrollTrigger.create({
           trigger: counter,
           start: 'top 85%',
@@ -1888,7 +1857,7 @@
             const step = target / 40;
             const timer = setInterval(() => {
               start = Math.min(start + step, target);
-              counter.textContent = Math.floor(start) + '+';
+              counter.textContent = Math.floor(start) + suffix;
               if (start >= target) clearInterval(timer);
             }, 40);
           }
