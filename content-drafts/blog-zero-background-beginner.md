@@ -22,7 +22,7 @@ If you're a student, or coming from a field with no overlap with computers at al
 
 **3. Core security concepts (3 to 4 weeks).** Professor Messer's Security+ series, free on YouTube, or TryHackMe's "Pre Security" learning path, covers the concepts, common attack types, basic cryptography, authentication, without assuming you already know how to attack anything.
 
-**4. Guided hands-on practice (ongoing from here).** TryHackMe's "Complete Beginner" path, and later HackTheBox's "Starting Point" tier, both free or nearly free, give you guided labs before you're expected to work anything blind.
+**4. Guided hands-on practice (ongoing from here).** TryHackMe's "Cyber Security 101" path, and later HackTheBox's "Starting Point" tier, both free or nearly free, give you guided labs before you're expected to work anything blind.
 
 That's roughly three months of fundamentals before touching genuinely unguided practice. This is not a slow timeline, it's the actual timeline. Content promising "job-ready in 30 days" from zero is selling a feeling, not a real outcome.
 

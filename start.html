@@ -55,14 +55,16 @@
     <!-- Deferred: the inline script below waits for DOMContentLoaded before using gsap/ScrollTrigger. -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- FontAwesome loaded without blocking first paint (icons are decorative; this was ~750ms of the mobile LCP). -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
     <style>
         :root {
             --red: #ef4444; --red-dark: #dc2626;
             --bg-page: #050505; --bg-section: #0a0a0a;
             --bg-card: rgba(255,255,255,0.035); --bg-card-solid: #111111;
             --t-primary: rgba(255,255,255,0.92); --t-secondary: rgba(255,255,255,0.65);
-            --t-muted: rgba(255,255,255,0.44); --t-faint: rgba(255,255,255,0.22);
+            --t-muted: rgba(255,255,255,0.58); --t-faint: rgba(255,255,255,0.22);
             --b-subtle: rgba(255,255,255,0.06); --b-card: rgba(255,255,255,0.09);
             --b-medium: rgba(255,255,255,0.15); --dot-opacity: 0.5;
             --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
@@ -269,7 +271,7 @@
                                     <div class="mt-4 p-4 rounded-2xl bg-white/[0.03] border-l-2 border-red-500/40 border border-white/8">
                                         <p class="text-[10px] font-mono text-red-400 uppercase tracking-widest mb-2">Learning Principle</p>
                                         <p class="text-white text-sm font-semibold mb-1">Use the DARE Framework for every lab you do.</p>
-                                        <p class="text-white/50 text-sm leading-relaxed"><strong class="text-white/80">D</strong>econstruct how the system works first. <strong class="text-white/80">A</strong>ttack it. <strong class="text-white/80">R</strong>emediate : Run the same attack against the patched version. <strong class="text-white/80">E</strong>xchange : Witch sides and ask: how would I detect this? One lab, four stages. This is what separates understanding from procedure.</p>
+                                        <p class="text-white/50 text-sm leading-relaxed"><strong class="text-white/80">D</strong>econstruct how the system works first. <strong class="text-white/80">A</strong>ttack it. <strong class="text-white/80">R</strong>emediate : Run the same attack against the patched version. <strong class="text-white/80">E</strong>xchange : Switch sides and ask: how would I detect this? One lab, four stages. This is what separates understanding from procedure.</p>
                                         <a href="https://sarathg.me/dare.html" target="_blank" class="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-red-400 hover:text-red-300 border-b border-red-400/30 pb-0.5 transition-colors"><i class="fas fa-external-link-alt text-[10px]"></i> Read the DARE Framework</a>
                                     </div>
                                     <a href="https://sarathg.me/osint.html" target="_blank" class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.03] border-l-2 border-red-500/60 border border-white/8 hover:bg-white/[0.06] hover:border-l-red-400 transition-all group">
@@ -873,13 +875,21 @@
         </div>
     </section>
 </main>
-    <script src="cta-coaching.js?v=20261225" defer></script>
-    <script src="footer.js?v=20261224" defer></script>
+    <script src="cta-coaching.js?v=20261226" defer></script>
+    <script src="footer.js?v=20261227" defer></script>
 
     <script>
         // Deferred GSAP/ScrollTrigger load after parsing, so this waits for
         // DOMContentLoaded (which fires after deferred scripts run) before using them.
         document.addEventListener('DOMContentLoaded', function () {
+            // If the GSAP CDN is blocked or down, show the page instead of leaving it blank.
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                document.querySelectorAll('.fade-up, .group').forEach((el) => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                });
+                return;
+            }
             gsap.registerPlugin(ScrollTrigger);
 
             const fadeUpElements = gsap.utils.toArray('.fade-up');
@@ -912,6 +922,12 @@
             nextBtn.querySelector('i').classList.add('text-red-500');
             const currentPane = document.querySelector('.tab-pane.active');
             const nextPane = document.getElementById('pane-' + tabId);
+            if (typeof gsap === 'undefined') {
+                currentPane.classList.remove('active');
+                nextPane.classList.add('active');
+                nextPane.style.opacity = '1';
+                return;
+            }
             gsap.to(currentPane, {
                 opacity: 0, x: -10, duration: 0.25, ease: "power2.in",
                 onComplete: () => {
