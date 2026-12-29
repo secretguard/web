@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ML4GP9590F');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sample Pentest Report Review: One Finding, Marked | Sarath G</title>
+  <meta name="description" content="See how a pentest finding gets reviewed: a sample API finding, comments against five criteria, the corrected version and a re-test you can run yourself." />
+  <meta name="author" content="Sarath G" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sarathg.me/sample-review/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Sample Pentest Report Review: One Finding, Marked" />
+  <meta property="og:description" content="See how a pentest finding gets reviewed: a sample API finding, comments against five criteria, the corrected version and a re-test you can run yourself." />
+  <meta property="og:url" content="https://sarathg.me/sample-review/" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/sample-review.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A sample finding, marked | Sarath G" />
+  <meta property="og:site_name" content="Sarath G Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sample Pentest Report Review: One Finding, Marked" />
+  <meta name="twitter:description" content="See how a pentest finding gets reviewed: a sample API finding, comments against five criteria, the corrected version and a re-test you can run yourself." />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/sample-review.png" />
+
+  <!-- Theme resolved before first paint so there is no flash of the wrong one.
+       navbar.js owns the switch (toggles html.light, stores 'theme' in
+       localStorage). Site default is dark when no preference is stored. -->
+  <script>
+  (function(){try{
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  }catch(e){}})();
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261225" />
+  <style>
+.tbl { overflow-x: auto; border: 1px solid var(--b-card); border-radius: 12px; background: var(--bg-card); }
+    .tbl table { width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.5; }
+    .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 0.75rem 1rem; border-bottom: 1px solid var(--b-subtle); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl th { color: var(--t-primary); font-weight: 650; }
+    .tbl td { color: var(--t-prose); }
+    @media (max-width: 480px) { .tbl table { font-size: 0.84em; } .tbl th, .tbl td { padding: 0.6rem 0.6rem; } }
+
+    .prose pre { overflow-x: auto; padding: 1rem 1.1rem; border: 1px solid var(--b-card); border-radius: 12px; background: var(--bg-section); font-family: var(--font-mono); font-size: 0.8em; font-variant-ligatures: none; line-height: 1.6; color: var(--t-prose); }
+    .prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.86em; overflow-wrap: anywhere; }
+    .sheet { padding: 1.4rem 1.5rem 1.6rem; border: 1px solid var(--b-medium); border-radius: 14px; background: var(--bg-card); }
+    .sheet > * + * { margin-top: 1rem; }
+    .prose .sheet h3 { margin-top: 0; }
+    .prose .sheet h4 { font-family: var(--font-display); font-weight: 600; font-size: 1em; color: var(--t-primary); margin-top: 1.4rem; }
+    .note { padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid var(--link); }
+    @media (max-width: 480px) { .sheet { padding: 1.1rem 1rem 1.2rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Sample Pentest Report Review: One Finding, Marked",
+        "description": "See how a pentest finding gets reviewed: a sample API finding, comments against five criteria, the corrected version and a re-test you can run yourself.",
+        "author": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "publisher": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "url": "https://sarathg.me/sample-review/",
+        "mainEntityOfPage": "https://sarathg.me/sample-review/",
+        "image": "https://sarathg.me/assets/og/sample-review.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "wordCount": 924
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sarathg.me/#sarath",
+        "name": "Sarath G",
+        "jobTitle": "Application Security Consultant & International Cybersecurity Trainer",
+        "description": "Sarath G is an application security consultant and international cybersecurity trainer with 9+ years of experience and 1,600+ instruction hours delivered to central banks, government agencies and Fortune 500 firms across 10+ countries.",
+        "url": "https://sarathg.me/",
+        "image": "https://sarathg.me/assets/sarath-profile.jpg",
+        "sameAs": [
+          "https://www.linkedin.com/in/sarathcybersec/",
+          "https://github.com/secretguard",
+          "https://sarathg.medium.com/",
+          "https://youtube.com/@i_sarathg",
+          "https://www.instagram.com/i.sarathg/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sarathg.me/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sample Pentest Report Review: One Finding, Marked",
+            "item": "https://sarathg.me/sample-review/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="post-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+      </nav>
+      <h1 class="post-title">What a project review looks like: one finding, marked</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-30">30 December 2026</time>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>4 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="prose">
+
+      <p>A useful review tells you what your evidence proves, what it doesn't, and what to change before a client sees it. Below is one finding from a web application report, the comments it gets, and the corrected version.</p>
+
+      <p class="note"><strong>This is a demonstration, written for this page.</strong> The finding and its mistakes are made up. It is not a student's work. The requests and responses are real: they come from <a href="/shopeasy.html">ShopEasy</a>, my free API security lab, so you can run every step yourself.</p>
+
+      <h2>The finding, as handed in</h2>
+
+      <div class="sheet">
+        <h3>Finding 2: Any user can read other customers' orders</h3>
+        <p><strong>Severity:</strong> High<br><strong>Class:</strong> Broken Object Level Authorization (OWASP API1:2023)<br><strong>Where:</strong> <code>GET /api/orders/&lt;id&gt;</code></p>
+        <h4>What I did</h4>
+        <p>I logged in as <code>alice</code> and changed the order number in the URL. I went through orders 1 to 5 and all of them opened, including orders that are not Alice's.</p>
+        <h4>Evidence</h4>
+<pre tabindex="0" aria-label="Response shown as evidence">{"card_last4":"5678","date":"2024-01-20","order_id":3,
+ "owner_email":"bob@shopeasy.com","owner_user_id":2,
+ "owner_username":"bob","product":"Running Shoes",
+ "quantity":1,"shipping_address":"88 Oak Ave, Portland",
+ "status":"delivered","total":64.99}</pre>
+        <h4>Impact</h4>
+        <p>An attacker can steal the whole customer database.</p>
+        <h4>Fix</h4>
+        <p>Use random order IDs (UUIDs) so they cannot be guessed.</p>
+      </div>
+
+      <h2>The review</h2>
+
+      <p><strong>Outcome: returned for changes.</strong> The bug is real and correctly named. The report doesn't yet prove it cleanly, it claims more than it shows, and the fix would leave the hole open.</p>
+
+      <p>The comments follow the five criteria in the marking guide for a vulnerability finding. The percentages show how much each one matters.</p>
+
+      <h3>Confirmation rigour (30%)</h3>
+      <p>You showed what happens when the check is missing. You didn't show the comparison. Add two requests: Alice reading her own order, which should work, and the same request for order 3 with no token, which should fail. Together they show that login is enforced and ownership is not. That is the whole finding.</p>
+
+      <h3>Classification (15%)</h3>
+      <p>Correct. One thing to add: the response also returns the owner's email and username, which this screen doesn't need. That is a separate, smaller issue (excessive data exposure, part of API3:2023). Give it its own finding.</p>
+
+      <h3>Minimum-impact proof (20%)</h3>
+      <p>Order 3 proved the point. Opening 4 and 5 exposed more customers' details and proved nothing new. On a client's live system, stop at one record. Better still, ask for two test accounts and read one from the other.</p>
+
+      <h3>Evidence quality (20%)</h3>
+      <p>The response is there, but the request isn't. Another tester can't tell which account, which address or which token produced it. Show the request, say who was logged in, and mask personal details in anything that leaves your machine.</p>
+
+      <h3>Impact and remediation (15%)</h3>
+      <p>"The whole customer database" isn't what you showed. You showed that any logged-in customer can read any order: name, email, delivery address and the last four card digits. That is serious enough without stretching it.</p>
+      <p>Random IDs make orders harder to guess. They don't check who is asking, so anyone who gets hold of an ID still gets the order. The fix is an ownership check on the server.</p>
+
+      <h2>The corrected version</h2>
+
+      <div class="sheet">
+        <h3>Finding 2: Any logged-in customer can read any other customer's order</h3>
+        <p><strong>Severity:</strong> High. It needs only an ordinary account, and order numbers run in sequence.<br><strong>Class:</strong> Broken Object Level Authorization (OWASP API1:2023)<br><strong>Where:</strong> <code>GET /api/orders/&lt;id&gt;</code><br><strong>Account used:</strong> <code>alice</code>, a normal customer, user 1</p>
+        <h4>Steps</h4>
+<pre tabindex="0" aria-label="Commands to reproduce the finding"># 1. Log in as alice and copy the token from the response
+curl -s -X POST http://localhost:5000/api/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"alice","password":"alice123"}'
+
+# 2. Alice's own order: allowed, as expected
+curl -i http://localhost:5000/api/orders/1 \
+  -H "Authorization: Bearer $TOKEN"
+
+# 3. Bob's order, same token: should be refused, but opens
+curl -i http://localhost:5000/api/orders/3 \
+  -H "Authorization: Bearer $TOKEN"
+
+# 4. Bob's order with no token: refused
+curl -i http://localhost:5000/api/orders/3</pre>
+        <h4>Evidence</h4>
+        <div class="tbl" tabindex="0" role="region" aria-label="Results before the fix">
+          <table>
+            <thead><tr><th>Request</th><th>Expected</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Order 1 as Alice (hers)</td><td>200</td><td>200</td></tr>
+              <tr><td>Order 3 as Alice (Bob's)</td><td>403 or 404</td><td><strong>200, with Bob's details</strong></td></tr>
+              <tr><td>Order 3, no token</td><td>401</td><td>401</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre tabindex="0" aria-label="Masked response">{"order_id":3,"owner_user_id":2,"owner_username":"b**",
+ "owner_email":"b**@shopeasy.com","card_last4":"****",
+ "shipping_address":"[masked]", ...}</pre>
+        <h4>Impact</h4>
+        <p>Any customer can read other customers' email, delivery address, purchase and last four card digits by changing one number. One order was opened to confirm this. No data was changed.</p>
+        <h4>Fix</h4>
+        <p>Compare the order's owner with the logged-in user on the server, before returning anything:</p>
+<pre tabindex="0" aria-label="Server-side ownership check">if row[1] != request.user["id"] and request.user["role"] != "admin":
+    return jsonify({"error": "You are not authorised to view this order"}), 403</pre>
+        <h4>Re-test after the fix</h4>
+        <div class="tbl" tabindex="0" role="region" aria-label="Results after the fix">
+          <table>
+            <thead><tr><th>Request</th><th>Before</th><th>After</th></tr></thead>
+            <tbody>
+              <tr><td>Order 1 as Alice (hers)</td><td>200</td><td>200</td></tr>
+              <tr><td>Order 3 as Alice (Bob's)</td><td>200</td><td><strong>403</strong></td></tr>
+              <tr><td>Order 3, no token</td><td>401</td><td>401</td></tr>
+              <tr><td>Order 6, which doesn't exist</td><td>404</td><td>404</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A small leftover: 403 for a real order and 404 for a missing one still tells an attacker which order numbers exist. Returning 404 for both closes that.</p>
+      </div>
+
+      <p>ShopEasy ships with both builds, the vulnerable one on port 5000 and the fixed one on port 5001, which is how the re-test above was done.</p>
+
+      <h2>How this works in mentorship</h2>
+
+      <p>I run my 1:1 mentorship in a portal called Folio. Day-to-day work is graded by quizzes that explain every answer. I review full projects, which come with the Practitioner and Specialist plans and with the 12-week programmes.</p>
+
+      <p>The marking guide is there to show you what matters before you start. It isn't a score sheet. Work that is ready gets a grade out of 10 with feedback. Work that isn't goes back with feedback and a new date, like the finding above.</p>
+
+      <aside class="call-box" aria-label="Free call">
+        <p class="call-box-title">Not sure what your own reports are missing?</p>
+        <p>Tell me what you are working on and the role you want. In 15 minutes I will tell you what I would do next, and whether mentorship is worth it for you.</p>
+        <div class="call-box-actions">
+          <a class="call-box-main" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-sample-review" target="_blank" rel="noopener" data-sg-placement="post-call">Book a free 15-minute call</a>
+          <a class="call-box-alt" href="https://folio.sarathg.me/mentorship/web-application-security-practitioner" data-sg-placement="post-programme">See the 12-week web app programme</a>
+        </div>
+      </aside>
+    </article>
+
+    <nav class="post-nav">
+      <a href="/shopeasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Open the ShopEasy lab
+      </a>
+    </nav>
+
+<nav class="sg-related" aria-label="Related pages">
+<style id="sg-related-css">
+/* sg-related: plain-HTML cross-links (crawlable without JS). Dark base, html.light override, same convention as navbar.js. */
+.sg-related{max-width:900px;margin:56px auto 40px;padding:0 20px;box-sizing:border-box;font-family:Inter,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.sg-related .sgr-box{background:#111418;border:1px solid #262b33;border-radius:16px;padding:24px 26px}
+.sg-related .sgr-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a1;margin:0 0 14px}
+.sg-related ul{list-style:none;margin:0;padding:0;display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sg-related li a{display:block;color:#e6e9ee;font-weight:600;font-size:16px;text-decoration:none}
+.sg-related li a:hover{color:#4fffb0}
+.sg-related li span{display:block;color:#9aa3ad;font-size:14px;margin-top:2px}
+.sg-related .sgr-foot{margin:18px 0 0;padding-top:14px;border-top:1px solid #262b33;font-size:14px;color:#9aa3ad}
+.sg-related .sgr-foot a{color:#4fffb0;font-weight:600;text-decoration:none}
+.sg-related .sgr-foot a:hover{text-decoration:underline}
+html.light .sg-related .sgr-box{background:#f6f7f9;border-color:#d9dde3}
+html.light .sg-related .sgr-title{color:#5b6572}
+html.light .sg-related li a{color:#14171b}
+html.light .sg-related li a:hover,html.light .sg-related .sgr-foot a{color:#0b6b4a}
+html.light .sg-related li span,html.light .sg-related .sgr-foot{color:#4b5563}
+html.light .sg-related .sgr-foot{border-color:#d9dde3}
+</style>
+  <div class="sgr-box">
+    <p class="sgr-title">Keep going</p>
+    <ul>
+      <li><a href="/shopeasy.html">ShopEasy API security lab</a><span>The free lab this finding comes from</span></li>
+      <li><a href="/programme/">12-week web app security programme</a><span>One-to-one, ending in a full report reviewed by me</span></li>
+      <li><a href="/blog/cybersecurity-mentor-cost.html">What a cybersecurity mentor costs</a><span>Prices, and what to ask before you pay</span></li>
+    </ul>
+    <p class="sgr-foot">More free practice: <a href="https://labs.sarathg.me/">All labs</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://folio.sarathg.me/">1:1 mentorship</a></p>
+  </div>
+</nav>
+</main>
+
+  <script src="/navbar.js?v=20261127" defer></script>
+  <script src="/footer.js?v=20261227" defer></script>
+</body>
+</html>

@@ -21,6 +21,14 @@
 
 export const POSTS = [
   {
+    slug: "cybersecurity-mentor-cost",
+    title: "What a Cybersecurity Mentor Costs, and How to Judge One",
+    description:
+      "What cybersecurity mentors charge for single calls and monthly mentoring, with sources, when not to pay, and eight questions to ask first.",
+    date: "2026-12-30",
+    readingMinutes: 4,
+  },
+  {
     slug: "how-to-pass-cpent",
     title:
       "How to Pass CPENT: The Drills, the 24-Hour Plan, and the Report Habit That Gets You the Cert",
