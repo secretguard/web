@@ -34,6 +34,7 @@
 - [OSINT Guide, 2026 edition](https://sarathg.me/osint.html)
 - [OSINT tools list, 60+ tools by category](https://sarathg.me/osint-tools.html)
 - [ShopEasy API security lab](https://sarathg.me/shopeasy.html)
+- [Sample pentest finding, reviewed and corrected](https://sarathg.me/sample-review/)
 - [Wazuh SOC lab](https://sarathg.me/wazuh.html)
 - [Wazuh Windows event ID reference](https://sarathg.me/wazuh-event-ids.html)
 - [Wazuh log analysis with DQL](https://sarathg.me/wazuh-log-analysis.html)
@@ -50,6 +51,7 @@
 - [DARE Framework](https://dare.sarathg.me/)
 - [Parallax attack and defend game](https://parallax.sarathg.me/)
 - [Blockchain lab](https://blockchain.sarathg.me/)
+- [What a cybersecurity mentor costs, and how to judge one](https://sarathg.me/blog/cybersecurity-mentor-cost.html)
 - [Blog](https://sarathg.me/blog/)
 
 ## Tools
