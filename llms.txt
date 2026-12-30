@@ -33,6 +33,8 @@
 - [How to pass CPENT (exam prep guide)](https://sarathg.me/blog/how-to-pass-cpent.html)
 - [OSINT Guide, 2026 edition](https://sarathg.me/osint.html)
 - [OSINT tools list, 60+ tools by category](https://sarathg.me/osint-tools.html)
+- [Metadata cleaner: see and remove hidden details in photos, PDFs and Office files, in the browser](https://sarathg.me/metadata.html)
+- [API Lab: how APIs work, seven interactive lessons for beginners](https://sarathg.me/apilab.html)
 - [Midas API security lab](https://sarathg.me/midas.html)
 - [Secure coding lab (Aegis): find and fix seven flaws](https://sarathg.me/aegis.html)
 - [Sample pentest finding, reviewed and corrected](https://sarathg.me/sample-review/)
