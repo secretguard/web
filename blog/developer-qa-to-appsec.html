@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ML4GP9590F');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>How to Move From Developer or QA to AppSec | Sarath G</title>
+  <meta name="description" content="What developers and QA testers already bring to application security, what is missing, and five steps to close the gap, starting inside your current job." />
+  <meta name="author" content="Sarath G" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sarathg.me/blog/developer-qa-to-appsec.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="From Developer or QA Tester to Application Security" />
+  <meta property="og:description" content="What developers and QA testers already bring to application security, what is missing, and five steps to close the gap, starting inside your current job." />
+  <meta property="og:url" content="https://sarathg.me/blog/developer-qa-to-appsec.html" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/blog-developer-qa-to-appsec.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="From developer or QA to application security | Sarath G" />
+  <meta property="og:site_name" content="Sarath G Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="From Developer or QA Tester to Application Security" />
+  <meta name="twitter:description" content="What developers and QA testers already bring to application security, what is missing, and five steps to close the gap, starting inside your current job." />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/blog-developer-qa-to-appsec.png" />
+
+  <!-- Theme resolved before first paint so there is no flash of the wrong one.
+       navbar.js owns the switch (toggles html.light, stores 'theme' in
+       localStorage). Site default is dark when no preference is stored. -->
+  <script>
+  (function(){try{
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  }catch(e){}})();
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261225" />
+  <style>
+.tbl { overflow-x: auto; border: 1px solid var(--b-card); border-radius: 12px; background: var(--bg-card); }
+    .tbl table { width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.5; }
+    .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 0.75rem 1rem; border-bottom: 1px solid var(--b-subtle); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl th { color: var(--t-primary); font-weight: 650; }
+    .tbl td { color: var(--t-prose); }
+    @media (max-width: 480px) { .tbl table { font-size: 0.84em; } .tbl th, .tbl td { padding: 0.6rem 0.6rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "From Developer or QA Tester to Application Security",
+        "description": "What developers and QA testers already bring to application security, what is missing, and five steps to close the gap, starting inside your current job.",
+        "author": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "publisher": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "url": "https://sarathg.me/blog/developer-qa-to-appsec.html",
+        "mainEntityOfPage": "https://sarathg.me/blog/developer-qa-to-appsec.html",
+        "image": "https://sarathg.me/assets/og/blog-developer-qa-to-appsec.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "wordCount": 859,
+        "isPartOf": {
+          "@id": "https://sarathg.me/blog/#blog"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sarathg.me/#sarath",
+        "name": "Sarath G",
+        "jobTitle": "Application Security Consultant & International Cybersecurity Trainer",
+        "description": "Sarath G is an application security consultant and international cybersecurity trainer with 9+ years of experience and 1,600+ instruction hours delivered to central banks, government agencies and Fortune 500 firms across 10+ countries.",
+        "url": "https://sarathg.me/",
+        "image": "https://sarathg.me/assets/sarath-profile.jpg",
+        "sameAs": [
+          "https://www.linkedin.com/in/sarathcybersec/",
+          "https://github.com/secretguard",
+          "https://sarathg.medium.com/",
+          "https://youtube.com/@i_sarathg",
+          "https://www.instagram.com/i.sarathg/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sarathg.me/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://sarathg.me/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "From Developer or QA Tester to Application Security",
+            "item": "https://sarathg.me/blog/developer-qa-to-appsec.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="post-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <h1 class="post-title">From developer or QA tester to application security</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-30">30 December 2026</time>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>4 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="prose">
+
+      <p>You don't have to start again. If you write code, you can already read the place where the bug lives. If you test software, you already look for what breaks and write it up so someone else can repeat it. What's missing for both is the same: knowing how an attacker uses a feature, and proving it safely. The quickest way in is to start doing small pieces of security work in the job you have now.</p>
+
+      <h2>What carries over, and what doesn't</h2>
+
+      <div class="tbl" tabindex="0" role="region" aria-label="Skills that carry over from development and testing">
+        <table>
+          <thead><tr><th>You already do this</th><th>In application security it becomes</th><th>What you still need</th></tr></thead>
+          <tbody>
+            <tr><td>Developer: review a colleague's code</td><td>Secure code review</td><td>Knowing which missing line matters</td></tr>
+            <tr><td>Developer: fix bugs</td><td>Advising on a fix that closes the whole hole</td><td>Attacking your own fix</td></tr>
+            <tr><td>Developer: build pipelines</td><td>Adding code and dependency scans</td><td>Sorting real findings from noise</td></tr>
+            <tr><td>Tester: write edge cases</td><td>Abuse cases</td><td>Asking "what if I'm not who I say I am?"</td></tr>
+            <tr><td>Tester: write clear bug reports</td><td>Security findings</td><td>Explaining the impact to the business</td></tr>
+            <tr><td>Tester: re-test fixes</td><td>Security re-testing</td><td>Checking whose data came back, not only the status code</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>One feature, seen three ways</h2>
+
+      <p>Take a simple requirement: <em>a customer can view their order.</em> These results come from <a href="/shopeasy.html">ShopEasy</a>, my free lab, which has a vulnerable and a fixed copy of the same shop.</p>
+
+      <p><strong>The usual test.</strong> Alice opens order 1, which is hers. It loads. The test passes.</p>
+
+      <p><strong>The security test.</strong> Alice opens order 3, which belongs to Bob. It loads too, with Bob's email, address and the last four digits of his card. The feature works and the app is broken.</p>
+
+      <p><strong>The developer's view.</strong> The code looks up the order by its number and never compares the owner with the person logged in. One check is missing, and the fix is two lines.</p>
+
+      <p>Now the part that catches people. On the fixed copy, ask for another user's messages and you still get a 200 response. It looks as if the bug is still there. Read the content and you'll see Alice's own messages, because the server ignores the user number you sent. <strong>A status code isn't proof. Check whose data came back.</strong> I walk through that re-test in <a href="/blog/api-returns-200-bug-fixed.html">The API still returns 200. Is the bug fixed?</a></p>
+
+      <h2>Five steps, in order</h2>
+
+      <ol>
+        <li><strong>Learn one flaw properly: broken access control.</strong> It needs no clever payloads, only the question "should this person be allowed to do this?" Practise on <a href="/shopeasy.html">ShopEasy</a>, then on the free <a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Web Security Academy</a>.</li>
+        <li><strong>Learn how your own stack prevents it.</strong> Find where your framework checks who is logged in, and where it checks what they own. The <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheets</a> help here.</li>
+        <li><strong>Run the scanners, then doubt them.</strong> My free <a href="/pandora.html">Pandora lab</a> sets up SonarQube and OWASP ZAP with vulnerable apps to scan. Anyone can run a scan. The skill is deciding which results are real and which come first.</li>
+        <li><strong>Threat model one feature you know.</strong> Ask four questions: what are we building, what can go wrong, what will we do about it, and did it work? One page is enough.</li>
+        <li><strong>Write one finding as if a client will read it.</strong> Compare it with <a href="/sample-review/">this sample finding, marked</a>. That one page tells an interviewer more than a list of tools.</li>
+      </ol>
+
+      <h2>Get security work in the job you have</h2>
+
+      <ul>
+        <li><strong>Developers:</strong> offer to review pull requests that touch login, payments or permissions. Take ownership of the dependency alerts nobody reads.</li>
+        <li><strong>Testers:</strong> add one "wrong user" test to every feature that shows personal data. Ask to re-test the findings from the next penetration test.</li>
+        <li><strong>Both:</strong> test only systems you have permission to test. Get it in writing if it isn't already part of your job.</li>
+      </ul>
+
+      <p>Then you have security work to talk about in an interview, not only security study.</p>
+
+      <h2>What employers ask for</h2>
+
+      <p>Here are two adverts for application security engineers in India, read on 30 December 2026:</p>
+
+      <div class="tbl" tabindex="0" role="region" aria-label="Two application security job adverts">
+        <table>
+          <thead><tr><th>Advert</th><th>Experience</th><th>What it asks for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://jobs.insightpartners.com/companies/gcash/jobs/82376099-application-security-engineer" target="_blank" rel="noopener">GCash, Delhi</a></td><td>5+ years in application security, or in software development with a strong security focus</td><td>Code and running-app testing, manual code review, scans in the pipeline, training developers</td></tr>
+            <tr><td>A company hiring through Weekday, Bengaluru (now closed, ₹18 to 25 lakh a year)</td><td>4 to 9 years in security</td><td>Code review, threat modelling, penetration testing, pipeline tools, explaining risk to non-technical people</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two adverts aren't a survey, but they show something useful. The first counts development experience if you have done security work in it. The second lists certifications such as CEH as preferred, not required. So a developer with real security work may qualify sooner than they think, while a tester may find it easier to enter through security testing first.</p>
+
+      <h2>Which role to aim for first</h2>
+
+      <ul>
+        <li><strong>You enjoy reading code:</strong> application security or product security engineer.</li>
+        <li><strong>You enjoy breaking features:</strong> web and API penetration testing, or security testing inside a QA team.</li>
+        <li><strong>You come from support or infrastructure instead:</strong> read <a href="/blog/it-to-cybersecurity.html">the plan for IT support</a>.</li>
+      </ul>
+
+      <aside class="call-box" aria-label="Free call">
+        <p class="call-box-title">Moving from development or testing? Talk it through first.</p>
+        <p>Tell me what you build or test now and the role you want. In 15 minutes I will tell you what I would do next, and whether mentorship is worth it for you.</p>
+        <div class="call-box-actions">
+          <a class="call-box-main" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-developer-qa-to-appsec" target="_blank" rel="noopener" data-sg-placement="post-call">Book a free 15-minute call</a>
+          <a class="call-box-alt" href="https://folio.sarathg.me/mentorship/web-application-security-practitioner" data-sg-placement="post-programme">See the 12-week web app programme</a>
+        </div>
+      </aside>
+    </article>
+
+    <nav class="post-nav">
+      <a href="/blog/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All posts
+      </a>
+    </nav>
+
+<nav class="sg-related" aria-label="Related pages">
+<style id="sg-related-css">
+/* sg-related: plain-HTML cross-links (crawlable without JS). Dark base, html.light override, same convention as navbar.js. */
+.sg-related{max-width:900px;margin:56px auto 40px;padding:0 20px;box-sizing:border-box;font-family:Inter,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.sg-related .sgr-box{background:#111418;border:1px solid #262b33;border-radius:16px;padding:24px 26px}
+.sg-related .sgr-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a1;margin:0 0 14px}
+.sg-related ul{list-style:none;margin:0;padding:0;display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sg-related li a{display:block;color:#e6e9ee;font-weight:600;font-size:16px;text-decoration:none}
+.sg-related li a:hover{color:#4fffb0}
+.sg-related li span{display:block;color:#9aa3ad;font-size:14px;margin-top:2px}
+.sg-related .sgr-foot{margin:18px 0 0;padding-top:14px;border-top:1px solid #262b33;font-size:14px;color:#9aa3ad}
+.sg-related .sgr-foot a{color:#4fffb0;font-weight:600;text-decoration:none}
+.sg-related .sgr-foot a:hover{text-decoration:underline}
+html.light .sg-related .sgr-box{background:#f6f7f9;border-color:#d9dde3}
+html.light .sg-related .sgr-title{color:#5b6572}
+html.light .sg-related li a{color:#14171b}
+html.light .sg-related li a:hover,html.light .sg-related .sgr-foot a{color:#0b6b4a}
+html.light .sg-related li span,html.light .sg-related .sgr-foot{color:#4b5563}
+html.light .sg-related .sgr-foot{border-color:#d9dde3}
+</style>
+  <div class="sgr-box">
+    <p class="sgr-title">Keep going</p>
+    <ul>
+      <li><a href="/shopeasy.html">ShopEasy API security lab</a><span>Practise the access-control flaw in this guide</span></li>
+      <li><a href="/sample-review/">See a sample finding, marked</a><span>What a useful write-up looks like</span></li>
+      <li><a href="/blog/it-to-cybersecurity.html">From IT support to cybersecurity</a><span>The plan if you come from support instead</span></li>
+    </ul>
+    <p class="sgr-foot">Working through this for a job, not a hobby? <a href="https://folio.sarathg.me/mentorship/web-application-security-practitioner">12-week web app security programme</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
+  </div>
+</nav>
+</main>
+
+  <script src="/navbar.js?v=20261127" defer></script>
+  <script src="/footer.js?v=20261227" defer></script>
+</body>
+</html>

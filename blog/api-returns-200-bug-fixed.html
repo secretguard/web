@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ML4GP9590F');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>API Still Returns 200: Is the Bug Fixed? | Sarath G</title>
+  <meta name="description" content="Why a 200 response does not mean an API access-control bug is still there, and a five-step re-test you can run on any fix." />
+  <meta name="author" content="Sarath G" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sarathg.me/blog/api-returns-200-bug-fixed.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The API Still Returns 200. Is the Bug Fixed?" />
+  <meta property="og:description" content="Why a 200 response does not mean an API access-control bug is still there, and a five-step re-test you can run on any fix." />
+  <meta property="og:url" content="https://sarathg.me/blog/api-returns-200-bug-fixed.html" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/blog-api-returns-200-bug-fixed.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The API still returns 200. Is the bug fixed? | Sarath G" />
+  <meta property="og:site_name" content="Sarath G Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The API Still Returns 200. Is the Bug Fixed?" />
+  <meta name="twitter:description" content="Why a 200 response does not mean an API access-control bug is still there, and a five-step re-test you can run on any fix." />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/blog-api-returns-200-bug-fixed.png" />
+
+  <!-- Theme resolved before first paint so there is no flash of the wrong one.
+       navbar.js owns the switch (toggles html.light, stores 'theme' in
+       localStorage). Site default is dark when no preference is stored. -->
+  <script>
+  (function(){try{
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  }catch(e){}})();
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261225" />
+  <style>
+.tbl { overflow-x: auto; border: 1px solid var(--b-card); border-radius: 12px; background: var(--bg-card); }
+    .tbl table { width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.5; }
+    .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 0.75rem 1rem; border-bottom: 1px solid var(--b-subtle); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl th { color: var(--t-primary); font-weight: 650; }
+    .tbl td { color: var(--t-prose); }
+    @media (max-width: 480px) { .tbl table { font-size: 0.84em; } .tbl th, .tbl td { padding: 0.6rem 0.6rem; } }
+
+    .prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; font-variant-ligatures: none; overflow-wrap: anywhere; color: var(--t-primary); }
+    .note { margin: 1.25rem 0 1.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--b-card); border-radius: 12px; background: var(--bg-card); }
+    .note p { margin: 0; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "The API Still Returns 200. Is the Bug Fixed?",
+        "description": "Why a 200 response does not mean an API access-control bug is still there, and a five-step re-test you can run on any fix.",
+        "author": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "publisher": {
+          "@id": "https://sarathg.me/#sarath"
+        },
+        "url": "https://sarathg.me/blog/api-returns-200-bug-fixed.html",
+        "mainEntityOfPage": "https://sarathg.me/blog/api-returns-200-bug-fixed.html",
+        "image": "https://sarathg.me/assets/og/blog-api-returns-200-bug-fixed.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "wordCount": 529,
+        "isPartOf": {
+          "@id": "https://sarathg.me/blog/#blog"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sarathg.me/#sarath",
+        "name": "Sarath G",
+        "jobTitle": "Application Security Consultant & International Cybersecurity Trainer",
+        "description": "Sarath G is an application security consultant and international cybersecurity trainer with 9+ years of experience and 1,600+ instruction hours delivered to central banks, government agencies and Fortune 500 firms across 10+ countries.",
+        "url": "https://sarathg.me/",
+        "image": "https://sarathg.me/assets/sarath-profile.jpg",
+        "sameAs": [
+          "https://www.linkedin.com/in/sarathcybersec/",
+          "https://github.com/secretguard",
+          "https://sarathg.medium.com/",
+          "https://youtube.com/@i_sarathg",
+          "https://www.instagram.com/i.sarathg/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sarathg.me/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://sarathg.me/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The API Still Returns 200. Is the Bug Fixed?",
+            "item": "https://sarathg.me/blog/api-returns-200-bug-fixed.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="post-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <h1 class="post-title">The API still returns 200. Is the bug fixed?</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-30">30 December 2026</time>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>2 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="prose">
+
+      <p>Maybe. A 200 tells you the server answered. It doesn't tell you whose data came back. To re-test an access-control fix, compare the content with what that user should see, and only then look at the status code.</p>
+
+      <p>Here is the same kind of bug fixed in two different ways. Everything below comes from <a href="/shopeasy.html">ShopEasy</a>, my free lab with a vulnerable and a fixed copy of one online shop, so you can repeat it.</p>
+
+      <h2>Fix one: the server refuses</h2>
+
+      <p>Alice is logged in and asks for order 3, which belongs to Bob.</p>
+
+      <div class="tbl" tabindex="0" role="region" aria-label="Alice requests Bob's order">
+        <table>
+          <thead><tr><th>Request as Alice</th><th>Vulnerable copy</th><th>Fixed copy</th></tr></thead>
+          <tbody><tr><td><code>GET /api/orders/3</code></td><td>200, with Bob's address and the last four digits of his card</td><td>403</td></tr></tbody>
+        </table>
+      </div>
+
+      <p>This is the easy one. The server compares the owner with the person logged in, and says no.</p>
+
+      <h2>Fix two: the server ignores the question</h2>
+
+      <p>Now Alice asks for the messages of user 4, the administrator.</p>
+
+      <div class="tbl" tabindex="0" role="region" aria-label="Alice requests the administrator's messages">
+        <table>
+          <thead><tr><th>Request as Alice</th><th>Vulnerable copy</th><th>Fixed copy</th></tr></thead>
+          <tbody><tr><td><code>GET /api/messages?user_id=4</code></td><td>200, with the administrator's messages</td><td>200, with Alice's own messages</td></tr></tbody>
+        </table>
+      </div>
+
+      <p>Both answers are 200. If you check only the code, you report that the fix failed, and you're wrong. The fixed copy takes the user from the login token and never reads the number in the address. Whatever number Alice types, she gets her own inbox.</p>
+
+      <h2>The mistake works in the other direction too</h2>
+
+      <p>A 403 on the address you tested doesn't prove the data is safe. The same orders may be reachable another way. In the vulnerable copy of ShopEasy, <code>/api/admin/orders</code> lists every order, without any login. Fixing <code>/api/orders/3</code> alone would have left that open.</p>
+
+      <p>So a good re-test asks two questions: <strong>did this request stop working, and can I still reach the same data?</strong></p>
+
+      <h2>A re-test in five steps</h2>
+
+      <ol>
+        <li><strong>Write down whose data should come back</strong>, before you send anything. For Alice, that is order 1 and her own messages.</li>
+        <li><strong>Send a control request.</strong> Alice's own order must still open. A fix that blocks everybody isn't a fix.</li>
+        <li><strong>Repeat the original attack</strong> exactly as it was reported, with the same account.</li>
+        <li><strong>Compare the content.</strong> Look for a name, an email or an ID that belongs to someone else. Note the status code, but don't stop there.</li>
+        <li><strong>Try the neighbours.</strong> Look for other addresses that return the same data: lists, exports, admin pages and older versions of the API.</li>
+      </ol>
+
+      <p>Do this only on systems you have permission to test.</p>
+
+      <h2>How to write it down</h2>
+
+      <p>Leave no room for doubt in the report. For example:</p>
+
+      <div class="note">
+        <p>Re-tested as Alice (user 1). <code>GET /api/messages?user_id=4</code> returns 200 with Alice's own messages only. The <code>user_id</code> value is ignored. Alice's normal access still works. <strong>Fixed.</strong></p>
+      </div>
+
+      <p>A developer can close the ticket with that. "Still returns 200" would have cost both of you an afternoon.</p>
+
+      <p>To see how a whole finding is written and reviewed, read <a href="/sample-review/">this sample, marked</a>.</p>
+
+      <aside class="call-box" aria-label="Free call">
+        <p class="call-box-title">Learning to test web apps and APIs? Talk it through first.</p>
+        <p>Tell me what you can test now and the role you want. In 15 minutes I will tell you what I would do next, and whether mentorship is worth it for you.</p>
+        <div class="call-box-actions">
+          <a class="call-box-main" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-api-returns-200-bug-fixed" target="_blank" rel="noopener" data-sg-placement="post-call">Book a free 15-minute call</a>
+          <a class="call-box-alt" href="https://folio.sarathg.me/mentorship/web-application-security-practitioner" data-sg-placement="post-programme">See the 12-week web app programme</a>
+        </div>
+      </aside>
+    </article>
+
+    <nav class="post-nav">
+      <a href="/blog/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All posts
+      </a>
+    </nav>
+
+<nav class="sg-related" aria-label="Related pages">
+<style id="sg-related-css">
+/* sg-related: plain-HTML cross-links (crawlable without JS). Dark base, html.light override, same convention as navbar.js. */
+.sg-related{max-width:900px;margin:56px auto 40px;padding:0 20px;box-sizing:border-box;font-family:Inter,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.sg-related .sgr-box{background:#111418;border:1px solid #262b33;border-radius:16px;padding:24px 26px}
+.sg-related .sgr-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a1;margin:0 0 14px}
+.sg-related ul{list-style:none;margin:0;padding:0;display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sg-related li a{display:block;color:#e6e9ee;font-weight:600;font-size:16px;text-decoration:none}
+.sg-related li a:hover{color:#4fffb0}
+.sg-related li span{display:block;color:#9aa3ad;font-size:14px;margin-top:2px}
+.sg-related .sgr-foot{margin:18px 0 0;padding-top:14px;border-top:1px solid #262b33;font-size:14px;color:#9aa3ad}
+.sg-related .sgr-foot a{color:#4fffb0;font-weight:600;text-decoration:none}
+.sg-related .sgr-foot a:hover{text-decoration:underline}
+html.light .sg-related .sgr-box{background:#f6f7f9;border-color:#d9dde3}
+html.light .sg-related .sgr-title{color:#5b6572}
+html.light .sg-related li a{color:#14171b}
+html.light .sg-related li a:hover,html.light .sg-related .sgr-foot a{color:#0b6b4a}
+html.light .sg-related li span,html.light .sg-related .sgr-foot{color:#4b5563}
+html.light .sg-related .sgr-foot{border-color:#d9dde3}
+</style>
+  <div class="sgr-box">
+    <p class="sgr-title">Keep going</p>
+    <ul>
+      <li><a href="/shopeasy.html">ShopEasy API security lab</a><span>Repeat every request in this article</span></li>
+      <li><a href="/sample-review/">See a sample finding, marked</a><span>The finding, the corrections and the re-test</span></li>
+      <li><a href="/blog/developer-qa-to-appsec.html">From developer or QA to AppSec</a><span>Turn testing skills into a security role</span></li>
+    </ul>
+    <p class="sgr-foot">Working through this for a job, not a hobby? <a href="https://folio.sarathg.me/mentorship/web-application-security-practitioner">12-week web app security programme</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
+  </div>
+</nav>
+</main>
+
+  <script src="/navbar.js?v=20261127" defer></script>
+  <script src="/footer.js?v=20261227" defer></script>
+</body>
+</html>
