@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- No analytics on this page, on purpose: it shows people's private file details. Don't add
+     analytics.js here. The policy below also stops every script on the page from sending data. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metadata Remover: Clean Photos, PDFs and Word Files | Sarath G</title>
+<meta name="description" content="See the hidden details in a photo, PDF or Office file, then remove them. Free, and the file never leaves your browser: no upload, no sign-up, no tracking.">
+<link rel="canonical" href="https://sarathg.me/metadata.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Metadata Remover: Clean Photos, PDFs and Word Files">
+<meta property="og:description" content="See the hidden details in a photo, PDF or Office file, then remove them. Free, and the file never leaves your browser: no upload, no sign-up, no tracking.">
+<meta property="og:url" content="https://sarathg.me/metadata.html">
+<meta property="og:image" content="https://sarathg.me/assets/og/metadata.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metadata cleaner | Sarath G">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metadata Remover: Clean Photos, PDFs and Word Files">
+<meta name="twitter:description" content="See the hidden details in a photo, PDF or Office file, then remove them. Free, and the file never leaves your browser: no upload, no sign-up, no tracking.">
+<meta name="twitter:image" content="https://sarathg.me/assets/og/metadata.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Metadata cleaner",
+      "url": "https://sarathg.me/metadata.html",
+      "description": "See the hidden details in a photo, PDF or Office file, then remove them. Free, and the file never leaves your browser: no upload, no sign-up, no tracking.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any, in a web browser",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Shows GPS location, author, company, device and dates",
+        "Cleans JPG, PNG, WebP, PDF, DOCX, XLSX and PPTX",
+        "Runs in the browser without uploading the file"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://sarathg.me/#sarath"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sarathg.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Metadata cleaner",
+          "item": "https://sarathg.me/metadata.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#0b0d12;--surface:#141821;--surface2:#1c212c;--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.2);
+  --text:#e8ebf1;--muted:#a3acbb;--green:#34d399;--green-dim:rgba(52,211,153,.1);--green-b:rgba(52,211,153,.28);
+  --amber:#fbbf24;--red:#fb7185;--blue:#7ab2fb;--on-green:#06130d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;--display:'Outfit','Inter',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;
+}
+html.light{
+  --bg:#f6f7f9;--surface:#fff;--surface2:#eef1f5;--border:rgba(15,23,42,.11);--border2:rgba(15,23,42,.28);
+  --text:#121520;--muted:#515c6b;--green:#08754f;--green-dim:rgba(8,117,79,.08);--green-b:rgba(8,117,79,.28);
+  --amber:#8f5a0a;--red:#c02c45;--blue:#1d58d0;--on-green:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+main a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+main :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap,.hero{max-width:860px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:700;max-width:17ch}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:1rem}
+h3{font-size:1.12rem;font-weight:600;margin:1.6rem 0 .35rem}
+.wrap>p,.lead,.after p{max-width:68ch}
+.wrap>p{margin-bottom:1rem}
+code{font-family:var(--mono);font-size:.87em;background:var(--surface2);padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+.hero{padding-top:4.5rem;padding-bottom:3rem}
+.kicker{color:var(--green);font-weight:600;font-size:.98rem;margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.16rem;margin:1.2rem 0 1.8rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+main a.btn{display:inline-flex;align-items:center;background:var(--green);color:var(--on-green);font-family:var(--display);font-weight:600;text-decoration:none;padding:.8rem 1.35rem;border-radius:10px;border:1px solid transparent}
+main a.btn:hover{filter:brightness(1.08)}
+main a.btn.ghost{background:none;color:var(--text);border-color:var(--border2);font-weight:500}
+main a.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+.progress{margin-top:2.6rem}
+#dots{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#dots a{display:block;text-decoration:none;color:var(--muted);font-size:.86rem;border-top:4px solid var(--border2);padding-top:.5rem;line-height:1.35}
+#dots a:hover{color:var(--text)}
+#dots li.done a{border-color:var(--green);color:var(--green)}
+#progress-text{color:var(--muted);font-size:.95rem;margin-top:.8rem}
+@media(max-width:700px){#dots a{text-align:center}#dots a span{display:none}}
+section{padding-top:3.5rem!important}
+.lesson,#next,#faq{scroll-margin-top:40px}
+.num{color:var(--green);margin-right:.65rem}
+.anatomy{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}
+@media(max-width:700px){.anatomy{grid-template-columns:1fr}}
+.anatomy figure{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.3rem}
+figcaption{font-family:var(--display);font-weight:600;margin-bottom:.7rem}
+pre{font-family:var(--mono);font-size:.88rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.anatomy pre{min-height:6.8em;margin-bottom:.7rem;font-weight:400}.anatomy b{font-weight:500}
+b.c1{color:var(--green)}b.c2{color:var(--blue)}b.c3{color:var(--amber)}
+.anatomy ul{list-style:none;font-size:.96rem;color:var(--muted)}
+.anatomy li{display:flex;gap:.65rem;padding:.25rem 0}.anatomy li strong{color:var(--text)}
+.anatomy i{flex:none;width:10px;height:10px;border-radius:3px;margin-top:.5rem}
+i.c1{background:var(--green)}i.c2{background:var(--blue)}i.c3{background:var(--amber)}
+.note{background:var(--surface2);border-radius:12px;padding:1rem 1.2rem;color:var(--muted);max-width:none!important}
+.note strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0 1.4rem;font-size:.98rem}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:.9rem;padding:.4rem .8rem .5rem 0;border-bottom:1px solid var(--border2)}
+td{padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+td:first-child{white-space:nowrap}
+.s2,.s3,.s4,.s5{font-family:var(--mono);font-weight:500}
+.s2{color:var(--green)}.s3{color:var(--blue)}.s4{color:var(--amber)}.s5{color:var(--red)}
+.goals{list-style:none;margin:1.2rem 0}
+.goals li{position:relative;padding:.3rem 0 .3rem 2.1rem}
+.goals li::before{content:"";position:absolute;left:0;top:.62rem;width:20px;height:20px;border:2px solid var(--border2);border-radius:6px}
+.goals li.done::before{background:var(--green);border-color:var(--green)}
+.goals li.done::after{content:"";position:absolute;left:7px;top:.76rem;width:6px;height:11px;border:solid var(--on-green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.console{background:var(--surface);border:1px solid var(--border2);border-radius:14px;overflow:hidden}
+.console form{padding:1.1rem}
+.line{display:flex;gap:.6rem}
+.console select,.console input,.console textarea{font-family:var(--mono);font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:.65rem .75rem;min-width:0}
+.console select{flex:none}.console input{flex:1;width:100%}
+.console textarea{width:100%;resize:vertical;line-height:1.55;display:block;overflow-wrap:anywhere}
+.console label{display:block;font-size:.92rem;color:var(--muted);margin:.85rem 0 .3rem}
+.console button{font-family:var(--display);font-size:1rem;font-weight:600;border-radius:9px;padding:.65rem 1.3rem;cursor:pointer;border:1px solid var(--border2);background:none;color:var(--text)}
+.console button.send{background:var(--green);color:var(--on-green);border-color:transparent}
+.console button:hover{filter:brightness(1.08);border-color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.reply{border-top:1px solid var(--border);background:var(--bg);padding:1.1rem;min-height:7.5rem}
+.reply .empty{color:var(--muted)}
+.reply .st{font-family:var(--mono);font-size:1.1rem;font-weight:600}
+.reply .why{margin:.2rem 0 .8rem;color:var(--text)}
+.reply pre.h{color:var(--muted);font-size:.84rem;margin-bottom:.8rem}
+.reply .ok{margin-top:.9rem;color:var(--green);font-weight:600}
+.after{margin-top:1.1rem;color:var(--muted)}.after strong{color:var(--text)}.after p+p,.after ul+p{margin-top:.8rem}
+.plain{padding-left:1.2rem;margin:.6rem 0}
+.finish{background:var(--green-dim);border:1px solid var(--green-b);border-radius:18px;padding:2rem}
+.finish p{max-width:66ch;margin-bottom:1.3rem}
+.related ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem 2rem}
+.related a{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--text);text-decoration:none}
+.related a:hover{color:var(--green)}
+.related span{display:block;color:var(--muted);font-size:.95rem}
+nav.related{padding-top:3.5rem;padding-bottom:4.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){
+  .hero{padding-top:3rem}.wrap,.hero{padding-left:1.1rem;padding-right:1.1rem}
+  .line{flex-wrap:wrap}.line input{flex:1 1 100%}.acts button{flex:1 1 auto}.finish{padding:1.4rem}
+  td,th{padding-right:.5rem}
+}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;min-height:190px;padding:1.6rem 1.2rem;border:2px dashed var(--green-b);border-radius:18px;background:var(--green-dim);cursor:pointer;position:relative}
+#drop:hover,#drop.over{border-color:var(--green)}
+#drop:focus-within{outline:2px solid var(--green);outline-offset:3px}
+#drop strong{font-family:var(--display);font-size:1.3rem;font-weight:600}
+#drop span{color:var(--muted);font-size:.97rem}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+.under{margin:.9rem 0 1.4rem}
+#sample{font:inherit;color:var(--green);background:none;border:0;padding:.3rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#result{scroll-margin-top:84px;padding-top:1rem;padding-bottom:1rem}
+#result h2:focus{outline:none}
+.fname{color:var(--muted);overflow-wrap:anywhere;margin-bottom:.3rem}
+.group{padding-top:1.4rem!important}.group h3{margin:0 0 .2rem;font-size:1.2rem}
+.why{color:var(--muted);max-width:68ch}
+.group table{margin:.6rem 0 .4rem;table-layout:fixed}
+.c-a{width:30%}.c-z{width:21%}
+.group td{overflow-wrap:anywhere}.group td:first-child{white-space:normal;color:var(--muted)}
+.group td:nth-child(3){overflow-wrap:normal;white-space:nowrap}
+.val{font-weight:500}.gone{color:var(--green);font-weight:600}.stays{color:var(--amber);font-weight:600}
+.map,.small{font-size:.95rem;color:var(--muted)}
+.notes,.err{border:1px solid var(--border2);background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;margin-top:1.8rem}
+.notes h3{margin:0 0 .4rem}.notes ul{padding-left:1.2rem}.notes li{padding:.2rem 0}
+.err h2{font-size:1.3rem;margin-bottom:.4rem}
+#result .ctas{margin:1.1rem 0 .7rem}
+@media(max-width:600px){.c-z{width:27%}.group td{padding-right:.6rem}}
+#limits li{padding:.25rem 0;max-width:68ch}#limits .plain{margin-bottom:1rem}
+</style>
+</head>
+<body style="padding-top:64px">
+<script src="navbar.js?v=20261230e" defer></script>
+
+<main>
+<header class="hero">
+  <p class="kicker">Metadata cleaner: free, no upload, no sign-up</p>
+  <h1>See what your files say about you</h1>
+  <p class="lead">Photos and documents carry hidden details: where a photo was taken, who wrote a report, which company they work for. Add a file to see them, then download a copy without them.</p>
+  <label id="drop" for="file">
+    <strong>Choose a file, or drop it here</strong>
+    <span>JPG, PNG, WebP, PDF, DOCX, XLSX or PPTX, up to 60 MB</span>
+    <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.pptx">
+  </label>
+  <p class="under"><button type="button" id="sample">No file handy? Try a sample photo</button></p>
+  <p class="note"><strong>Your file stays on your device.</strong> This page reads and cleans it in your browser. There is no upload, and this page doesn't load the analytics or session recording used elsewhere on the site. To test it, load the page, turn off your internet, and clean a photo.</p>
+</header>
+
+<div class="wrap" id="result" aria-live="polite" hidden></div>
+<noscript><p class="wrap note">This tool runs in your browser, so it needs JavaScript.</p></noscript>
+
+<section class="wrap" id="what">
+  <h2>What is metadata?</h2>
+  <p>Metadata is information about a file that is stored inside the file. You don't see it when you look at the photo or read the document, but anyone you send it to can read it with a free tool.</p>
+  <table>
+    <thead><tr><th>File</th><th>What it can hold</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Photo</td><td>GPS position, time, phone model, serial number</td><td>A photo taken at home can show your address</td></tr>
+      <tr><td>PDF</td><td>Author, software and version, dates, names on comments</td><td>An attacker learns staff names and which software to target</td></tr>
+      <tr><td>Word, Excel, PowerPoint</td><td>Author, company, manager, folder paths, names on edits</td><td>A client can see who really wrote it, and when</td></tr>
+    </tbody>
+  </table>
+  <p>Security testers collect this on purpose. Public documents on a company's website can give them real user names and software versions before they touch a single system. MITRE ATT&amp;CK lists it under <a href="https://attack.mitre.org/techniques/T1592/" target="_blank" rel="noopener">Gather Victim Host Information</a> and <a href="https://attack.mitre.org/techniques/T1589/" target="_blank" rel="noopener">Gather Victim Identity Information</a>.</p>
+</section>
+
+<section class="wrap" id="limits">
+  <h2>What this can't remove</h2>
+  <ul class="plain">
+    <li><strong>Anything you can see.</strong> A street sign, a face or a name typed in the text stays.</li>
+    <li><strong>Comments and tracked changes.</strong> The names on them go, but the words stay. Remove them in the original app.</li>
+    <li><strong>Hidden content.</strong> Hidden rows, speaker notes and black boxes drawn over PDF text are still readable.</li>
+    <li><strong>Files inside files.</strong> Attachments and embedded documents aren't cleaned.</li>
+    <li><strong>Invisible watermarks.</strong> Some cameras, printers and AI tools mark the picture itself.</li>
+    <li><strong>The file name.</strong> Rename the file if its name gives something away.</li>
+  </ul>
+  <p>If someone could be harmed by what a file reveals, don't rely on one tool. Check the clean copy with <a href="https://exiftool.org" target="_blank" rel="noopener">ExifTool</a> as well.</p>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>Common questions</h2>
+  <h3>How do I remove the location from a photo?</h3>
+  <p>Add the photo above and download the clean copy. The GPS position is removed and the picture keeps its full quality. To stop it at the source, turn off location for the camera app in your phone's settings.</p>
+  <h3>Do WhatsApp and Instagram remove metadata?</h3>
+  <p>They usually remove it from photos before other people see them, but the service itself still receives the original. A file sent as a document, by email or through a shared drive normally keeps everything.</p>
+  <h3>Does cleaning a photo lower its quality?</h3>
+  <p>No. The picture data is copied exactly as it was. Only the blocks around it are removed, and the setting that keeps the photo the right way up is kept.</p>
+  <h3>Can I clean a password-protected file?</h3>
+  <p>No. Remove the password first, clean the file, then protect the new copy.</p>
+</section>
+
+<section class="wrap" id="next">
+  <div class="finish">
+    <h2>Now look from the other side</h2>
+    <p>Investigators use the same details to place a photo, date a document or link two files to one person. The forensics lab has practice evidence with metadata to find, and the OSINT guide shows how it fits into an investigation.</p>
+    <div class="ctas">
+      <a class="btn" href="/forensics-lab/#lab-20">Open the photo metadata lab</a>
+      <a class="btn ghost" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-metadata">Ask me what to learn next, free 15-minute call</a>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap related" aria-label="Related pages">
+  <h2>Keep going</h2>
+  <ul>
+    <li><a href="/osint.html">OSINT guide</a><span>How investigators use open sources</span></li>
+    <li><a href="/osint-tools.html">Free OSINT tools</a><span>Tools anyone can use, by category</span></li>
+    <li><a href="/forensics-lab/">Digital forensics lab</a><span>Work through evidence step by step</span></li>
+    <li><a href="/start.html">Start here</a><span>A cybersecurity roadmap for beginners</span></li>
+  </ul>
+</nav>
+</main>
+<script src="/assets/vendor/fflate-0.8.4.js" defer></script>
+<script src="/assets/metadata.js?v=20261230" defer></script>
+<script src="cta-coaching.js?v=20261226" defer></script>
+<script src="footer.js?v=20261227" defer></script>
+</body>
+</html>
