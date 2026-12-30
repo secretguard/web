@@ -213,7 +213,7 @@ code.inline{font-family:var(--mono);font-size:0.78rem;background:var(--surface2)
 .atk-owasp{font-family:var(--mono);font-size:0.65rem;padding:0.18rem 0.55rem;border-radius:4px;display:inline-block}
 
 /* ── COLLAPSIBLE LAB PANELS ── */
-.lab-panel{border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden;transition:border-color 0.2s}
+.lab-panel{scroll-margin-top:84px;border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden;transition:border-color 0.2s}
 .lab-panel.open{border-color:var(--border2)}
 .lab-trigger{width:100%;background:var(--surface);border:none;
   padding:1.4rem 1.75rem;display:flex;align-items:center;gap:1.25rem;
@@ -1364,6 +1364,13 @@ function openPanel(id) {
   if (!p.classList.contains('open')) p.classList.add('open');
   p.scrollIntoView({behavior:'smooth', block:'start'});
 }
+// Open the matching walkthrough when a link points at it, e.g. /shopeasy.html#p-jwt
+function openFromHash() {
+  const p = document.getElementById(location.hash.slice(1));
+  if (p && p.classList.contains('lab-panel')) openPanel(p.id);
+}
+window.addEventListener('hashchange', openFromHash);
+window.addEventListener('load', openFromHash);
 
 // Nav active on scroll
 const navLinks = document.querySelectorAll('.nav-link');
