@@ -656,7 +656,7 @@ docker compose down -v &amp;&amp; docker compose up -d</div>
         <div class="cmd">
           <div class="cmd-bar"><span>terminal</span><button class="copy-btn" onclick="cpEl('cmd-sonar-scan',this)">copy</button></div>
           <div class="cmd-body" id="cmd-sonar-scan">docker run --rm \
-  --network sastanddast-main_default \
+  --network sastanddast_default \
   -v "$(pwd)/vulnshop:/usr/src" \
   sonarsource/sonar-scanner-cli \
   -Dsonar.projectKey=vulnshop \
