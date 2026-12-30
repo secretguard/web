@@ -21,6 +21,14 @@
 
 export const POSTS = [
   {
+    slug: "developer-qa-to-appsec",
+    title: "From Developer or QA Tester to Application Security",
+    description:
+      "What developers and QA testers already bring to application security, what is missing, and five steps to close the gap, starting inside your current job.",
+    date: "2026-12-30",
+    readingMinutes: 4,
+  },
+  {
     slug: "cybersecurity-mentor-cost",
     title: "What a Cybersecurity Mentor Costs, and How to Judge One",
     description:

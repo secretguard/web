@@ -51,6 +51,7 @@
 - [DARE Framework](https://dare.sarathg.me/)
 - [Parallax attack and defend game](https://parallax.sarathg.me/)
 - [Blockchain lab](https://blockchain.sarathg.me/)
+- [From developer or QA tester to application security](https://sarathg.me/blog/developer-qa-to-appsec.html)
 - [What a cybersecurity mentor costs, and how to judge one](https://sarathg.me/blog/cybersecurity-mentor-cost.html)
 - [Blog](https://sarathg.me/blog/)
 
