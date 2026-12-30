@@ -484,6 +484,10 @@
               <span class="sg-drop-item-title">ShopEasy API Lab</span>
               <span class="sg-drop-item-desc">Hands-on API security lab</span>
             </a>
+            <a href="/secure-coding-lab.html" class="sg-drop-item" role="menuitem" data-sg-nav="aegis">
+              <span class="sg-drop-item-title">Secure Coding Lab</span>
+              <span class="sg-drop-item-desc">Find and fix flaws in a real app</span>
+            </a>
             <a href="/wazuh.html" class="sg-drop-item" role="menuitem" data-sg-nav="wazuh">
               <span class="sg-drop-item-title">Wazuh SOC Lab</span>
               <span class="sg-drop-item-desc">SIEM &amp; log monitoring guide</span>
@@ -668,6 +672,10 @@
             ShopEasy API Lab
             <span class="sg-sub-label">Hands-on API security lab</span>
           </a>
+          <a href="/secure-coding-lab.html" onclick="SG.toggleMobile()" data-sg-nav="aegis">
+            Secure Coding Lab
+            <span class="sg-sub-label">Find and fix flaws in a real app</span>
+          </a>
           <a href="/wazuh.html" onclick="SG.toggleMobile()" data-sg-nav="wazuh">
             Wazuh SOC Lab
             <span class="sg-sub-label">SIEM &amp; log monitoring guide</span>
@@ -815,7 +823,7 @@
 
     // Light the dropdown button that owns the current page
     const isLearn = isGuide || isBlog || path === '/gethired' || path === '/gethired.html' || path === '/dare' || path === '/dare.html';
-    const isLabPage = isLabs || path.startsWith('/forensics-lab') || ['/pivoting', '/pandora', '/soc_splunk'].some(x => path === x || path === x + '.html');
+    const isLabPage = isLabs || path.startsWith('/forensics-lab') || ['/pivoting', '/pandora', '/soc_splunk', '/secure-coding-lab'].some(x => path === x || path === x + '.html');
     const lit = { 'sg-services-dd': isServices, 'sg-labs-dd': isLabPage, 'sg-learn-dd': isLearn };
     Object.keys(lit).forEach(id => {
       const btn = document.querySelector('#' + id + ' .sg-dropdown-btn');
