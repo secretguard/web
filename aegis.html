@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script src="/assets/analytics.js?v=20260918" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ML4GP9590F');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Coding Lab: Find and Fix Flaws in a Real App | Sarath G</title>
+<meta name="description" content="Free hands-on secure coding lab. A small online store with seven real security flaws. Find each one, fix the code, and prove the fix works. Flask, Docker, no sign-up.">
+<link rel="canonical" href="https://sarathg.me/aegis.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Aegis Secure Coding Lab",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Docker",
+      "url": "https://sarathg.me/aegis.html",
+      "description": "Free hands-on secure coding lab. A small online store with seven real security flaws to find, fix in the code, and verify.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@id": "https://sarathg.me/#sarath"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sarathg.me/"},
+        {"@type": "ListItem", "position": 2, "name": "Secure Coding Lab", "item": "https://sarathg.me/aegis.html"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/fonts/gf/dm-sans-fraunces-jetbrains-mono-e0a9d9.css">
+<style>
+:root {
+  --bg:#0d0f14; --surface:#13161d; --surface2:#1a1e28;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.11);
+  --text:#e2e4ec; --muted:#6b7280;
+  --green:#00e5a0; --green-dim:rgba(0,229,160,0.08); --green-b:rgba(0,229,160,0.18);
+  --amber:#f59e0b; --amber-dim:rgba(245,158,11,0.08);
+  --red:#f43f5e; --red-dim:rgba(244,63,94,0.08);
+  --blue:#3b82f6; --blue-dim:rgba(59,130,246,0.08);
+  --purple:#a855f7; --purple-dim:rgba(168,85,247,0.1);
+  --mono:'JetBrains Mono',monospace;
+  --display:'Fraunces',serif;
+  --body:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:6rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,229,160,0.07) 1px,transparent 1px);
+  background-size:32px 32px;pointer-events:none}
+.hero-glow{position:absolute;top:25%;left:50%;transform:translateX(-50%);
+  width:800px;height:500px;
+  background:radial-gradient(ellipse,rgba(0,229,160,0.04) 0%,transparent 65%);
+  pointer-events:none}
+.hero-badge{font-family:var(--mono);font-size:0.7rem;color:var(--green);
+  background:var(--green-dim);border:1px solid var(--green-b);
+  padding:0.3rem 1rem;border-radius:100px;margin-bottom:2rem;
+  display:inline-flex;align-items:center;gap:8px;letter-spacing:0.04em}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+h1{font-family:var(--display);font-size:clamp(2.6rem,6vw,5.2rem);
+  font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem;max-width:860px}
+h1 em{font-style:italic;color:var(--green)}
+.hero-sub{color:var(--muted);font-size:1rem;max-width:540px;margin:0 auto 3rem;line-height:1.8}
+.hero-ctas{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#000;font-family:var(--mono);font-size:0.82rem;font-weight:700;
+  padding:0.75rem 1.75rem;border-radius:8px;transition:all 0.15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);font-family:var(--mono);font-size:0.82rem;
+  padding:0.75rem 1.75rem;border-radius:8px;border:1px solid var(--border2);transition:all 0.15s;
+  display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{display:flex;gap:3.5rem;margin-top:5rem;padding-top:3rem;border-top:1px solid var(--border)}
+.stat-n{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.stat-l{font-size:0.72rem;color:var(--muted);font-family:var(--mono);margin-top:2px}
+@media(max-width:500px){.hero-stats{gap:2rem}}
+
+/* ── APP SPLIT CARDS ── */
+.app-split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:3rem}
+@media(max-width:700px){.app-split{grid-template-columns:1fr}}
+.app-card{border-radius:14px;padding:1.75rem;border:1px solid}
+.app-card.vuln-app{background:rgba(244,63,94,0.04);border-color:rgba(244,63,94,0.18)}
+.app-card.secure-app{background:rgba(0,229,160,0.04);border-color:rgba(0,229,160,0.18)}
+.app-card-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}
+.app-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.app-dot.red{background:var(--red)}
+.app-dot.green{background:var(--green)}
+.app-card-title{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.app-port{font-family:var(--mono);font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:5px;border:1px solid}
+.app-port.red{background:var(--red-dim);color:var(--red);border-color:rgba(244,63,94,0.2)}
+.app-port.green{background:var(--green-dim);color:var(--green);border-color:var(--green-b)}
+.app-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.app-feature-list{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.app-feature-list li{font-size:0.8rem;font-family:var(--mono);display:flex;align-items:center;gap:0.5rem}
+
+/* ── SECTION ── */
+.section{padding:5rem 2rem;max-width:1080px;margin:0 auto}
+.sec-label{font-family:var(--mono);font-size:0.68rem;color:var(--green);
+  text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.6rem}
+h2{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);
+  font-weight:900;letter-spacing:-0.02em;margin-bottom:0.75rem}
+h2 em{font-style:italic;color:var(--green)}
+.sec-sub{color:var(--muted);font-size:0.9rem;max-width:500px;margin-bottom:2.5rem;line-height:1.75}
+hr.div{border:none;border-top:1px solid var(--border);max-width:1080px;margin:0 auto}
+
+/* ── WARN BANNER ── */
+.warn-banner{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);
+  border-radius:10px;padding:1rem 1.25rem;display:flex;gap:0.75rem;
+  align-items:flex-start;margin-bottom:2.5rem;font-size:0.85rem;color:#fcd34d}
+
+/* ── SETUP GRID ── */
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-bottom:2.5rem}
+.setup-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color 0.2s}
+.setup-card:hover{border-color:var(--border2)}
+.step-pill{font-family:var(--mono);font-size:0.65rem;color:var(--green);
+  background:var(--green-dim);border:1px solid var(--green-b);
+  padding:0.18rem 0.55rem;border-radius:4px;display:inline-block;margin-bottom:0.9rem}
+.setup-card h3{font-size:0.92rem;font-weight:600;margin-bottom:0.35rem}
+.setup-card p{font-size:0.8rem;color:var(--muted);margin-bottom:0.9rem}
+
+/* ── CODE BLOCKS ── */
+.cmd{background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:0.75rem}
+.cmd-bar{background:var(--surface2);border-bottom:1px solid var(--border);
+  padding:0.4rem 1rem;font-family:var(--mono);font-size:0.65rem;
+  color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.cmd-bar span{color:var(--green)}
+.cmd-body{padding:0.9rem 1rem;font-family:var(--mono);font-size:0.78rem;
+  color:var(--green);overflow-x:auto;white-space:pre;line-height:1.6}
+.out{background:#090b0e;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:0.75rem}
+.out-bar{background:var(--surface);border-bottom:1px solid var(--border);
+  padding:0.4rem 1rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+.out-body{padding:0.9rem 1rem;font-family:var(--mono);font-size:0.76rem;
+  color:#94a3b8;overflow-x:auto;white-space:pre;line-height:1.7}
+.out-body .ok{color:var(--green)}
+.out-body .warn{color:var(--amber)}
+.out-body .bad{color:var(--red)}
+.copy-btn{background:var(--surface);border:1px solid var(--border);border-radius:4px;
+  color:var(--muted);font-family:var(--mono);font-size:0.62rem;
+  padding:0.18rem 0.5rem;cursor:pointer;transition:color 0.15s}
+.copy-btn:hover{color:var(--text)}
+code.inline{font-family:var(--mono);font-size:0.78rem;background:var(--surface2);
+  padding:0.1rem 0.45rem;border-radius:4px;color:var(--text)}
+
+/* ── TOOLS ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2.5rem}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.tool-name{font-family:var(--mono);font-size:0.88rem;color:var(--green);
+  margin-bottom:0.4rem;display:flex;align-items:center;gap:8px}
+.tool-ver{font-size:0.65rem;color:var(--muted);background:var(--surface2);
+  padding:0.1rem 0.4rem;border-radius:4px;border:1px solid var(--border)}
+.tool-desc{font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.6}
+.tool-install{font-family:var(--mono);font-size:0.72rem;color:var(--amber);
+  background:var(--amber-dim);padding:0.3rem 0.6rem;border-radius:5px;
+  border:1px solid rgba(245,158,11,0.15);display:inline-block}
+
+/* ── ACCOUNTS TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:0.84rem}
+.tbl thead th{text-align:left;font-family:var(--mono);font-size:0.65rem;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;
+  padding:0 1rem 0.75rem;border-bottom:1px solid var(--border)}
+.tbl tbody td{padding:0.8rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tbody tr:last-child td{border:none}
+.tbl tbody tr:hover td{background:var(--surface2)}
+.mono{font-family:var(--mono);font-size:0.78rem}
+.badge{font-family:var(--mono);font-size:0.65rem;padding:0.18rem 0.55rem;border-radius:4px}
+.badge-admin{background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)}
+.badge-user{background:var(--green-dim);color:var(--green);border:1px solid var(--green-b)}
+
+/* ── MODE SWITCHER ── */
+.mode-switcher{display:flex;gap:8px;margin-bottom:2.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:6px;width:fit-content}
+.mode-btn{font-family:var(--mono);font-size:0.78rem;padding:0.5rem 1.5rem;
+  border-radius:8px;border:none;cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;gap:6px;color:var(--muted);background:transparent}
+.mode-btn.active-vuln{background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.25)}
+.mode-btn.active-secure{background:var(--green-dim);color:var(--green);border:1px solid var(--green-b)}
+.mode-btn:not(.active-vuln):not(.active-secure):hover{background:var(--surface2);color:var(--text)}
+
+/* ── LAB CONTEXT BADGE ── */
+.lab-context{display:flex;align-items:center;gap:0.75rem;
+  padding:0.75rem 1.25rem;border-radius:10px;margin-bottom:2rem;font-size:0.85rem}
+.lab-context.vuln-ctx{background:var(--red-dim);border:1px solid rgba(244,63,94,0.2);color:#fda4af}
+.lab-context.secure-ctx{background:var(--green-dim);border:1px solid var(--green-b);color:#6ee7b7}
+
+/* ── ATTACK OVERVIEW ── */
+.attacks-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-bottom:2.5rem}
+.atk-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;transition:all 0.2s;cursor:pointer}
+.atk-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.atk-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:1rem;margin-bottom:0.9rem}
+.atk-title{font-weight:600;font-size:0.92rem;margin-bottom:0.35rem}
+.atk-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:0.75rem}
+.atk-owasp{font-family:var(--mono);font-size:0.65rem;padding:0.18rem 0.55rem;border-radius:4px;display:inline-block}
+
+/* ── COLLAPSIBLE LAB PANELS ── */
+.lab-panel{scroll-margin-top:84px;border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden;transition:border-color 0.2s}
+.lab-panel.open{border-color:var(--border2)}
+.lab-trigger{width:100%;background:var(--surface);border:none;
+  padding:1.4rem 1.75rem;display:flex;align-items:center;gap:1.25rem;
+  cursor:pointer;text-align:left;transition:background 0.15s;color:var(--text)}
+.lab-trigger:hover{background:var(--surface2)}
+.lab-trigger-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.lab-trigger-info{flex:1}
+.lab-trigger-title{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-bottom:0.2rem}
+.lab-trigger-sub{font-size:0.8rem;color:var(--muted)}
+.lab-trigger-right{display:flex;align-items:center;gap:0.75rem;flex-shrink:0}
+.lab-owasp{font-family:var(--mono);font-size:0.65rem;padding:0.18rem 0.6rem;border-radius:4px;white-space:nowrap}
+.lab-chevron{width:20px;height:20px;color:var(--muted);transition:transform 0.25s;flex-shrink:0}
+.lab-panel.open .lab-chevron{transform:rotate(180deg)}
+.lab-body{display:none;padding:0 1.75rem 1.75rem;border-top:1px solid var(--border);background:var(--bg)}
+.lab-panel.open .lab-body{display:block}
+.lab-concept{background:var(--surface);border-radius:10px;padding:1.1rem 1.25rem;
+  margin:1.5rem 0;font-size:0.875rem;color:var(--muted);line-height:1.75;border-left:3px solid var(--border2)}
+
+/* ── STEPS ── */
+.step{margin:1.5rem 0}
+.step-hd{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-size:0.7rem;font-weight:700;flex-shrink:0}
+.step h3{font-size:0.95rem;font-weight:600}
+.step p{font-size:0.858rem;color:var(--muted);margin-bottom:0.6rem;line-height:1.75}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:10px;padding:0.9rem 1.1rem;margin:0.75rem 0;
+  font-size:0.84rem;border-left:3px solid;display:flex;gap:0.65rem;align-items:flex-start}
+.callout.info{background:var(--blue-dim);border-color:var(--blue);color:#93c5fd}
+.callout.warn{background:var(--amber-dim);border-color:var(--amber);color:#fcd34d}
+.callout.danger{background:var(--red-dim);border-color:var(--red);color:#fda4af}
+.callout.success{background:var(--green-dim);border-color:var(--green);color:#6ee7b7}
+.callout-icon{flex-shrink:0;margin-top:1px}
+
+/* ── COMPARE (vuln vs fix) ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1.25rem 0}
+@media(max-width:640px){.compare{grid-template-columns:1fr}}
+.cmp-box{border-radius:10px;overflow:hidden}
+.cmp-hd{padding:0.45rem 1rem;font-family:var(--mono);font-size:0.7rem;font-weight:700}
+.cmp-body{padding:0.9rem 1rem;font-family:var(--mono);font-size:0.76rem;line-height:1.7;white-space:pre-wrap}
+.vuln .cmp-hd{background:rgba(244,63,94,0.15);color:var(--red)}
+.vuln .cmp-body{background:rgba(244,63,94,0.04);color:#fca5a5;border:1px solid rgba(244,63,94,0.12);border-top:none}
+.fix .cmp-hd{background:rgba(0,229,160,0.1);color:var(--green)}
+.fix .cmp-body{background:rgba(0,229,160,0.03);color:#6ee7b7;border:1px solid rgba(0,229,160,0.1);border-top:none}
+
+/* ── SECURE RESPONSE BLOCK ── */
+.secure-result{background:rgba(0,229,160,0.04);border:1px solid rgba(0,229,160,0.15);
+  border-radius:10px;padding:1.1rem 1.25rem;margin:1rem 0;font-size:0.84rem}
+.secure-result-title{font-family:var(--mono);font-size:0.7rem;color:var(--green);
+  font-weight:700;margin-bottom:0.6rem;display:flex;align-items:center;gap:6px}
+.secure-result p{color:#6ee7b7;line-height:1.7}
+.secure-result code{font-family:var(--mono);font-size:0.8rem;background:rgba(0,229,160,0.1);
+  padding:0.1rem 0.4rem;border-radius:4px}
+
+/* ── ATTACK CHAIN ── */
+.chain{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1.1rem 1.25rem;margin:1.25rem 0;font-family:var(--mono);font-size:0.76rem}
+.chain-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem}
+.chain-row{display:flex;align-items:center;gap:0.6rem;padding:0.4rem 0;border-bottom:1px dashed var(--border)}
+.chain-row:last-child{border:none}
+.chain-step{color:var(--green);min-width:72px}
+.chain-desc{color:var(--muted);flex:1}
+.chain-res{color:var(--amber);font-size:0.7rem;white-space:nowrap}
+
+/* ── SUMMARY TABLE ── */
+.summary-tbl{width:100%;border-collapse:collapse;font-size:0.84rem}
+.summary-tbl thead th{text-align:left;font-family:var(--mono);font-size:0.65rem;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;
+  padding:0 1rem 0.75rem;border-bottom:1px solid var(--border)}
+.summary-tbl tbody td{padding:0.9rem 1rem;border-bottom:1px solid var(--border);vertical-align:top}
+.summary-tbl tbody tr:last-child td{border:none}
+.summary-tbl tbody tr:hover td{background:var(--surface2)}
+.sev{font-family:var(--mono);font-size:0.65rem;padding:0.18rem 0.55rem;border-radius:4px}
+.sev-h{background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:2.5rem 2rem}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--mono);font-size:0.82rem;color:var(--green)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:0.78rem;color:var(--muted);transition:color 0.15s}
+.footer-links a:hover{color:var(--text)}
+.footer-note{font-size:0.72rem;color:var(--muted)}
+
+/* ── OS TABS ── */
+.os-tab{background:var(--surface);border:1px solid var(--border);border-radius:7px;
+  padding:0.4rem 1rem;font-family:var(--mono);font-size:0.75rem;color:var(--muted);
+  cursor:pointer;transition:all 0.15s}
+.os-tab:hover{color:var(--text);border-color:var(--border2)}
+.os-tab.active{background:var(--green-dim);color:var(--green);border-color:var(--green-b)}
+
+/* ── SECTION HEADING WITH PORT BADGE ── */
+.section-with-badge{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem}
+.port-badge{font-family:var(--mono);font-size:0.75rem;padding:0.3rem 0.85rem;
+  border-radius:6px;font-weight:700;border:1px solid}
+.port-badge.vuln{background:var(--red-dim);color:var(--red);border-color:rgba(244,63,94,0.25)}
+.port-badge.secure{background:var(--green-dim);color:var(--green);border-color:var(--green-b)}
+</style>
+<style id="sg-theme">
+/* Second theme, driven by navbar.js toggling html.light. Absent class = dark, the site default. */
+html.light{
+  --bg:#f5f6f8; --surface:#ffffff; --surface2:#eef0f4;
+  --border:rgba(0,0,0,.08); --border2:rgba(0,0,0,.14);
+  --text:#14161c; --muted:#5b6472;
+  --green:#0a9f70; --green-dim:rgba(10,159,112,.08); --green-b:rgba(10,159,112,.22);
+  --amber:#b7791f; --amber-dim:rgba(183,121,31,.08);
+  --red:#d0364f; --red-dim:rgba(208,54,79,.08);
+  --blue:#2563eb; --blue-dim:rgba(37,99,235,.08);
+  --purple:#7c3aed; --purple-dim:rgba(124,58,237,.1);
+}
+@media(max-width:600px){.tbl,.summary-tbl{display:block;overflow-x:auto;max-width:100%;white-space:nowrap}}
+</style>
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Secure Coding Lab: Find and Fix Flaws in a Real App" />
+  <meta property="og:description" content="Free hands-on secure coding lab. A small online store with seven real security flaws to find, fix in the code, and prove the fix works." />
+  <meta property="og:url" content="https://sarathg.me/aegis.html" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/aegis.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Aegis: a secure coding lab | Sarath G" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Secure Coding Lab: Find and Fix Flaws in a Real App" />
+  <meta name="twitter:description" content="Free hands-on secure coding lab. Find seven real flaws, fix the code, and prove the fix works." />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/aegis.png" />
+</head>
+<body style="padding-top:64px">
+<script src="navbar.js?v=20261230b" defer></script>
+
+<main>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span class="hero-badge-dot"></span>Free · Hands-on · Beginner friendly</div>
+  <h1 id="hero">Break the code.<br><em>Then fix it.</em></h1>
+  <p class="hero-sub">A small online store with seven real security flaws built into its code. Find each one, change the code to close it, and reload to prove it is gone — the loop a developer actually lives in.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#setup">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+      Start the Lab
+    </a>
+    <a class="btn-ghost" href="https://github.com/secretguard/aegis" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-n">1</div><div class="stat-l">app to fix</div></div>
+    <div><div class="stat-n">7</div><div class="stat-l">flaws</div></div>
+    <div><div class="stat-n">OWASP</div><div class="stat-l">Top 10</div></div>
+    <div><div class="stat-n">free</div><div class="stat-l">forever</div></div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="section" id="about">
+  <div class="sec-label">// what makes this different</div>
+  <h2>Most labs teach you to <em>attack</em>. This one teaches you to <em>fix</em>.</h2>
+  <p class="sec-sub">You see each flaw, find the few lines that cause it, change them, and reload the page to confirm it is gone. That is the loop that makes secure coding stick, and it is the one an exam never gives you.</p>
+
+  <div class="attacks-overview">
+    <div class="atk-card">
+      <div class="atk-icon" style="background:var(--red-dim);color:var(--red)">1</div>
+      <div class="atk-title">See the flaw</div>
+      <div class="atk-desc">Each goal shows you a way the store misbehaves — an admin page a customer can open, a search box that leaks the user table, a note that runs as code.</div>
+    </div>
+    <div class="atk-card">
+      <div class="atk-icon" style="background:var(--green-dim);color:var(--green)">2</div>
+      <div class="atk-title">Fix the code</div>
+      <div class="atk-desc">The whole store is a few short files. You find the cause and change it yourself. Each walkthrough shows the before-and-after if you get stuck.</div>
+    </div>
+    <div class="atk-card">
+      <div class="atk-icon" style="background:var(--blue-dim);color:var(--blue)">3</div>
+      <div class="atk-title">Prove it is gone</div>
+      <div class="atk-desc">Save the file and the store reloads at once. Try the same thing again: now it is blocked, escaped, or refused. That is your proof.</div>
+    </div>
+  </div>
+  <div id="coaching-cta-strip" data-offer="web" data-lead="Want your fixes reviewed by a pentester?" data-tail="The 12-week web app security programme is 1:1 with me: web and API testing, with your full project reviewed by me." style="min-height:64px;margin:28px 0 36px"></div>
+</section>
+
+<hr class="div">
+
+<!-- SETUP -->
+<section class="section" id="setup">
+  <div class="sec-label">// getting started</div>
+  <h2>Lab <em>setup</em></h2>
+  <p class="sec-sub">The store runs locally in Docker. No accounts, no cloud, no fees.</p>
+
+  <div class="warn-banner">
+    <span style="flex-shrink:0;margin-top:1px">⚠</span>
+    <span>This store is <strong>insecure on purpose</strong>. The lab binds every port to <code class="inline">127.0.0.1</code>, so only your own computer can reach it. Keep it that way — never run it on a public network or a server.</span>
+  </div>
+
+  <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:1rem">Step 1 — Install Docker</h3>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Docker runs the store and its database in isolated containers. Install it for your operating system.</p>
+  <div style="display:flex;gap:6px;margin-bottom:1rem">
+    <button class="os-tab active" onclick="showOS('linux')">Kali / Ubuntu</button>
+    <button class="os-tab" onclick="showOS('mac')">macOS</button>
+    <button class="os-tab" onclick="showOS('win')">Windows</button>
+  </div>
+  <div id="os-linux">
+    <div class="cmd">
+      <div class="cmd-bar"><span>terminal</span><button class="copy-btn" onclick="cpEl('os-linux-cmd',this)">copy</button></div>
+      <div class="cmd-body" id="os-linux-cmd">sudo apt update
+sudo apt install -y docker.io docker-compose-v2
+sudo systemctl enable --now docker
+# run docker without sudo (log out and back in afterwards)
+sudo usermod -aG docker $USER</div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--muted)">Verify: <code class="inline">docker --version</code></p>
+  </div>
+  <div id="os-mac" style="display:none">
+    <div class="callout info"><span class="callout-icon">ℹ</span><span>Install <strong>Docker Desktop for Mac</strong> from <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener" style="color:var(--blue)">docker.com/products/docker-desktop</a>, open it, and wait for the whale icon to stop animating.</span></div>
+  </div>
+  <div id="os-win" style="display:none">
+    <div class="callout info"><span class="callout-icon">ℹ</span><span>Install <strong>Docker Desktop for Windows</strong> from <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener" style="color:var(--blue)">docker.com/products/docker-desktop</a>, restart, then open it and wait for the whale icon to stop animating.</span></div>
+  </div>
+
+  <div style="height:1.5rem"></div>
+  <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:1rem">Step 2 — Clone and start the store</h3>
+  <div class="setup-grid">
+    <div class="setup-card">
+      <span class="step-pill">clone</span>
+      <h3>Get the files</h3>
+      <p>Pull the repository to your machine.</p>
+      <div class="cmd"><div class="cmd-bar"><span>terminal</span><button class="copy-btn" onclick="cpEl('c-clone',this)">copy</button></div>
+      <div class="cmd-body" id="c-clone">git clone https://github.com/secretguard/aegis.git
+cd aegis</div></div>
+    </div>
+    <div class="setup-card">
+      <span class="step-pill">start</span>
+      <h3>Launch the lab</h3>
+      <p>One command builds and starts everything.</p>
+      <div class="cmd"><div class="cmd-bar"><span>terminal — from aegis/</span><button class="copy-btn" onclick="cpEl('c-start',this)">copy</button></div>
+      <div class="cmd-body" id="c-start">docker compose up --build -d</div></div>
+    </div>
+    <div class="setup-card">
+      <span class="step-pill">open</span>
+      <h3>Open the store</h3>
+      <p>The store, and a database viewer.</p>
+      <div class="cmd"><div class="cmd-bar"><span>browser</span><button class="copy-btn" onclick="cpEl('c-open',this)">copy</button></div>
+      <div class="cmd-body" id="c-open">http://localhost:8080   ← the store
+http://localhost:8081   ← Adminer (database)</div></div>
+    </div>
+    <div class="setup-card">
+      <span class="step-pill">stop</span>
+      <h3>Shut down and reset</h3>
+      <p>Stops everything and wipes the data.</p>
+      <div class="cmd"><div class="cmd-bar"><span>terminal</span><button class="copy-btn" onclick="cpEl('c-stop',this)">copy</button></div>
+      <div class="cmd-body" id="c-stop">docker compose down -v</div></div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <span class="callout-icon">✓</span>
+    <span><strong>The store reloads your edits automatically.</strong> Change a file under <code class="inline">app/</code>, save it, and the running store picks it up at once — so a fix is live the moment you save, with no restart.</span>
+  </div>
+
+  <h3 style="font-size:0.95rem;font-weight:600;margin:2.5rem 0 1rem">Sign-in accounts</h3>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Both accounts are created for you when the store starts.</p>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    <table class="tbl">
+      <thead><tr><th>Email</th><th>Password</th><th>Role</th><th>Use it to</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">test@aegistest.com</td><td class="mono">Password123!</td><td><span class="badge badge-admin">admin</span></td><td style="font-size:0.78rem;color:var(--muted)">See the admin pages as they should look</td></tr>
+        <tr><td class="mono">customer@aegistest.com</td><td class="mono">Password123!</td><td><span class="badge badge-user">customer</span></td><td style="font-size:0.78rem;color:var(--muted)">Play the ordinary user in every goal</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- THE SEVEN FLAWS -->
+<section class="section" id="flaws">
+  <div class="sec-label">// the work</div>
+  <h2>Seven flaws to <em>find and fix</em></h2>
+  <p class="sec-sub">Try each goal with the hint first. Open the walkthrough when you are stuck, or to check your fix. Each one maps to a category in the OWASP Top 10.</p>
+  <!-- F1 ACCESS -->
+  <div class="lab-panel" id="f-access">
+    <button class="lab-trigger" onclick="togglePanel('f-access')">
+      <div class="lab-trigger-icon" style="background:var(--red-dim)">🔓</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">1 · The admin pages have no door</div>
+        <div class="lab-trigger-sub">A signed-in customer can open pages meant only for admins</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)">A01 Broken Access Control</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">Authentication is not authorization.</strong><br>The admin routes check that you are <em>logged in</em>, but never that you are an <em>admin</em>. Logging in answers "who are you?" Access control has to also ask "are you allowed to do this?"</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
+        <p>Sign in as the ordinary customer (<code class="inline">customer@aegistest.com</code>), then open <code class="inline">http://localhost:8080/admin/products</code> in the address bar. The admin product list loads. It should not.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>The admin routes in <code class="inline">app/__init__.py</code> are guarded only by <code class="inline">@login_required</code>. Add a role check. A small reusable decorator keeps every route honest.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">app/__init__.py — now</div><div class="cmp-body">@app.route("/admin/products")
+@login_required
+def admin_product_list():
+    ...</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">app/__init__.py — fixed</div><div class="cmp-body">from functools import wraps
+from flask import abort
+
+def admin_required(view):
+    @wraps(view)
+    @login_required
+    def wrapped(*a, **k):
+        if current_user.role != "admin":
+            abort(403)
+        return view(*a, **k)
+    return wrapped
+
+@app.route("/admin/products")
+@admin_required
+def admin_product_list():
+    ...</div></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted)">Put <code class="inline">@admin_required</code> on every <code class="inline">/admin/...</code> route in place of <code class="inline">@login_required</code>.</p></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> save the file, reload, and open <code class="inline">/admin/products</code> as the customer again. You now get <code class="inline">403 Forbidden</code>. Sign in as the admin and it still works.</span></div>
+    </div>
+  </div>
+
+  <!-- F2 SQLI -->
+  <div class="lab-panel" id="f-sqli">
+    <button class="lab-trigger" onclick="togglePanel('f-sqli')">
+      <div class="lab-trigger-icon" style="background:var(--red-dim)">🧨</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">2 · The search box trusts what you type</div>
+        <div class="lab-trigger-sub">The product search builds its database query out of raw user input</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)">A03 Injection</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">Data pasted into a command becomes part of the command.</strong><br>The search route pastes your text straight into a SQL string. The database cannot tell your data apart from the query around it, so carefully chosen input can change what the query does — reading rows the search was never meant to return.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
+        <p>A normal search for <code class="inline">mouse</code> works. Now search for a single quote — <code class="inline">'</code> — on its own. Instead of "no results", the store errors or behaves oddly: your punctuation reached the database as query syntax, not as a search term. That is the tell-tale sign of an injectable query.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>In the <code class="inline">search()</code> route the query is built with an f-string. Let the database driver bind the value instead, so it is always treated as data.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">now — input pasted into SQL</div><div class="cmp-body">raw_sql = (
+  "SELECT id, name, slug, description, price, stock "
+  "FROM products "
+  f"WHERE is_active = 1 AND name LIKE '%{query}%'"
+)
+raw_conn = db.engine.raw_connection()
+cursor = raw_conn.cursor()
+cursor.execute(raw_sql)
+results = cursor.fetchall()</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">fixed — the value is bound</div><div class="cmp-body">results = db.session.execute(
+  db.text(
+    "SELECT id, name, slug, description, price, stock "
+    "FROM products "
+    "WHERE is_active = 1 AND name LIKE :q"
+  ),
+  {"q": f"%{query}%"},
+).fetchall()</div></div>
+        </div></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> reload and search for <code class="inline">'</code> again. Now it is just a search term — zero products match, no error, nothing leaks. A search for <code class="inline">mouse</code> still finds the mouse.</span></div>
+    </div>
+  </div>
+
+  <!-- F3 XSS -->
+  <div class="lab-panel" id="f-xss">
+    <button class="lab-trigger" onclick="togglePanel('f-xss')">
+      <div class="lab-trigger-icon" style="background:var(--red-dim)">📝</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">3 · An order note runs in the viewer's browser</div>
+        <div class="lab-trigger-sub">The delivery note is rendered as raw HTML, so markup in it executes</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)">A03 Injection (XSS)</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">Output has to be escaped for where it lands.</strong><br>A customer's delivery note is stored as typed and printed into the order page with Jinja's <code class="inline">|safe</code> filter, which switches off escaping. Any HTML in the note becomes part of the page — and that page is also what the admin sees, so the note runs with the admin's session.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
+        <p>Place an order and, in the delivery instructions, type a bit of bold HTML such as <code class="inline">&lt;b&gt;hello&lt;/b&gt;</code>. Open the order page: the word shows up <b>bold</b>, not as the literal text you typed. The page treated your note as markup — which means a real tag would run, not just render.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>In <code class="inline">app/templates/orders/detail.html</code>, drop the <code class="inline">|safe</code> filter. Jinja then escapes the value by default, turning tags into visible text.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">now — escaping switched off</div><div class="cmp-body">&lt;p&gt;{{ order.delivery_instructions|safe }}&lt;/p&gt;</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">fixed — escaped by default</div><div class="cmp-body">&lt;p&gt;{{ order.delivery_instructions }}&lt;/p&gt;</div></div>
+        </div></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> reload the order page. The note now shows the literal text <code class="inline">&lt;b&gt;hello&lt;/b&gt;</code> instead of bold — the browser displays it, it no longer runs it.</span></div>
+    </div>
+  </div>
+
+  <!-- F4 PASSWORD POLICY -->
+  <div class="lab-panel" id="f-password">
+    <button class="lab-trigger" onclick="togglePanel('f-password')">
+      <div class="lab-trigger-icon" style="background:var(--amber-dim)">🔑</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">4 · Any one-character password is accepted</div>
+        <div class="lab-trigger-sub">Registration enforces no minimum length or strength</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,0.2)">A07 Auth Failures</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">A login is only as strong as the weakest password it allows.</strong><br>The registration form checks only that a password was entered. A single letter passes, which makes every account easy to guess.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--amber-dim);color:var(--amber)">A</div><h3>See it</h3></div>
+        <p>Open <code class="inline">/register</code> and create an account with the password <code class="inline">a</code>. It is accepted.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>In <code class="inline">app/auth/forms.py</code>, add length and complexity rules to the password field.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">now</div><div class="cmp-body">password = PasswordField(
+  "Password",
+  validators=[DataRequired()],
+)</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">fixed</div><div class="cmp-body">password = PasswordField(
+  "Password",
+  validators=[
+    DataRequired(),
+    Length(min=12),
+    Regexp(r"(?=.*[a-z])(?=.*[A-Z])(?=.*\d)",
+           message="Use upper, lower and a digit."),
+  ],
+)</div></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted)">Apply the same rule to the reset-password form. A real app would also check the password against a list of the most common ones.</p></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> reload <code class="inline">/register</code> and try <code class="inline">a</code> again — it is now rejected with a clear message. A strong password still registers.</span></div>
+    </div>
+  </div>
+
+  <!-- F5 PLAINTEXT -->
+  <div class="lab-panel" id="f-plaintext">
+    <button class="lab-trigger" onclick="togglePanel('f-plaintext')">
+      <div class="lab-trigger-icon" style="background:var(--red-dim)">🗝️</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">5 · Passwords are stored as plain text</div>
+        <div class="lab-trigger-sub">Accounts keep the raw password and compare it directly at login</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)">A02 Cryptographic Failures</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">Never store a password you could read back.</strong><br>The store keeps each password exactly as typed and compares it with <code class="inline">==</code> at login. Anyone who ever sees the database — a backup, a leak, the Adminer tab — sees every password.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
+        <p>Open Adminer at <code class="inline">http://localhost:8081</code> (server <code class="inline">mariadb</code>, user <code class="inline">aegis</code>, password <code class="inline">aegis123</code>), open the <code class="inline">users</code> table, and read the <code class="inline">password</code> column. The real passwords are right there.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>The app already loads Flask-Bcrypt but never uses it. Hash on the way in, and check the hash at login. Store a hash, never the password.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">now — stored and compared raw</div><div class="cmp-body"># register
+password=form.password.data
+
+# login
+if user and user.password == form.password.data:</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">fixed — hashed with bcrypt</div><div class="cmp-body"># register
+password=bcrypt.generate_password_hash(
+    form.password.data).decode()
+
+# login
+if user and bcrypt.check_password_hash(
+    user.password, form.password.data):</div></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted)">After the change, re-seed so the sample accounts are hashed: <code class="inline">docker compose down -v &amp;&amp; docker compose up -d</code>.</p></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> open the <code class="inline">users</code> table in Adminer again. The passwords are now long bcrypt hashes, not readable text — and logging in still works.</span></div>
+    </div>
+  </div>
+
+  <!-- F6 DESERIALIZATION -->
+  <div class="lab-panel" id="f-deser">
+    <button class="lab-trigger" onclick="togglePanel('f-deser')">
+      <div class="lab-trigger-icon" style="background:var(--red-dim)">📦</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">6 · "Import cart" unpacks untrusted data unsafely</div>
+        <div class="lab-trigger-sub">A saved-cart string is restored with Python's pickle, which can run code</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(244,63,94,0.2)">A08 Integrity Failures</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">Only unpack formats that cannot carry code.</strong><br>The cart's export/import feature turns the cart into a string and back with Python's <code class="inline">pickle</code>. Unpickling is not just reading data — it can run code that was packed into the string. Because the string comes from the user, that is remote code execution waiting to happen.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
+        <p>Add something to your cart and press <strong>Export Cart</strong>. You get a string. <strong>Import</strong> it back and the cart returns. The danger is in <em>how</em>: the import calls <code class="inline">pickle.loads()</code> on whatever string is submitted, and pickle can reconstruct arbitrary Python objects, not just your cart. A format that executes code should never touch user input.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>In the <code class="inline">cart_export</code> and <code class="inline">cart_import</code> routes, swap pickle for JSON, which only ever produces plain data, and check the shape of what you decoded before using it.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">now — pickle on user input</div><div class="cmp-body"># export
+serialized = base64.b64encode(
+    pickle.dumps(cart_data)).decode()
+
+# import
+cart_data = pickle.loads(
+    base64.b64decode(raw_data))</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">fixed — JSON, with a shape check</div><div class="cmp-body"># export
+serialized = base64.b64encode(
+    json.dumps(cart_data).encode()).decode()
+
+# import
+cart_data = json.loads(
+    base64.b64decode(raw_data))
+if not isinstance(cart_data, list):
+    raise ValueError("bad cart")
+for e in cart_data:
+    int(e["product_id"]); int(e["quantity"])</div></div>
+        </div></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> re-seed, export a cart and import it — it still restores. Now the string is plain JSON you can read, and importing anything else is rejected instead of executed.</span></div>
+    </div>
+  </div>
+
+  <!-- F7 DEBUG -->
+  <div class="lab-panel" id="f-debug">
+    <button class="lab-trigger" onclick="togglePanel('f-debug')">
+      <div class="lab-trigger-icon" style="background:var(--amber-dim)">🐞</div>
+      <div class="lab-trigger-info">
+        <div class="lab-trigger-title">7 · Errors leak a full stack trace</div>
+        <div class="lab-trigger-sub">Debug output is turned on, so crashes show internals to the browser</div>
+      </div>
+      <div class="lab-trigger-right"><span class="lab-owasp" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,0.2)">A05 Security Misconfiguration</span>
+      <svg class="lab-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="lab-body">
+      <div class="lab-concept"><strong style="color:var(--text)">A setting is part of your security.</strong><br>The lab ships with <code class="inline">SHOW_DEBUG_ERRORS=true</code>, so when something breaks the store returns the full Python stack trace — file paths, code, and nearby values. Handy while building, dangerous in the open, because it hands an attacker a map of the app.</div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--amber-dim);color:var(--amber)">A</div><h3>See it</h3></div>
+        <p>Trigger an error — for example open an order page for an id that does not belong to you after you have changed the code, or any route that raises. Instead of a tidy error page you get a raw traceback in the browser.</p></div>
+      <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
+        <p>The flag lives in <code class="inline">aegis.env</code>. Turn it off so the store shows its own clean error page and logs the detail on the server instead.</p>
+        <div class="compare">
+          <div class="cmp-box vuln"><div class="cmp-hd">aegis.env — now</div><div class="cmp-body">SHOW_DEBUG_ERRORS=true</div></div>
+          <div class="cmp-box fix"><div class="cmp-hd">aegis.env — fixed</div><div class="cmp-body">SHOW_DEBUG_ERRORS=false</div></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted)">This one is an environment change, so restart to pick it up: <code class="inline">docker compose up -d</code>.</p></div>
+      <div class="callout success"><span class="callout-icon">✓</span><span><strong>Verify:</strong> trigger the same error again. Now you see the store's own "something went wrong" page; the traceback goes to the server log (<code class="inline">docker compose logs flask</code>), not the visitor.</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- SUMMARY -->
+<section class="section" id="summary">
+  <div class="sec-label">// at a glance</div>
+  <h2>What <em>changed</em></h2>
+  <p class="sec-sub">Seven flaws, seven small fixes. The gap between vulnerable and secure is usually a few lines — the hard part is remembering to write them.</p>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    <table class="summary-tbl">
+      <thead><tr><th>Flaw</th><th>The fix, in one line</th><th>OWASP</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600">Admin pages open to all</td><td>Check the user's role, not just that they are logged in</td><td class="mono" style="color:var(--muted)">A01</td></tr>
+        <tr><td style="font-weight:600">SQL injection in search</td><td>Bind the value instead of pasting it into the query</td><td class="mono" style="color:var(--muted)">A03</td></tr>
+        <tr><td style="font-weight:600">Stored XSS in order note</td><td>Remove <code class="inline">|safe</code> so output is escaped</td><td class="mono" style="color:var(--muted)">A03</td></tr>
+        <tr><td style="font-weight:600">Any password accepted</td><td>Require length and complexity</td><td class="mono" style="color:var(--muted)">A07</td></tr>
+        <tr><td style="font-weight:600">Plain-text passwords</td><td>Hash with bcrypt, store the hash</td><td class="mono" style="color:var(--muted)">A02</td></tr>
+        <tr><td style="font-weight:600">Unsafe cart import</td><td>Use JSON, not pickle, and check the shape</td><td class="mono" style="color:var(--muted)">A08</td></tr>
+        <tr><td style="font-weight:600">Stack traces to the browser</td><td>Turn debug output off</td><td class="mono" style="color:var(--muted)">A05</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info" style="margin-top:1.5rem"><span class="callout-icon">ℹ</span><span><strong>Want more?</strong> The store still has a cross-site request forgery gap on the "add to cart" action and ships one deliberately outdated dependency. Finding and fixing those, with the pattern above, is a good next exercise.</span></div>
+</section>
+
+<nav class="sg-related" aria-label="Related pages">
+  <div class="sgr-box">
+    <p class="sgr-title">Keep going</p>
+    <ul>
+      <li><a href="/shopeasy.html">API security lab (ShopEasy)</a><span>Break BOLA, JWT and broken auth in a real API</span></li>
+      <li><a href="/pandora.html">SAST &amp; DAST lab (Pandora)</a><span>Scan, triage and fix code the way AppSec teams do</span></li>
+      <li><a href="/sample-review/">A finding, marked</a><span>How a flaw like these should be written up</span></li>
+      <li><a href="/blog/developer-qa-to-appsec.html">From developer or QA to AppSec</a><span>Turn fixing flaws into a career move</span></li>
+    </ul>
+    <p class="sgr-foot">Working through this for a job, not a hobby? <a href="https://folio.sarathg.me/mentorship/web-application-security-practitioner">12-week web app security programme</a> &middot; <a href="/blog/">Career roadmaps</a> &middot; <a href="https://labs.sarathg.me/">All labs</a></p>
+  </div>
+</nav>
+</main>
+<script src="cta-coaching.js?v=20261226" defer></script>
+<script src="footer.js?v=20261227" defer></script>
+
+<style>
+.os-tab{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:0.4rem 1rem;font-family:var(--mono);font-size:0.75rem;color:var(--muted);cursor:pointer;transition:all 0.15s}
+.os-tab:hover{color:var(--text);border-color:var(--border2)}
+.os-tab.active{background:var(--green-dim);color:var(--green);border-color:var(--green-b)}
+</style>
+<script>
+function cpEl(id, btn){const t=document.getElementById(id).textContent.trim();navigator.clipboard.writeText(t).then(()=>{btn.textContent='copied!';setTimeout(()=>btn.textContent='copy',1800);});}
+function showOS(os){['linux','mac','win'].forEach(o=>{document.getElementById('os-'+o).style.display=o===os?'block':'none';});document.querySelectorAll('.os-tab').forEach((b,i)=>b.classList.toggle('active',['linux','mac','win'][i]===os));}
+function togglePanel(id){document.getElementById(id).classList.toggle('open');}
+function openPanel(id){const p=document.getElementById(id);if(p&&!p.classList.contains('open'))p.classList.add('open');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});}
+function openFromHash(){const p=document.getElementById(location.hash.slice(1));if(p&&p.classList.contains('lab-panel'))openPanel(p.id);}
+window.addEventListener('hashchange',openFromHash);
+window.addEventListener('load',openFromHash);
+</script>
+</body>
+</html>
