@@ -186,10 +186,13 @@
       top: calc(100% + 18px);
       left: 50%; transform: translateX(-50%);
       width: 292px;
+      /* Never taller than the screen: 64px bar, the gap below it, a margin. */
+      max-height: calc(100vh - 88px);
       background: #1a1a1a;
       border: 1px solid rgba(255,255,255,0.09);
       border-radius: 12px;
-      overflow: hidden;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
       box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
       z-index: 1001;
     }
@@ -233,7 +236,7 @@
     .sg-drop-item-desc {
       font-family: 'JetBrains Mono', 'Fira Code', monospace;
       font-size: 0.62rem;
-      color: #444;
+      color: #9a9a9a;
       letter-spacing: 0.03em;
     }
     .sg-drop-item.sg-all {
@@ -301,7 +304,11 @@
     }
     .sg-mobile-menu.sg-open {
       display: block;
-      max-height: 700px;
+      /* Fill what is left under the 64px bar and scroll inside it. */
+      max-height: calc(100vh - 64px);
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       opacity: 1;
     }
     .sg-mobile-menu-inner {
@@ -351,14 +358,14 @@
       display: flex; flex-direction: column; gap: 0.1rem;
       padding: 0.55rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.05);
-      color: #888; font-size: 0.8rem;
+      color: #d4d4d4; font-size: 0.8rem;
       transition: color 0.2s; text-decoration: none;
     }
     .sg-mob-svc-sub a:last-child { border-bottom: none; }
     .sg-mob-svc-sub a:hover { color: #f5f5f5; }
     .sg-mob-svc-sub .sg-sub-label {
       font-family: 'JetBrains Mono', 'Fira Code', monospace;
-      font-size: 0.58rem; color: #444; letter-spacing: 0.04em;
+      font-size: 0.58rem; color: #9a9a9a; letter-spacing: 0.04em;
     }
 
     .sg-mobile-cta {
@@ -396,12 +403,12 @@
     html.light .sg-mob-svc-btn:hover { color: #111; }
     html.light .sg-mob-svc-sub a { color: #555; border-bottom-color: rgba(0,0,0,0.05); }
     html.light .sg-mob-svc-sub a:hover { color: #111; }
-    html.light .sg-mob-svc-sub .sg-sub-label { color: #bbb; }
+    html.light .sg-mob-svc-sub .sg-sub-label { color: #6b6b6b; }
     html.light .sg-dropdown-menu { background: #fff; border-color: rgba(0,0,0,0.1); }
     html.light .sg-dropdown-menu::before { background: #fff; border-color: rgba(0,0,0,0.1); }
     html.light .sg-drop-item:hover { background: rgba(0,0,0,0.03); }
     html.light .sg-drop-item-title { color: #111; }
-    html.light .sg-drop-item-desc { color: #7a7a7a; }
+    html.light .sg-drop-item-desc { color: #6b6b6b; }
     html.light .sg-dropdown.sg-open .sg-dropdown-btn { color: #111 !important; }
     html.light .sg-drop-item.sg-all { background: rgba(239,68,68,0.04); }
   `;
@@ -463,6 +470,8 @@
         </div>
 
 
+        <!-- Labs: keep this to three. Every other lab is listed on
+             labs.sarathg.me and in the homepage Projects section. -->
         <div class="sg-dropdown" id="sg-labs-dd">
           <div class="sg-dropdown-overlay" onclick="SG.closeDD()"></div>
           <button class="sg-link sg-dropdown-btn" onclick="SG.toggleDD('sg-labs-dd')"
@@ -476,18 +485,6 @@
             </svg>
           </button>
           <div class="sg-dropdown-menu" role="menu">
-            <a href="/osint.html" class="sg-drop-item" role="menuitem" data-sg-nav="osint">
-              <span class="sg-drop-item-title">OSINT Framework</span>
-              <span class="sg-drop-item-desc">Open-source intelligence tool</span>
-            </a>
-            <a href="/metadata.html" class="sg-drop-item" role="menuitem" data-sg-nav="metadata">
-              <span class="sg-drop-item-title">Metadata Cleaner</span>
-              <span class="sg-drop-item-desc">See and remove what your files reveal</span>
-            </a>
-            <a href="/apilab.html" class="sg-drop-item" role="menuitem" data-sg-nav="apilab">
-              <span class="sg-drop-item-title">API Lab</span>
-              <span class="sg-drop-item-desc">Learn how APIs work, in your browser</span>
-            </a>
             <a href="/midas.html" class="sg-drop-item" role="menuitem" data-sg-nav="midas">
               <span class="sg-drop-item-title">Midas API Lab</span>
               <span class="sg-drop-item-desc">Hands-on API security lab</span>
@@ -499,22 +496,6 @@
             <a href="/wazuh.html" class="sg-drop-item" role="menuitem" data-sg-nav="wazuh">
               <span class="sg-drop-item-title">Wazuh SOC Lab</span>
               <span class="sg-drop-item-desc">SIEM &amp; log monitoring guide</span>
-            </a>
-            <a href="/pivoting.html" class="sg-drop-item" role="menuitem" data-sg-nav="pivoting">
-              <span class="sg-drop-item-title">Pivoting &amp; Tunneling</span>
-              <span class="sg-drop-item-desc">Port forwarding &amp; lateral movement lab</span>
-            </a>
-            <a href="/pandora.html" class="sg-drop-item" role="menuitem" data-sg-nav="pandora">
-              <span class="sg-drop-item-title">Pandora SAST/DAST Lab</span>
-              <span class="sg-drop-item-desc">Self-hosted SAST &amp; DAST security testing lab</span>
-            </a>
-            <a href="/soc_splunk.html" class="sg-drop-item" role="menuitem" data-sg-nav="splunk">
-              <span class="sg-drop-item-title">Splunk SOC Guide</span>
-              <span class="sg-drop-item-desc">Hands-on Splunk guide for security operations</span>
-            </a>
-            <a href="/forensics-lab/" class="sg-drop-item" role="menuitem" data-sg-nav="forensics">
-              <span class="sg-drop-item-title">Digital Forensics Case</span>
-              <span class="sg-drop-item-desc">Free evidence pack, 22 labs and a data leak to solve</span>
             </a>
             <a href="https://labs.sarathg.me" class="sg-drop-item sg-all" role="menuitem" data-sg-nav="alllabs" target="_blank" rel="noopener">
               <span class="sg-drop-item-title">All Labs →</span>
@@ -672,18 +653,6 @@
           </svg>
         </button>
         <div class="sg-mob-svc-sub" id="sg-mob-labs-sub">
-          <a href="/osint.html" onclick="SG.toggleMobile()" data-sg-nav="osint">
-            OSINT Framework
-            <span class="sg-sub-label">Open-source intelligence tool</span>
-          </a>
-          <a href="/metadata.html" onclick="SG.toggleMobile()" data-sg-nav="metadata">
-            Metadata Cleaner
-            <span class="sg-sub-label">See and remove what your files reveal</span>
-          </a>
-          <a href="/apilab.html" onclick="SG.toggleMobile()" data-sg-nav="apilab">
-            API Lab
-            <span class="sg-sub-label">Learn how APIs work, in your browser</span>
-          </a>
           <a href="/midas.html" onclick="SG.toggleMobile()" data-sg-nav="midas">
             Midas API Lab
             <span class="sg-sub-label">Hands-on API security lab</span>
@@ -695,22 +664,6 @@
           <a href="/wazuh.html" onclick="SG.toggleMobile()" data-sg-nav="wazuh">
             Wazuh SOC Lab
             <span class="sg-sub-label">SIEM &amp; log monitoring guide</span>
-          </a>
-          <a href="/pivoting.html" onclick="SG.toggleMobile()" data-sg-nav="pivoting">
-            Pivoting &amp; Tunneling
-            <span class="sg-sub-label">Port forwarding &amp; lateral movement lab</span>
-          </a>
-          <a href="/pandora.html" onclick="SG.toggleMobile()" data-sg-nav="pandora">
-            Pandora SAST/DAST Lab
-            <span class="sg-sub-label">Self-hosted SAST &amp; DAST security testing lab</span>
-          </a>
-          <a href="/soc_splunk.html" onclick="SG.toggleMobile()" data-sg-nav="splunk">
-            Splunk SOC Guide
-            <span class="sg-sub-label">Hands-on Splunk guide for security operations</span>
-          </a>
-          <a href="/forensics-lab/" onclick="SG.toggleMobile()" data-sg-nav="forensics">
-            Digital Forensics Case
-            <span class="sg-sub-label">Free evidence pack, 22 labs and a data leak to solve</span>
           </a>
           <a href="https://labs.sarathg.me" onclick="SG.toggleMobile()" data-sg-nav="alllabs" target="_blank" rel="noopener" style="color:#ef4444;">
             All Labs →
