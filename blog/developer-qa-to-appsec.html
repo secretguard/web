@@ -171,7 +171,7 @@
 
       <p><strong>The developer's view.</strong> The code looks up the order by its number and never compares the owner with the person logged in. One check is missing, and the fix is two lines.</p>
 
-      <p>Now the part that catches people. On the fixed copy, ask for another user's messages and you still get a 200 response. It looks as if the bug is still there. Read the content and you'll see Alice's own messages, because the server ignores the user number you sent. <strong>A status code isn't proof. Check whose data came back.</strong></p>
+      <p>Now the part that catches people. On the fixed copy, ask for another user's messages and you still get a 200 response. It looks as if the bug is still there. Read the content and you'll see Alice's own messages, because the server ignores the user number you sent. <strong>A status code isn't proof. Check whose data came back.</strong> I walk through that re-test in <a href="/blog/api-returns-200-bug-fixed.html">The API still returns 200. Is the bug fixed?</a></p>
 
       <h2>Five steps, in order</h2>
 

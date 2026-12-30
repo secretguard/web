@@ -21,6 +21,14 @@
 
 export const POSTS = [
   {
+    slug: "api-returns-200-bug-fixed",
+    title: "The API Still Returns 200. Is the Bug Fixed?",
+    description:
+      "Why a 200 response does not mean an API access-control bug is still there, and a five-step re-test you can run on any fix.",
+    date: "2026-12-30",
+    readingMinutes: 2,
+  },
+  {
     slug: "developer-qa-to-appsec",
     title: "From Developer or QA Tester to Application Security",
     description:
