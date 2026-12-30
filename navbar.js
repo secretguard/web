@@ -480,8 +480,8 @@
               <span class="sg-drop-item-title">OSINT Framework</span>
               <span class="sg-drop-item-desc">Open-source intelligence tool</span>
             </a>
-            <a href="/shopeasy.html" class="sg-drop-item" role="menuitem" data-sg-nav="shopeasy">
-              <span class="sg-drop-item-title">ShopEasy API Lab</span>
+            <a href="/midas.html" class="sg-drop-item" role="menuitem" data-sg-nav="midas">
+              <span class="sg-drop-item-title">Midas API Lab</span>
               <span class="sg-drop-item-desc">Hands-on API security lab</span>
             </a>
             <a href="/aegis.html" class="sg-drop-item" role="menuitem" data-sg-nav="aegis">
@@ -668,8 +668,8 @@
             OSINT Framework
             <span class="sg-sub-label">Open-source intelligence tool</span>
           </a>
-          <a href="/shopeasy.html" onclick="SG.toggleMobile()" data-sg-nav="shopeasy">
-            ShopEasy API Lab
+          <a href="/midas.html" onclick="SG.toggleMobile()" data-sg-nav="midas">
+            Midas API Lab
             <span class="sg-sub-label">Hands-on API security lab</span>
           </a>
           <a href="/aegis.html" onclick="SG.toggleMobile()" data-sg-nav="aegis">
@@ -812,7 +812,7 @@
     const isBlog     = path === '/blog' || path.startsWith('/blog/');
     const isOsint    = path === '/osint' || path === '/osint.html';
     const isLabs     = isOsint
-                    || path === '/shopeasy' || path === '/shopeasy.html'
+                    || path === '/midas' || path === '/midas.html'
                     || path === '/wazuh'    || path === '/wazuh.html';
 
     // Desktop links

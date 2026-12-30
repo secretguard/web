@@ -143,7 +143,7 @@
 
       <p>A useful review tells you what your evidence proves, what it doesn't, and what to change before a client sees it. Below is one finding from a web application report, the comments it gets, and the corrected version.</p>
 
-      <p class="note"><strong>This is a demonstration, written for this page.</strong> The finding and its mistakes are made up. It is not a student's work. The requests and responses are real: they come from <a href="/shopeasy.html">ShopEasy</a>, my free API security lab, so you can run every step yourself.</p>
+      <p class="note"><strong>This is a demonstration, written for this page.</strong> The finding and its mistakes are made up. It is not a student's work. The requests and responses are real: they come from <a href="/midas.html">Midas</a>, my free API security lab, so you can run every step yourself.</p>
 
       <h2>The finding, as handed in</h2>
 
@@ -154,7 +154,7 @@
         <p>I logged in as <code>alice</code> and changed the order number in the URL. I went through orders 1 to 5 and all of them opened, including orders that are not Alice's.</p>
         <h4>Evidence</h4>
 <pre tabindex="0" aria-label="Response shown as evidence">{"card_last4":"5678","date":"2024-01-20","order_id":3,
- "owner_email":"<!--email_off-->bob@shopeasy.com<!--/email_off-->","owner_user_id":2,
+ "owner_email":"<!--email_off-->bob@midas.example<!--/email_off-->","owner_user_id":2,
  "owner_username":"bob","product":"Running Shoes",
  "quantity":1,"shipping_address":"88 Oak Ave, Portland",
  "status":"delivered","total":64.99}</pre>
@@ -219,7 +219,7 @@ curl -i http://localhost:5000/api/orders/3</pre>
           </table>
         </div>
 <pre tabindex="0" aria-label="Masked response">{"order_id":3,"owner_user_id":2,"owner_username":"b**",
- "owner_email":"b**@shopeasy.com","card_last4":"****",
+ "owner_email":"b**@midas.example","card_last4":"****",
  "shipping_address":"[masked]", ...}</pre>
         <h4>Impact</h4>
         <p>Any customer can read other customers' email, delivery address, purchase and last four card digits by changing one number. One order was opened to confirm this. No data was changed.</p>
@@ -242,7 +242,7 @@ curl -i http://localhost:5000/api/orders/3</pre>
         <p>A small leftover: 403 for a real order and 404 for a missing one still tells an attacker which order numbers exist. Returning 404 for both closes that.</p>
       </div>
 
-      <p>ShopEasy ships with both builds, the vulnerable one on port 5000 and the fixed one on port 5001, which is how the re-test above was done.</p>
+      <p>Midas ships with both builds, the vulnerable one on port 5000 and the fixed one on port 5001, which is how the re-test above was done.</p>
 
       <h2>How this works in mentorship</h2>
 
@@ -261,9 +261,9 @@ curl -i http://localhost:5000/api/orders/3</pre>
     </article>
 
     <nav class="post-nav">
-      <a href="/shopeasy.html">
+      <a href="/midas.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Open the ShopEasy lab
+        Open the Midas lab
       </a>
     </nav>
 
@@ -290,7 +290,7 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
   <div class="sgr-box">
     <p class="sgr-title">Keep going</p>
     <ul>
-      <li><a href="/shopeasy.html">ShopEasy API security lab</a><span>The free lab this finding comes from</span></li>
+      <li><a href="/midas.html">Midas API security lab</a><span>The free lab this finding comes from</span></li>
       <li><a href="/programme/">12-week web app security programme</a><span>One-to-one, ending in a full report reviewed by me</span></li>
       <li><a href="/blog/cybersecurity-mentor-cost.html">What a cybersecurity mentor costs</a><span>Prices, and what to ask before you pay</span></li>
     </ul>
@@ -299,7 +299,7 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
 </nav>
 </main>
 
-  <script src="/navbar.js?v=20261230b" defer></script>
+  <script src="/navbar.js?v=20261230c" defer></script>
   <script src="/footer.js?v=20261227" defer></script>
 </body>
 </html>

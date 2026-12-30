@@ -34,7 +34,7 @@ Not notes for remembering commands. Notes structured well enough that another en
 
 Not a certificate. Being able to take a target you've genuinely never seen before, work it within a reasonable time, and explain clearly afterward why what you found matters and how you got there, without a guide open in another tab.
 
-If you want a target built specifically to give no obvious hint of what's wrong, once the basics above feel solid, I built and maintain [ShopEasy](https://sarathg.me/shopeasy.html), a free vulnerable API lab, and my broader public labs are at [labs.sarathg.me](https://labs.sarathg.me). Both are free whether or not you ever talk to me.
+If you want a target built specifically to give no obvious hint of what's wrong, once the basics above feel solid, I built and maintain [Midas](https://sarathg.me/midas.html), a free vulnerable API lab, and my broader public labs are at [labs.sarathg.me](https://labs.sarathg.me). Both are free whether or not you ever talk to me.
 
 ## Why certifications alone don't get you past this
 

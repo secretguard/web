@@ -37,7 +37,7 @@ This is the one place your existing skill set gives you a genuine shortcut, if y
 
 1. Fill any genuine gaps in networking and Linux fundamentals (skip this step if you're already solid here, most SOC analysts are).
 2. Work through MITRE ATT&CK deliberately, connecting it to what you already recognize from the defensive side.
-3. Start live, hint-free practice on retired HackTheBox machines or a free platform like [ShopEasy](https://sarathg.me/shopeasy.html) (a lab I built and maintain, free either way), on a real time limit, writing up every attempt.
+3. Start live, hint-free practice on retired HackTheBox machines or a free platform like [Midas](https://sarathg.me/midas.html) (a lab I built and maintain, free either way), on a real time limit, writing up every attempt.
 4. Practice writing a full report against your own attempts using a real report template, not just notes.
 5. Only then look at a formal offensive certification, if you want one, so the certification confirms a skill you're already building rather than substituting for the practice.
 
