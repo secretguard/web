@@ -26,7 +26,7 @@ A real target does not do this. Nothing tells you what's wrong with it. The skil
 
 **VulnHub**, free, for older but still-useful vulnerable VMs you run locally, good for practicing full enumeration-to-root workflows end to end without a subscription.
 
-If you want a live application built specifically to have no obvious hint of what's wrong, I built and maintain [ShopEasy](https://sarathg.me/shopeasy.html), a free vulnerable API lab covering BOLA, JWT flaws, broken authentication and debug data leaks, alongside a fixed version so you can compare. It's free whether or not you ever talk to me. The rest of my public labs are at [labs.sarathg.me](https://labs.sarathg.me).
+If you want a live application built specifically to have no obvious hint of what's wrong, I built and maintain [Midas](https://sarathg.me/midas.html), a free vulnerable API lab covering BOLA, JWT flaws, broken authentication and debug data leaks, alongside a fixed version so you can compare. It's free whether or not you ever talk to me. The rest of my public labs are at [labs.sarathg.me](https://labs.sarathg.me).
 
 ## The method, not just the targets
 

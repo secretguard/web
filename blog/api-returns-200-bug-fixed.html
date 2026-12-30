@@ -149,7 +149,7 @@
 
       <p>Maybe. A 200 tells you the server answered. It doesn't tell you whose data came back. To re-test an access-control fix, compare the content with what that user should see, and only then look at the status code.</p>
 
-      <p>Here is the same kind of bug fixed in two different ways. Everything below comes from <a href="/shopeasy.html">ShopEasy</a>, my free lab with a vulnerable and a fixed copy of one online shop, so you can repeat it.</p>
+      <p>Here is the same kind of bug fixed in two different ways. Everything below comes from <a href="/midas.html">Midas</a>, my free lab with a vulnerable and a fixed copy of one online shop, so you can repeat it.</p>
 
       <h2>Fix one: the server refuses</h2>
 
@@ -179,7 +179,7 @@
 
       <h2>The mistake works in the other direction too</h2>
 
-      <p>A 403 on the address you tested doesn't prove the data is safe. The same orders may be reachable another way. In the vulnerable copy of ShopEasy, <code>/api/admin/orders</code> lists every order, without any login. Fixing <code>/api/orders/3</code> alone would have left that open.</p>
+      <p>A 403 on the address you tested doesn't prove the data is safe. The same orders may be reachable another way. In the vulnerable copy of Midas, <code>/api/admin/orders</code> lists every order, without any login. Fixing <code>/api/orders/3</code> alone would have left that open.</p>
 
       <p>So a good re-test asks two questions: <strong>did this request stop working, and can I still reach the same data?</strong></p>
 
@@ -247,7 +247,7 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
   <div class="sgr-box">
     <p class="sgr-title">Keep going</p>
     <ul>
-      <li><a href="/shopeasy.html">ShopEasy API security lab</a><span>Repeat every request in this article</span></li>
+      <li><a href="/midas.html">Midas API security lab</a><span>Repeat every request in this article</span></li>
       <li><a href="/sample-review/">See a sample finding, marked</a><span>The finding, the corrections and the re-test</span></li>
       <li><a href="/blog/developer-qa-to-appsec.html">From developer or QA to AppSec</a><span>Turn testing skills into a security role</span></li>
     </ul>
@@ -256,7 +256,7 @@ html.light .sg-related .sgr-foot{border-color:#d9dde3}
 </nav>
 </main>
 
-  <script src="/navbar.js?v=20261230b" defer></script>
+  <script src="/navbar.js?v=20261230c" defer></script>
   <script src="/footer.js?v=20261227" defer></script>
 </body>
 </html>
