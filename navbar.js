@@ -480,6 +480,10 @@
               <span class="sg-drop-item-title">OSINT Framework</span>
               <span class="sg-drop-item-desc">Open-source intelligence tool</span>
             </a>
+            <a href="/apilab.html" class="sg-drop-item" role="menuitem" data-sg-nav="apilab">
+              <span class="sg-drop-item-title">API Lab</span>
+              <span class="sg-drop-item-desc">Learn how APIs work, in your browser</span>
+            </a>
             <a href="/midas.html" class="sg-drop-item" role="menuitem" data-sg-nav="midas">
               <span class="sg-drop-item-title">Midas API Lab</span>
               <span class="sg-drop-item-desc">Hands-on API security lab</span>
@@ -668,6 +672,10 @@
             OSINT Framework
             <span class="sg-sub-label">Open-source intelligence tool</span>
           </a>
+          <a href="/apilab.html" onclick="SG.toggleMobile()" data-sg-nav="apilab">
+            API Lab
+            <span class="sg-sub-label">Learn how APIs work, in your browser</span>
+          </a>
           <a href="/midas.html" onclick="SG.toggleMobile()" data-sg-nav="midas">
             Midas API Lab
             <span class="sg-sub-label">Hands-on API security lab</span>
@@ -823,7 +831,7 @@
 
     // Light the dropdown button that owns the current page
     const isLearn = isGuide || isBlog || path === '/gethired' || path === '/gethired.html' || path === '/dare' || path === '/dare.html';
-    const isLabPage = isLabs || path.startsWith('/forensics-lab') || ['/pivoting', '/pandora', '/soc_splunk', '/aegis'].some(x => path === x || path === x + '.html');
+    const isLabPage = isLabs || path.startsWith('/forensics-lab') || ['/pivoting', '/pandora', '/soc_splunk', '/aegis', '/apilab'].some(x => path === x || path === x + '.html');
     const lit = { 'sg-services-dd': isServices, 'sg-labs-dd': isLabPage, 'sg-learn-dd': isLearn };
     Object.keys(lit).forEach(id => {
       const btn = document.querySelector('#' + id + ' .sg-dropdown-btn');
