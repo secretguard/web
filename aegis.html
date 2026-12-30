@@ -338,6 +338,57 @@ html.light{
   <meta name="twitter:title" content="Secure Coding Lab: Find and Fix Flaws in a Real App" />
   <meta name="twitter:description" content="Free hands-on secure coding lab. Find seven real flaws, fix the code, and prove the fix works." />
   <meta name="twitter:image" content="https://sarathg.me/assets/og/aegis.png" />
+<style id="aegis-polish">
+/* Readability overhaul (2026-12-30): larger, higher-contrast text; command
+   blocks wrap instead of scrolling sideways; and real styling for the
+   related-links block, which was rendering unstyled. Uses the page's CSS
+   variables so it adapts to both the dark and light themes. */
+:root{ --muted:#9aa3b4; }                 /* was #6b7280 — brighter on dark */
+body{ font-size:17px; line-height:1.75; }
+
+.hero-sub{ font-size:1.12rem; max-width:600px; line-height:1.85; }
+.sec-sub{ font-size:1.06rem; max-width:600px; line-height:1.8; }
+h2{ margin-bottom:1rem; }
+
+.atk-title{ font-size:1rem; }
+.atk-desc{ font-size:0.9rem; line-height:1.7; }
+
+.lab-trigger{ padding:1.5rem 1.75rem; }
+.lab-trigger-title{ font-size:1.16rem; }
+.lab-trigger-sub{ font-size:0.94rem; }
+.lab-concept{ font-size:1.02rem; line-height:1.85; padding:1.25rem 1.4rem; }
+.lab-concept strong{ color:var(--text); }
+.step h3{ font-size:1.05rem; }
+.step p{ font-size:1rem; line-height:1.8; }
+.callout{ font-size:0.98rem; line-height:1.72; padding:1rem 1.2rem; }
+
+.setup-card h3{ font-size:1.02rem; }
+.setup-card p{ font-size:0.92rem; }
+/* Two cards a row on desktop, one on phones: room for the commands. */
+.setup-grid{ grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+@media(max-width:640px){ .setup-grid{ grid-template-columns:1fr; } }
+
+/* Command and output blocks wrap; they never scroll sideways any more. */
+.cmd-body,.out-body{ white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:visible; font-size:0.87rem; line-height:1.75; }
+.cmp-body{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:0.84rem; line-height:1.72; }
+code.inline{ font-size:0.86rem; padding:0.12rem 0.5rem; }
+
+/* Tables: larger and roomier. */
+.tbl,.summary-tbl{ font-size:0.96rem; }
+.tbl tbody td,.summary-tbl tbody td{ padding:1rem 1.1rem; }
+
+/* "Keep going" related-links block — this is the part that had no styling. */
+.sg-related{ max-width:1080px; margin:8px auto 56px; padding:0 2rem; box-sizing:border-box; font-family:var(--body); line-height:1.6; }
+.sg-related .sgr-box{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 30px; }
+.sg-related .sgr-title{ font-family:var(--mono); font-size:0.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin:0 0 18px; }
+.sg-related ul{ list-style:none; margin:0; padding:0; display:grid; gap:18px 24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.sg-related li a{ display:block; color:var(--text); font-weight:600; font-size:1.02rem; text-decoration:none; }
+.sg-related li a:hover{ color:var(--green); }
+.sg-related li span{ display:block; color:var(--muted); font-size:0.9rem; margin-top:4px; line-height:1.5; }
+.sg-related .sgr-foot{ margin:22px 0 0; padding-top:18px; border-top:1px solid var(--border); font-size:0.92rem; color:var(--muted); }
+.sg-related .sgr-foot a{ color:var(--green); font-weight:600; text-decoration:none; }
+.sg-related .sgr-foot a:hover{ text-decoration:underline; }
+</style>
 </head>
 <body style="padding-top:64px">
 <script src="navbar.js?v=20261230c" defer></script>
