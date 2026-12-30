@@ -517,7 +517,7 @@ http://localhost:5001  ← Secure   (green brand)</div>
   </div>
 
   <h3 style="font-size:0.95rem;font-weight:600;margin:2.5rem 0 1rem">Test accounts</h3>
-  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Same accounts exist on both apps.</p>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Same accounts exist on both apps. You don't need the admin password for any attack.</p>
   <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
     <table class="tbl">
       <thead><tr><th>Username</th><th>Password</th><th>Role</th><th>User ID</th><th>Used for</th></tr></thead>
@@ -525,7 +525,7 @@ http://localhost:5001  ← Secure   (green brand)</div>
         <tr><td class="mono">alice</td><td class="mono">alice123</td><td><span class="badge badge-user">user</span></td><td class="mono">1</td><td style="font-size:0.78rem;color:var(--muted)">Primary attacker account</td></tr>
         <tr><td class="mono">bob</td><td class="mono">bob456</td><td><span class="badge badge-user">user</span></td><td class="mono">2</td><td style="font-size:0.78rem;color:var(--muted)">BOLA victim</td></tr>
         <tr><td class="mono">charlie</td><td class="mono">charlie789</td><td><span class="badge badge-user">user</span></td><td class="mono">3</td><td style="font-size:0.78rem;color:var(--muted)">BOLA victim</td></tr>
-        <tr><td class="mono">admin</td><td class="mono">adminpass</td><td><span class="badge badge-admin">admin</span></td><td class="mono">4</td><td style="font-size:0.78rem;color:var(--muted)">Target of JWT + Message attacks</td></tr>
+        <tr><td class="mono">admin</td><td style="font-size:0.78rem;color:var(--muted)">not given</td><td><span class="badge badge-admin">admin</span></td><td class="mono">4</td><td style="font-size:0.78rem;color:var(--muted)">Target of JWT + Message attacks</td></tr>
       </tbody>
     </table>
   </div>
