@@ -277,7 +277,7 @@ function office(b, ext) {
 /* ── PDF ──────────────────────────────────────────────────────────────── */
 function loadPdfLib() {
   if (window.PDFLib) return Promise.resolve();
-  return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = (window.SG_VENDOR || '/assets/vendor/') + 'pdf-lib-1.17.1.min.js'; s.onload = ok; s.onerror = function () { no(Error('The PDF part of this page didn\'t load. Check your connection and try again.')); }; document.head.appendChild(s); });
+  return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = (window.SG_VENDOR || '/assets/vendor/') + 'pdf-lib-1.17.1.min.js?v=20261230'; s.onload = ok; s.onerror = function () { no(Error('The PDF part of this page didn\'t load. Check your connection and try again.')); }; document.head.appendChild(s); });
 }
 var MARKUP = /^\/(Text|FreeText|Line|Square|Circle|Polygon|PolyLine|Highlight|Underline|Squiggly|StrikeOut|Caret|Stamp|Ink|FileAttachment|Sound|Redact|Popup)$/;
 async function pdf(b) {
