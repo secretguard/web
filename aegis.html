@@ -38,20 +38,21 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/fonts/gf/dm-sans-fraunces-jetbrains-mono-e0a9d9.css">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 :root {
-  --bg:#0d0f14; --surface:#13161d; --surface2:#1a1e28;
-  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.11);
-  --text:#e2e4ec; --muted:#6b7280;
-  --green:#00e5a0; --green-dim:rgba(0,229,160,0.08); --green-b:rgba(0,229,160,0.18);
-  --amber:#f59e0b; --amber-dim:rgba(245,158,11,0.08);
-  --red:#f43f5e; --red-dim:rgba(244,63,94,0.08);
-  --blue:#3b82f6; --blue-dim:rgba(59,130,246,0.08);
-  --purple:#a855f7; --purple-dim:rgba(168,85,247,0.1);
-  --mono:'JetBrains Mono',monospace;
-  --display:'Fraunces',serif;
-  --body:'DM Sans',sans-serif;
+  --bg:#0b0d12; --surface:#141821; --surface2:#1c212c;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --text:#e8ebf1; --muted:#99a2b2; --faint:#6a7384;
+  --green:#34d399; --green-dim:rgba(52,211,153,0.10); --green-b:rgba(52,211,153,0.24);
+  --amber:#fbbf24; --amber-dim:rgba(251,191,36,0.10);
+  --red:#fb7185; --red-dim:rgba(251,113,133,0.10);
+  --blue:#60a5fa; --blue-dim:rgba(96,165,250,0.10);
+  --purple:#c084fc; --purple-dim:rgba(192,132,252,0.1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --display:'Outfit','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --maxw:1120px; --prose:720px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -60,36 +61,34 @@ a{color:inherit;text-decoration:none}
 
 
 /* ── HERO ── */
-.hero{min-height:100vh;display:flex;flex-direction:column;
+.hero{display:flex;flex-direction:column;
   align-items:center;justify-content:center;
-  padding:6rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
-.hero-dots{position:absolute;inset:0;
-  background-image:radial-gradient(rgba(0,229,160,0.07) 1px,transparent 1px);
-  background-size:32px 32px;pointer-events:none}
-.hero-glow{position:absolute;top:25%;left:50%;transform:translateX(-50%);
-  width:800px;height:500px;
-  background:radial-gradient(ellipse,rgba(0,229,160,0.04) 0%,transparent 65%);
+  padding:5.5rem 2rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+.hero-dots{display:none}
+.hero-glow{position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+  width:760px;max-width:120vw;height:460px;
+  background:radial-gradient(ellipse,rgba(52,211,153,0.06) 0%,transparent 68%);
   pointer-events:none}
-.hero-badge{font-family:var(--mono);font-size:0.7rem;color:var(--green);
+.hero-badge{font-family:var(--mono);font-size:0.72rem;color:var(--green);
   background:var(--green-dim);border:1px solid var(--green-b);
-  padding:0.3rem 1rem;border-radius:100px;margin-bottom:2rem;
-  display:inline-flex;align-items:center;gap:8px;letter-spacing:0.04em}
-.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
-h1{font-family:var(--display);font-size:clamp(2.6rem,6vw,5.2rem);
-  font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem;max-width:860px}
-h1 em{font-style:italic;color:var(--green)}
-.hero-sub{color:var(--muted);font-size:1rem;max-width:540px;margin:0 auto 3rem;line-height:1.8}
+  padding:0.35rem 0.95rem;border-radius:100px;margin-bottom:1.75rem;
+  display:inline-flex;align-items:center;gap:8px;letter-spacing:0.02em}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+h1{font-family:var(--display);font-size:clamp(2.3rem,5.2vw,4rem);
+  font-weight:700;line-height:1.08;letter-spacing:-0.025em;margin-bottom:1.25rem;max-width:760px}
+h1 em{font-style:normal;color:var(--green)}
+.hero-sub{color:var(--muted);font-size:1.14rem;max-width:600px;margin:0 auto 2.5rem;line-height:1.75}
 .hero-ctas{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:var(--green);color:#000;font-family:var(--mono);font-size:0.82rem;font-weight:700;
-  padding:0.75rem 1.75rem;border-radius:8px;transition:all 0.15s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:var(--text);font-family:var(--mono);font-size:0.82rem;
-  padding:0.75rem 1.75rem;border-radius:8px;border:1px solid var(--border2);transition:all 0.15s;
+.btn-primary{background:var(--green);color:#06130d;font-family:var(--display);font-size:0.95rem;font-weight:600;
+  padding:0.8rem 1.6rem;border-radius:10px;transition:all 0.15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);font-family:var(--display);font-size:0.95rem;font-weight:500;
+  padding:0.8rem 1.6rem;border-radius:10px;border:1px solid var(--border2);transition:all 0.15s;
   display:inline-flex;align-items:center;gap:8px}
 .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-.hero-stats{display:flex;gap:3.5rem;margin-top:5rem;padding-top:3rem;border-top:1px solid var(--border)}
-.stat-n{font-family:var(--display);font-size:2.2rem;font-weight:900}
-.stat-l{font-size:0.72rem;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-n{font-family:var(--display);font-size:2rem;font-weight:700;letter-spacing:-0.01em}
+.stat-l{font-size:0.74rem;color:var(--muted);font-family:var(--mono);margin-top:4px;letter-spacing:0.02em}
 @media(max-width:500px){.hero-stats{gap:2rem}}
 
 /* ── APP SPLIT CARDS ── */
@@ -111,14 +110,14 @@ h1 em{font-style:italic;color:var(--green)}
 .app-feature-list li{font-size:0.8rem;font-family:var(--mono);display:flex;align-items:center;gap:0.5rem}
 
 /* ── SECTION ── */
-.section{padding:5rem 2rem;max-width:1080px;margin:0 auto}
-.sec-label{font-family:var(--mono);font-size:0.68rem;color:var(--green);
-  text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.6rem}
-h2{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);
-  font-weight:900;letter-spacing:-0.02em;margin-bottom:0.75rem}
-h2 em{font-style:italic;color:var(--green)}
-.sec-sub{color:var(--muted);font-size:0.9rem;max-width:500px;margin-bottom:2.5rem;line-height:1.75}
-hr.div{border:none;border-top:1px solid var(--border);max-width:1080px;margin:0 auto}
+.section{padding:4.5rem 2rem;max-width:var(--maxw);margin:0 auto}
+.sec-label{font-family:var(--mono);font-size:0.72rem;color:var(--green);
+  text-transform:uppercase;letter-spacing:0.14em;margin-bottom:0.9rem;font-weight:500}
+h2{font-family:var(--display);font-size:clamp(1.65rem,3vw,2.3rem);
+  font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin-bottom:0.9rem}
+h2 em{font-style:normal;color:var(--green)}
+.sec-sub{color:var(--muted);font-size:1.08rem;max-width:var(--prose);margin-bottom:2.75rem;line-height:1.7}
+hr.div{border:none;border-top:1px solid var(--border);max-width:var(--maxw);margin:0 auto}
 
 /* ── WARN BANNER ── */
 .warn-banner{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);
@@ -315,10 +314,10 @@ footer{border-top:1px solid var(--border);padding:2.5rem 2rem}
 <style id="sg-theme">
 /* Second theme, driven by navbar.js toggling html.light. Absent class = dark, the site default. */
 html.light{
-  --bg:#f5f6f8; --surface:#ffffff; --surface2:#eef0f4;
-  --border:rgba(0,0,0,.08); --border2:rgba(0,0,0,.14);
-  --text:#14161c; --muted:#5b6472;
-  --green:#0a9f70; --green-dim:rgba(10,159,112,.08); --green-b:rgba(10,159,112,.22);
+  --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef1f5;
+  --border:rgba(15,23,42,.09); --border2:rgba(15,23,42,.16);
+  --text:#121520; --muted:#54606f; --faint:#7a8494;
+  --green:#0a8f63; --green-dim:rgba(10,143,99,.09); --green-b:rgba(10,143,99,.24);
   --amber:#b7791f; --amber-dim:rgba(183,121,31,.08);
   --red:#d0364f; --red-dim:rgba(208,54,79,.08);
   --blue:#2563eb; --blue-dim:rgba(37,99,235,.08);
@@ -339,53 +338,76 @@ html.light{
   <meta name="twitter:description" content="Free hands-on secure coding lab. Find seven real flaws, fix the code, and prove the fix works." />
   <meta name="twitter:image" content="https://sarathg.me/assets/og/aegis.png" />
 <style id="aegis-polish">
-/* Readability overhaul (2026-12-30): larger, higher-contrast text; command
-   blocks wrap instead of scrolling sideways; and real styling for the
-   related-links block, which was rendering unstyled. Uses the page's CSS
-   variables so it adapts to both the dark and light themes. */
-:root{ --muted:#9aa3b4; }                 /* was #6b7280 — brighter on dark */
-body{ font-size:17px; line-height:1.75; }
+/* Design overhaul (2026-12-30): professional typography aligned with the
+   homepage (Outfit display + Inter body + JetBrains Mono), a restrained
+   emerald accent in place of the old neon, calmer surfaces, a clear reading
+   hierarchy, and command blocks that wrap instead of scrolling sideways.
+   Everything uses the page's CSS variables so it adapts to dark and light. */
+body{ font-size:17px; line-height:1.72; -webkit-font-smoothing:antialiased; letter-spacing:-0.002em; }
 
-.hero-sub{ font-size:1.12rem; max-width:600px; line-height:1.85; }
-.sec-sub{ font-size:1.06rem; max-width:600px; line-height:1.8; }
-h2{ margin-bottom:1rem; }
+/* Reading rhythm */
+.hero-sub{ font-size:1.14rem; max-width:620px; line-height:1.75; }
+.sec-sub{ font-size:1.08rem; max-width:var(--prose); line-height:1.7; }
 
-.atk-title{ font-size:1rem; }
-.atk-desc{ font-size:0.9rem; line-height:1.7; }
+/* Overview cards */
+.attacks-overview{ gap:1.1rem; }
+.atk-card{ border-radius:16px; padding:1.5rem 1.6rem; background:var(--surface); }
+.atk-card:hover{ border-color:var(--green-b); transform:translateY(-2px); }
+.atk-icon{ font-family:var(--display); font-weight:700; }
+.atk-title{ font-family:var(--display); font-size:1.05rem; font-weight:600; }
+.atk-desc{ font-size:0.95rem; line-height:1.65; color:var(--muted); }
 
-.lab-trigger{ padding:1.5rem 1.75rem; }
-.lab-trigger-title{ font-size:1.16rem; }
-.lab-trigger-sub{ font-size:0.94rem; }
-.lab-concept{ font-size:1.02rem; line-height:1.85; padding:1.25rem 1.4rem; }
+/* Lab panels */
+.lab-panel{ border-radius:16px; margin-bottom:0.85rem; }
+.lab-trigger{ padding:1.5rem 1.75rem; gap:1.15rem; }
+.lab-trigger-icon{ border-radius:13px; }
+.lab-trigger-title{ font-family:var(--display); font-size:1.18rem; font-weight:600; letter-spacing:-0.01em; }
+.lab-trigger-sub{ font-size:0.95rem; }
+.lab-concept{ font-size:1.04rem; line-height:1.8; padding:1.3rem 1.5rem; border-radius:12px;
+  background:var(--surface2); border-left:3px solid var(--green); color:var(--muted); }
 .lab-concept strong{ color:var(--text); }
-.step h3{ font-size:1.05rem; }
-.step p{ font-size:1rem; line-height:1.8; }
-.callout{ font-size:0.98rem; line-height:1.72; padding:1rem 1.2rem; }
+.step h3{ font-family:var(--display); font-size:1.08rem; font-weight:600; }
+.step p{ font-size:1.02rem; line-height:1.78; max-width:var(--prose); }
+.callout{ font-size:0.99rem; line-height:1.7; padding:1.05rem 1.25rem; border-radius:12px; }
 
-.setup-card h3{ font-size:1.02rem; }
-.setup-card p{ font-size:0.92rem; }
-/* Two cards a row on desktop, one on phones: room for the commands. */
+/* Setup */
+.setup-card h3{ font-family:var(--display); font-size:1.05rem; font-weight:600; }
+.setup-card p{ font-size:0.95rem; }
+.setup-card{ border-radius:16px; padding:1.5rem; }
 .setup-grid{ grid-template-columns:repeat(2,1fr); gap:1.25rem; }
 @media(max-width:640px){ .setup-grid{ grid-template-columns:1fr; } }
 
-/* Command and output blocks wrap; they never scroll sideways any more. */
-.cmd-body,.out-body{ white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:visible; font-size:0.87rem; line-height:1.75; }
-.cmp-body{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:0.84rem; line-height:1.72; }
-code.inline{ font-size:0.86rem; padding:0.12rem 0.5rem; }
+/* Code & command blocks — light, readable, and wrapping (no sideways scroll) */
+.cmd,.out{ border-radius:12px; }
+.cmd-bar,.out-bar{ padding:0.5rem 1rem; font-size:0.7rem; letter-spacing:0.03em; }
+.cmd-body{ color:#d7dce6; font-size:0.9rem; line-height:1.7;
+  white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:visible; }
+.out-body{ font-size:0.86rem; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:visible; }
+.cmp-box{ border-radius:12px; }
+.cmp-hd{ padding:0.55rem 1rem; font-size:0.72rem; }
+.cmp-body{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:0.86rem; line-height:1.72; padding:1rem 1.1rem; }
+code.inline{ font-size:0.88em; padding:0.14rem 0.5rem; border-radius:5px; }
 
-/* Tables: larger and roomier. */
-.tbl,.summary-tbl{ font-size:0.96rem; }
-.tbl tbody td,.summary-tbl tbody td{ padding:1rem 1.1rem; }
+/* Tables */
+.tbl,.summary-tbl{ font-size:0.98rem; }
+.tbl thead th,.summary-tbl thead th{ font-size:0.7rem; }
+.tbl tbody td,.summary-tbl tbody td{ padding:1rem 1.15rem; }
 
-/* "Keep going" related-links block — this is the part that had no styling. */
-.sg-related{ max-width:1080px; margin:8px auto 56px; padding:0 2rem; box-sizing:border-box; font-family:var(--body); line-height:1.6; }
-.sg-related .sgr-box{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 30px; }
-.sg-related .sgr-title{ font-family:var(--mono); font-size:0.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin:0 0 18px; }
-.sg-related ul{ list-style:none; margin:0; padding:0; display:grid; gap:18px 24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
-.sg-related li a{ display:block; color:var(--text); font-weight:600; font-size:1.02rem; text-decoration:none; }
+/* OWASP / status pills */
+.lab-owasp,.atk-owasp,.badge,.sev,.step-pill{ font-weight:500; letter-spacing:0.02em; }
+
+/* Warn banner */
+.warn-banner{ font-size:0.98rem; line-height:1.7; border-radius:12px; padding:1.1rem 1.3rem; }
+
+/* "Keep going" related-links block */
+.sg-related{ max-width:var(--maxw); margin:8px auto 56px; padding:0 2rem; box-sizing:border-box; font-family:var(--body); line-height:1.6; }
+.sg-related .sgr-box{ background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:30px 32px; }
+.sg-related .sgr-title{ font-family:var(--mono); font-size:0.72rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin:0 0 20px; }
+.sg-related ul{ list-style:none; margin:0; padding:0; display:grid; gap:20px 26px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.sg-related li a{ display:block; font-family:var(--display); color:var(--text); font-weight:600; font-size:1.04rem; text-decoration:none; }
 .sg-related li a:hover{ color:var(--green); }
-.sg-related li span{ display:block; color:var(--muted); font-size:0.9rem; margin-top:4px; line-height:1.5; }
-.sg-related .sgr-foot{ margin:22px 0 0; padding-top:18px; border-top:1px solid var(--border); font-size:0.92rem; color:var(--muted); }
+.sg-related li span{ display:block; color:var(--muted); font-size:0.92rem; margin-top:5px; line-height:1.5; }
+.sg-related .sgr-foot{ margin:24px 0 0; padding-top:20px; border-top:1px solid var(--border); font-size:0.94rem; color:var(--muted); line-height:1.6; }
 .sg-related .sgr-foot a{ color:var(--green); font-weight:600; text-decoration:none; }
 .sg-related .sgr-foot a:hover{ text-decoration:underline; }
 </style>
@@ -418,7 +440,7 @@ code.inline{ font-size:0.86rem; padding:0.12rem 0.5rem; }
 
 <!-- WHY -->
 <section class="section" id="about">
-  <div class="sec-label">// what makes this different</div>
+  <div class="sec-label">The approach</div>
   <h2>Most labs teach you to <em>attack</em>. This one teaches you to <em>fix</em>.</h2>
   <p class="sec-sub">You see each flaw, find the few lines that cause it, change them, and reload the page to confirm it is gone. That is the loop that makes secure coding stick, and it is the one an exam never gives you.</p>
 
@@ -446,7 +468,7 @@ code.inline{ font-size:0.86rem; padding:0.12rem 0.5rem; }
 
 <!-- SETUP -->
 <section class="section" id="setup">
-  <div class="sec-label">// getting started</div>
+  <div class="sec-label">Getting started</div>
   <h2>Lab <em>setup</em></h2>
   <p class="sec-sub">The store runs locally in Docker. No accounts, no cloud, no fees.</p>
 
@@ -537,7 +559,7 @@ http://localhost:8081   ← Adminer (database)</div></div>
 
 <!-- THE SEVEN FLAWS -->
 <section class="section" id="flaws">
-  <div class="sec-label">// the work</div>
+  <div class="sec-label">The work</div>
   <h2>Seven flaws to <em>find and fix</em></h2>
   <p class="sec-sub">Try each goal with the hint first. Open the walkthrough when you are stuck, or to check your fix. Each one maps to a category in the OWASP Top 10.</p>
   <!-- F1 ACCESS -->
@@ -794,7 +816,7 @@ for e in cart_data:
 
 <!-- SUMMARY -->
 <section class="section" id="summary">
-  <div class="sec-label">// at a glance</div>
+  <div class="sec-label">At a glance</div>
   <h2>What <em>changed</em></h2>
   <p class="sec-sub">Seven flaws, seven small fixes. The gap between vulnerable and secure is usually a few lines — the hard part is remembering to write them.</p>
   <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
