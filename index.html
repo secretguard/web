@@ -1990,9 +1990,9 @@
     // ── Contact form ──
     const form = document.getElementById('contact-form');
     const statusDiv = document.getElementById('form-status');
-    // Messages go to Atlas (atlas.sarathg.me), which creates a Docket lead;
-    // the Apps Script sheet remains as a fallback if Atlas is unreachable.
-    const ATLAS_URL = 'https://atlas.sarathg.me/api/inquiry';
+    // Messages go to Docket (docket.sarathg.me), which saves a lead and emails
+    // it to Sarath; the Apps Script sheet is the fallback if Docket is unreachable.
+    const INQUIRY_URL = 'https://docket.sarathg.me/api/inquiry';
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzeqIiP7mi4ZdSisV7705YO2ENxnBEY9ylg780eYKYCVXW6m7JPCFMkmg6KWyEfC4sZQ/exec';
 
     form.addEventListener('submit', async (e) => {
@@ -2006,11 +2006,11 @@
         statusDiv.className = 'text-center text-sm mt-3 text-red-400 block';
       };
       try {
-        // Primary: Atlas, which files the message as a lead in Docket.
+        // Primary: Docket.
         let sent = false;
         let confirmed = false;
         try {
-          const res = await fetch(ATLAS_URL, {
+          const res = await fetch(INQUIRY_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...data, page: location.href })
