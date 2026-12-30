@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Aegis: a secure coding lab">
-  <!-- Source for secure-coding-lab.png. Fonts: Outfit, Inter, JetBrains Mono (self-hosted in web/assets/fonts). Re-render at 1200x630 after editing. -->
+  <!-- Source for aegis.png. Fonts: Outfit, Inter, JetBrains Mono (self-hosted in web/assets/fonts). Re-render at 1200x630 after editing. -->
   <defs>
     <style>@font-face{font-family:'Outfit';font-weight:100 900;src:url('outfit-var.woff2') format('woff2');}@font-face{font-family:'Inter';font-weight:100 900;src:url('inter-var.woff2') format('woff2');}@font-face{font-family:'JetBrains Mono';font-weight:100 900;src:url('jetbrains-mono-var.woff2') format('woff2');}</style>
     <linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
@@ -19,7 +19,7 @@
     <!-- a crossed-out bug tucked behind, turning red->green -->
     <text x="0" y="-92" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#00e5a0">&lt;/&gt;</text>
   </g>
-  <text class="p" x="84" y="94" font-family="JetBrains Mono" font-weight="500" font-size="24" fill="#00e5a0">sarathg.me/secure-coding-lab</text>
+  <text class="p" x="84" y="94" font-family="JetBrains Mono" font-weight="500" font-size="24" fill="#00e5a0">sarathg.me/aegis</text>
   <text class="h" x="84" y="248" font-family="Outfit" font-weight="800" font-size="54" letter-spacing="-0.02em" fill="#e2e4ec">Break the code.</text>
   <text class="h" x="84" y="306" font-family="Outfit" font-weight="800" font-size="54" letter-spacing="-0.02em" fill="#e2e4ec">Then fix it.</text>
   <text class="s" x="84" y="360" font-family="Inter" font-weight="400" font-size="26" fill="#6b7280">A free secure coding lab. Seven real</text>

@@ -34,7 +34,7 @@
 - [OSINT Guide, 2026 edition](https://sarathg.me/osint.html)
 - [OSINT tools list, 60+ tools by category](https://sarathg.me/osint-tools.html)
 - [ShopEasy API security lab](https://sarathg.me/shopeasy.html)
-- [Secure coding lab (Aegis): find and fix seven flaws](https://sarathg.me/secure-coding-lab.html)
+- [Secure coding lab (Aegis): find and fix seven flaws](https://sarathg.me/aegis.html)
 - [Sample pentest finding, reviewed and corrected](https://sarathg.me/sample-review/)
 - [Wazuh SOC lab](https://sarathg.me/wazuh.html)
 - [Wazuh Windows event ID reference](https://sarathg.me/wazuh-event-ids.html)
