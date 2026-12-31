@@ -525,8 +525,8 @@ cd aegis</div></div>
       <h3>Open the store</h3>
       <p>The store, and a database viewer.</p>
       <div class="cmd"><div class="cmd-bar"><span>browser</span><button class="copy-btn" onclick="cpEl('c-open',this)">copy</button></div>
-      <div class="cmd-body" id="c-open">http://localhost:8080   ← the store
-http://localhost:8081   ← Adminer (database)</div></div>
+      <div class="cmd-body" id="c-open">http://localhost:5002   ← the store
+http://localhost:5003   ← Adminer (database)</div></div>
     </div>
     <div class="setup-card">
       <span class="step-pill">stop</span>
@@ -576,7 +576,7 @@ http://localhost:8081   ← Adminer (database)</div></div>
     <div class="lab-body">
       <div class="lab-concept"><strong style="color:var(--text)">Authentication is not authorization.</strong><br>The admin routes check that you are <em>logged in</em>, but never that you are an <em>admin</em>. Logging in answers "who are you?" Access control has to also ask "are you allowed to do this?"</div>
       <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
-        <p>Sign in as the ordinary customer (<code class="inline">customer@aegistest.com</code>), then open <code class="inline">http://localhost:8080/admin/products</code> in the address bar. The admin product list loads. It should not.</p></div>
+        <p>Sign in as the ordinary customer (<code class="inline">customer@aegistest.com</code>), then open <code class="inline">http://localhost:5002/admin/products</code> in the address bar. The admin product list loads. It should not.</p></div>
       <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
         <p>The admin routes in <code class="inline">app/__init__.py</code> are guarded only by <code class="inline">@login_required</code>. Add a role check. A small reusable decorator keeps every route honest.</p>
         <div class="compare">
@@ -722,7 +722,7 @@ results = cursor.fetchall()</div></div>
     <div class="lab-body">
       <div class="lab-concept"><strong style="color:var(--text)">Never store a password you could read back.</strong><br>The store keeps each password exactly as typed and compares it with <code class="inline">==</code> at login. Anyone who ever sees the database — a backup, a leak, the Adminer tab — sees every password.</div>
       <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--red-dim);color:var(--red)">A</div><h3>See it</h3></div>
-        <p>Open Adminer at <code class="inline">http://localhost:8081</code> (server <code class="inline">mariadb</code>, user <code class="inline">aegis</code>, password <code class="inline">aegis123</code>), open the <code class="inline">users</code> table, and read the <code class="inline">password</code> column. The real passwords are right there.</p></div>
+        <p>Open Adminer at <code class="inline">http://localhost:5003</code> (server <code class="inline">mariadb</code>, user <code class="inline">aegis</code>, password <code class="inline">aegis123</code>), open the <code class="inline">users</code> table, and read the <code class="inline">password</code> column. The real passwords are right there.</p></div>
       <div class="step"><div class="step-hd"><div class="step-num" style="background:var(--green-dim);color:var(--green)">B</div><h3>Fix it</h3></div>
         <p>The app already loads Flask-Bcrypt but never uses it. Hash on the way in, and check the hash at login. Store a hash, never the password.</p>
         <div class="compare">
