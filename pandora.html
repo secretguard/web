@@ -26,7 +26,7 @@
       "url": "https://sarathg.me/pandora.html",
       "mainEntityOfPage": "https://sarathg.me/pandora.html",
       "datePublished": "2026-07-21",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "author": {
         "@id": "https://sarathg.me/#sarath"
       },
@@ -356,7 +356,7 @@ AuthController.php, line 16</pre></div>
   <h2>One shop, two scanners</h2>
   <p class="sub">Static testing (SAST) reads the code without running it. Dynamic testing (DAST) attacks the app while it runs. Each sees things the other can't.</p>
 
-  <figure class="shot"><img src="/assets/pandora-vulnshop.webp" width="1200" height="675" alt="VulnShop home page, an online shop listing headphones, a fitness tracker and a keyboard with prices in rupees" loading="lazy"><figcaption>VulnShop, the shop you will scan. It has ten weaknesses planted in it.</figcaption></figure>
+  <figure class="shot"><img src="/assets/pandora-vulnshop-store.webp" width="1200" height="675" alt="VulnShop home page, an online store with a search box, a cart, product categories and a banner showing headphones, a keyboard, a camera and a fitness tracker" loading="lazy"><figcaption>VulnShop, the shop you will scan. It has ten weaknesses planted in it.</figcaption></figure>
 
   <table>
     <thead><tr><th>Name</th><th>Job</th><th>What it does here</th></tr></thead>
@@ -500,8 +500,9 @@ for a in json.load(sys.stdin)['alerts']:
         print(a['alert'], '|', a['url'], '|', a['param'])"</div></div>
     <p>No Python? Open <a class="m" href="http://localhost:5008/OTHER/core/other/htmlreport/?apikey=lab-api-key-2024" target="_blank" rel="noopener">ZAP's own report</a> in your browser instead.</p>
     <div class="out"><div class="out-bar">Result from a test run</div><div class="out-body">SQL Injection | http://vulnshop/products/search?q=ZAP%27 | q
-SQL Injection | http://vulnshop/products/6/review | comment
-Cross Site Scripting (Reflected) | http://vulnshop/products/6/review | comment
+SQL Injection | http://vulnshop/products/3/review | rating
+Cross Site Scripting (Reflected) | http://vulnshop/products/1/review | comment
+<span class="dim">... the same review alert for the other products</span>
 <span class="dim">... and two alerts for outdated PHP and Apache versions</span></div></div></div>
 </div>
 </details>
@@ -528,7 +529,7 @@ Cross Site Scripting (Reflected) | http://vulnshop/products/6/review | comment
   <div class="step"><h4><span>1</span>Find Alice's order number</h4>
     <p>Sign in to <a href="http://localhost:5004" target="_blank" rel="noopener">VulnShop</a> as <code><!--email_off-->alice@example.com<!--/email_off--></code> with <code>password123</code>. Open <strong>My Orders</strong>. She already has order 1.</p></div>
   <div class="step"><h4><span>2</span>Become Bob</h4>
-    <p>Log out, then sign in as <code><!--email_off-->bob@example.com<!--/email_off--></code> with <code>password123</code>. His orders page doesn't list order 1.</p></div>
+    <p>Click Alice's name at the top, choose <strong>Log out</strong>, then sign in as <code><!--email_off-->bob@example.com<!--/email_off--></code> with <code>password123</code>. His orders page doesn't list order 1.</p></div>
   <div class="step"><h4><span>3</span>Ask for it anyway</h4>
     <p>Type <code>http://localhost:5004/order/1</code> into the address bar.</p>
     <div class="out"><div class="out-bar">What Bob sees</div><div class="out-body">Order #1
@@ -571,7 +572,7 @@ Ship to: Alice Johnson
       <tr><td>Information leaks<span class="cwe">CWE-200</span></td><td data-l="Where"><code>/debug-info</code> and server headers</td><td data-l="SonarQube"><b class="bad-t">Missed</b></td><td data-l="ZAP"><b class="warn-t">Partly</b>, headers only</td><td data-l="OWASP" class="m">A05</td></tr>
     </tbody>
   </table>
-  <p class="small">Tested on 30 December 2026 with SonarQube Community 26.12 and ZAP 2.17.1 on default settings, except that ZAP's DOM XSS check was skipped. Newer versions may report more. Nessus isn't in the table because it scans DVWA, not VulnShop. OWASP numbers are from the 2021 Top 10.</p>
+  <p class="small">Tested on 1 January 2027 with SonarQube Community 26.12 and ZAP 2.17.1 on default settings, except that ZAP's DOM XSS check was skipped. Newer versions may report more. Nessus isn't in the table because it scans DVWA, not VulnShop. OWASP numbers are from the 2021 Top 10.</p>
 
   <h3>What this tells you</h3>
   <p><strong>A clean scan doesn't mean a safe app.</strong> SonarQube marked VulnShop's quality gate as passed, with ten holes in it.</p>
