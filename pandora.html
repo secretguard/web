@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free SAST &amp; DAST Lab: SonarQube, ZAP, DVWA | Sarath G</title>
-<meta name="description" content="Pandora: a self-hosted SAST & DAST lab. One script installs SonarQube, OWASP ZAP, and Nessus alongside DVWA and a custom-built vulnerable app.">
+<meta name="description" content="Pandora: a free SAST & DAST lab. One command runs VulnShop, a vulnerable shop, with SonarQube and OWASP ZAP. DVWA and Nessus are optional.">
 <link rel="canonical" href="https://sarathg.me/pandora.html">
 <script type="application/ld+json">
 {
@@ -21,12 +21,12 @@
     {
       "@type": "TechArticle",
       "headline": "Free SAST & DAST Lab: SonarQube, ZAP, DVWA",
-      "description": "Pandora: a self-hosted SAST & DAST lab. One script installs SonarQube, OWASP ZAP, and Nessus alongside DVWA and a custom-built vulnerable app.",
+      "description": "Pandora: a free SAST & DAST lab. One command runs VulnShop, a vulnerable shop, with SonarQube and OWASP ZAP. DVWA and Nessus are optional.",
       "image": "https://sarathg.me/assets/og/pandora.png",
       "url": "https://sarathg.me/pandora.html",
       "mainEntityOfPage": "https://sarathg.me/pandora.html",
       "datePublished": "2026-07-21",
-      "dateModified": "2026-12-30",
+      "dateModified": "2027-01-01",
       "author": {
         "@id": "https://sarathg.me/#sarath"
       },
@@ -277,7 +277,7 @@ td:first-child{color:var(--text);font-weight:600}
   <!-- Social sharing (added 2026-09-04) -->
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Free SAST &amp; DAST Lab: SonarQube, ZAP, DVWA | Sarath G" />
-  <meta property="og:description" content="Pandora: a self-hosted SAST &amp; DAST lab. One script installs SonarQube, OWASP ZAP, and Nessus alongside DVWA and a custom-built vulnerable app." />
+  <meta property="og:description" content="Pandora: a free SAST &amp; DAST lab. One command runs VulnShop, a vulnerable shop, with SonarQube and OWASP ZAP. DVWA and Nessus are optional." />
   <meta property="og:url" content="https://sarathg.me/pandora.html" />
   <meta property="og:image" content="https://sarathg.me/assets/og/pandora.png" />
   <meta property="og:image:width" content="1200" />
@@ -285,7 +285,7 @@ td:first-child{color:var(--text);font-weight:600}
   <meta property="og:image:alt" content="Pandora: SAST &amp; DAST lab | Sarath G" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free SAST &amp; DAST Lab: SonarQube, ZAP, DVWA | Sarath G" />
-  <meta name="twitter:description" content="Pandora: a self-hosted SAST &amp; DAST lab. One script installs SonarQube, OWASP ZAP, and Nessus alongside DVWA and a custom-built vulnerable app." />
+  <meta name="twitter:description" content="Pandora: a free SAST &amp; DAST lab. One command runs VulnShop, a vulnerable shop, with SonarQube and OWASP ZAP. DVWA and Nessus are optional." />
   <meta name="twitter:image" content="https://sarathg.me/assets/og/pandora.png" />
 </head>
 <body style="padding-top:64px">
@@ -297,12 +297,12 @@ td:first-child{color:var(--text);font-weight:600}
     <div>
       <p class="hero-name">Pandora, a free SAST and DAST lab</p>
       <h1>Scan a vulnerable shop. See what the scanners miss.</h1>
-      <p class="lead">Pandora sets up SonarQube, OWASP ZAP and Nessus on your own computer, with two vulnerable apps to point them at. Scan the code, scan the running app, then find by hand what neither one reported.</p>
+      <p class="lead">Pandora runs VulnShop, a deliberately vulnerable shop, on your own computer with SonarQube and OWASP ZAP beside it. Scan the code, scan the running app, then find by hand what neither one reported.</p>
       <div class="btns">
         <a class="btn primary" href="#setup">Start the lab</a>
         <a class="btn" href="https://github.com/secretguard/SASTandDAST" target="_blank" rel="noopener">View on GitHub</a>
       </div>
-      <p class="facts">One script for Ubuntu or Debian. Free, no sign-up.</p>
+      <p class="facts">One command on Windows, Mac or Linux. Free, no sign-up.</p>
     </div>
 
     <div class="demo">
@@ -353,19 +353,19 @@ AuthController.php, line 16</pre></div>
 
 <div>
 <section id="stack">
-  <h2>Three scanners, two targets</h2>
+  <h2>One shop, two scanners</h2>
   <p class="sub">Static testing (SAST) reads the code without running it. Dynamic testing (DAST) attacks the app while it runs. Each sees things the other can't.</p>
 
-  <figure class="shot"><img src="/assets/pandora-vulnshop.webp" width="1200" height="675" alt="VulnShop home page, an online shop listing headphones, a fitness tracker and a keyboard with prices in rupees" loading="lazy"><figcaption>VulnShop, the shop you will scan. It has ten weaknesses planted in it.</figcaption></figure>
+  <figure class="shot"><img src="/assets/pandora-vulnshop-store.webp" width="1200" height="675" alt="VulnShop home page, an online store with a search box, a cart, product categories and a banner showing headphones, a keyboard, a camera and a fitness tracker" loading="lazy"><figcaption>VulnShop, the shop you will scan. It has ten weaknesses planted in it.</figcaption></figure>
 
   <table>
     <thead><tr><th>Name</th><th>Job</th><th>What it does here</th></tr></thead>
     <tbody>
+      <tr><td>VulnShop</td><td data-l="Job">Target</td><td>A Laravel shop built for this lab, with its source code to read</td></tr>
       <tr><td>SonarQube</td><td data-l="Job">Static scanner</td><td>Reads VulnShop's source code and flags risky patterns</td></tr>
       <tr><td>OWASP ZAP</td><td data-l="Job">Dynamic scanner</td><td>Crawls the running shop, attacks its forms and reads the answers</td></tr>
-      <tr><td>Nessus</td><td data-l="Job">Infrastructure scanner</td><td>Checks the server under DVWA for known flaws and poor settings</td></tr>
-      <tr><td>VulnShop</td><td data-l="Job">Target</td><td>A Laravel shop built for this lab</td></tr>
-      <tr><td>DVWA</td><td data-l="Job">Target</td><td>The well-known Damn Vulnerable Web Application</td></tr>
+      <tr><td>DVWA</td><td data-l="Job">Optional target</td><td>The well-known Damn Vulnerable Web Application</td></tr>
+      <tr><td>Nessus</td><td data-l="Job">Optional scanner</td><td>Checks the server under DVWA for known flaws and poor settings</td></tr>
     </tbody>
   </table>
   <div id="coaching-cta-strip" data-offer="web" data-lead="Want someone to check your SAST and DAST findings?" data-tail="The 12-week web app security programme is 1:1 with me: separate real findings from scanner noise, then prove them." style="min-height:64px;margin:28px 0 0"></div>
@@ -373,31 +373,33 @@ AuthController.php, line 16</pre></div>
 
 <section id="setup">
   <h2>Set up the lab</h2>
-  <p class="sub">One script installs and starts everything. The first run downloads about 2 GB.</p>
-  <div class="note warn"><strong>DVWA and VulnShop are insecure on purpose, and their passwords are public.</strong> Other devices on your network can reach them. Use a machine and a network you trust, never a public server.</div>
+  <p class="sub">One command starts VulnShop, SonarQube and ZAP. The first run downloads about 3&nbsp;GB.</p>
+  <div class="note warn"><strong>VulnShop and DVWA are insecure on purpose, and their passwords are public.</strong> The lab only answers to your own computer. Keep it that way, and never put it on a public server.</div>
 
   <h3>What you need</h3>
   <table>
     <thead><tr><th>Item</th><th>Minimum</th></tr></thead>
     <tbody>
-      <tr><td>System</td><td>Ubuntu 22.04, or another Debian-based Linux. A virtual machine is fine.</td></tr>
-      <tr><td>Memory</td><td>6 GB, and 8 GB is better. SonarQube alone uses about 3 GB.</td></tr>
-      <tr><td>Disk</td><td>20 GB free</td></tr>
-      <tr><td>Account</td><td>Your own user with <code>sudo</code>, not a direct root login</td></tr>
+      <tr><td>System</td><td>Windows, Mac or Linux with <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener">Docker</a>. On Ubuntu and Debian, a script can install it for you.</td></tr>
+      <tr><td>Memory</td><td>6 GB free for Docker. SonarQube alone uses about 3 GB.</td></tr>
+      <tr><td>Disk</td><td>15 GB free</td></tr>
     </tbody>
   </table>
 
   <h3>1. Download the lab</h3>
+  <p>On Windows, run the commands on this page in Git Bash, which comes with <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a>.</p>
   <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-clone">git clone https://github.com/secretguard/SASTandDAST.git
 cd SASTandDAST</div></div>
 
-  <h3>2. Run the setup script</h3>
+  <h3>2. Start it</h3>
+  <p>With Docker running, use this on any system:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-start">docker compose up -d --build</div></div>
+  <p><strong>No Docker yet, on Ubuntu or Debian?</strong> Use this script instead. It installs Docker and the ZAP desktop app, then builds and starts the lab. Run it from your own account, not as root, then log out and back in so you can use Docker without <code>sudo</code>.</p>
   <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-setup">sudo bash student-setup.sh</div></div>
-  <p>It installs Docker and the ZAP desktop app if you don't have them, raises one kernel limit that SonarQube needs, then builds and starts the lab.</p>
-  <p>It also asks for a Nessus activation code. You can <a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">get one free from Tenable</a>, or press Enter and add it later.</p>
+  <p><strong>Only want the shop?</strong> This starts VulnShop without the scanners:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-shop">docker compose up -d --build vulnshop</div></div>
 
-  <h3>3. Log out, log back in, and check</h3>
-  <p>Logging in again lets your user run Docker without <code>sudo</code>. Then run this from the <code>SASTandDAST</code> folder:</p>
+  <h3>3. Check that it is up</h3>
   <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-health">bash healthcheck.sh</div></div>
   <p>SonarQube can take 2 to 3 minutes to start the first time, so run the check again if it shows a warning.</p>
 
@@ -406,21 +408,29 @@ cd SASTandDAST</div></div>
   <table>
     <thead><tr><th>Service</th><th>Address</th><th>Sign in with</th></tr></thead>
     <tbody>
-      <tr><td>SonarQube</td><td data-l="Address"><a class="m" href="http://localhost:9000" target="_blank" rel="noopener">localhost:9000</a></td><td data-l="Sign in"><code>admin</code> / <code>admin</code></td></tr>
-      <tr><td>Nessus</td><td data-l="Address"><a class="m" href="https://localhost:8834" target="_blank" rel="noopener">https://localhost:8834</a></td><td data-l="Sign in"><code>admin</code> / <code>admin123</code></td></tr>
-      <tr><td>DVWA</td><td data-l="Address"><a class="m" href="http://localhost:8888" target="_blank" rel="noopener">localhost:8888</a></td><td data-l="Sign in"><code>admin</code> / <code>password</code></td></tr>
-      <tr><td>VulnShop, Alice</td><td data-l="Address"><a class="m" href="http://localhost:4040" target="_blank" rel="noopener">localhost:4040</a></td><td data-l="Sign in"><code><!--email_off-->alice@example.com<!--/email_off--></code> / <code>password123</code></td></tr>
-      <tr><td>VulnShop, Bob</td><td data-l="Address"><a class="m" href="http://localhost:4040" target="_blank" rel="noopener">localhost:4040</a></td><td data-l="Sign in"><code><!--email_off-->bob@example.com<!--/email_off--></code> / <code>password123</code></td></tr>
-      <tr><td>VulnShop, admin</td><td data-l="Address"><a class="m" href="http://localhost:4040" target="_blank" rel="noopener">localhost:4040</a></td><td data-l="Sign in"><code><!--email_off-->admin@vulnshop.local<!--/email_off--></code> / <code>admin123</code></td></tr>
-      <tr><td>ZAP, for scripts</td><td data-l="Address"><span class="m">localhost:8090</span></td><td data-l="API key"><code>lab-api-key-2024</code></td></tr>
+      <tr><td>VulnShop, Alice</td><td data-l="Address"><a class="m" href="http://localhost:5004" target="_blank" rel="noopener">localhost:5004</a></td><td data-l="Sign in"><code><!--email_off-->alice@example.com<!--/email_off--></code> / <code>password123</code></td></tr>
+      <tr><td>VulnShop, Bob</td><td data-l="Address"><a class="m" href="http://localhost:5004" target="_blank" rel="noopener">localhost:5004</a></td><td data-l="Sign in"><code><!--email_off-->bob@example.com<!--/email_off--></code> / <code>password123</code></td></tr>
+      <tr><td>VulnShop, admin</td><td data-l="Address"><a class="m" href="http://localhost:5004" target="_blank" rel="noopener">localhost:5004</a></td><td data-l="Sign in"><code><!--email_off-->admin@vulnshop.local<!--/email_off--></code> / <code>admin123</code></td></tr>
+      <tr><td>SonarQube</td><td data-l="Address"><a class="m" href="http://localhost:5007" target="_blank" rel="noopener">localhost:5007</a></td><td data-l="Sign in"><code>admin</code> / <code>admin</code></td></tr>
+      <tr><td>ZAP, for scripts</td><td data-l="Address"><span class="m">localhost:5008</span></td><td data-l="API key"><code>lab-api-key-2024</code></td></tr>
     </tbody>
   </table>
-  <p>Three of them need one extra step the first time:</p>
-  <ul class="list">
-    <li><strong>SonarQube</strong> asks you to choose a new password.</li>
-    <li><strong>DVWA</strong> opens its setup page after you sign in. Click <strong>Create / Reset Database</strong>, then sign in again.</li>
-    <li><strong>Nessus</strong> uses a self-signed certificate, so accept the browser warning. If you skipped the activation code, add it under <strong>Settings → Overview</strong>. It then downloads plugins for 15 to 30 minutes before it can scan.</li>
-  </ul>
+  <p>SonarQube asks you to choose a new password the first time.</p>
+
+  <h3 id="extras">5. Add DVWA or Nessus, if you need them</h3>
+  <p>Neither starts on its own. <strong>To add DVWA:</strong></p>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-dvwa">docker compose up -d dvwa</div></div>
+  <p>Sign in, click <strong>Create / Reset Database</strong> on the setup page that opens, then sign in again. The security level starts at Low.</p>
+  <p><strong>To add Nessus</strong>, which exercise 4 uses:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-nessus">docker compose up -d nessus</div></div>
+  <p>Nessus uses a self-signed certificate, so accept the browser warning. It needs a <a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">free activation code from Tenable</a>, which you add under <strong>Settings → Overview</strong>. It then downloads plugins for 15 to 30 minutes before it can scan.</p>
+  <table>
+    <thead><tr><th>Service</th><th>Address</th><th>Sign in with</th></tr></thead>
+    <tbody>
+      <tr><td>DVWA</td><td data-l="Address"><a class="m" href="http://localhost:5006" target="_blank" rel="noopener">localhost:5006</a></td><td data-l="Sign in"><code>admin</code> / <code>password</code></td></tr>
+      <tr><td>Nessus</td><td data-l="Address"><a class="m" href="https://localhost:8834" target="_blank" rel="noopener">https://localhost:8834</a></td><td data-l="Sign in"><code>admin</code> / <code>admin123</code></td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section id="labs">
@@ -432,18 +442,10 @@ cd SASTandDAST</div></div>
 <div class="lab-b">
   <div class="idea"><p><strong>What is static testing?</strong> SonarQube reads source code and compares it with rules for known bad patterns. It never runs the app, so it is quick enough to use on every code change. It also has no idea how the app behaves.</p></div>
   <div class="step"><h4><span>1</span>Create a token</h4>
-    <p>In <a href="http://localhost:9000" target="_blank" rel="noopener">SonarQube</a>, click your avatar, then <strong>My Account → Security</strong>. Generate a token called <code>vulnshop-scan</code> and copy it.</p></div>
+    <p>In <a href="http://localhost:5007" target="_blank" rel="noopener">SonarQube</a>, click your avatar, then <strong>My Account → Security</strong>. Generate a token called <code>vulnshop-scan</code> and copy it.</p></div>
   <div class="step"><h4><span>2</span>Run the scan</h4>
     <p>Run this from the <code>SASTandDAST</code> folder, with your token on the last line. It takes under a minute once the scanner has downloaded.</p>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-sonar-scan">docker run --rm \
-  --network sastanddast_default \
-  -v "$(pwd)/vulnshop:/usr/src" \
-  sonarsource/sonar-scanner-cli \
-  -Dsonar.projectKey=vulnshop \
-  -Dsonar.sources=/usr/src \
-  -Dsonar.host.url=http://sonarqube:9000 \
-  -Dsonar.token=&lt;your-token&gt;</div></div>
-    <p>If you downloaded the ZIP instead of cloning, use <code>sastanddast-main_default</code> as the network.</p></div>
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-sonar-scan">docker compose run --rm -e SONAR_TOKEN=YOUR_TOKEN scan</div></div></div>
   <div class="step"><h4><span>3</span>Read the results</h4>
     <p>Open the <strong>vulnshop</strong> project, go to <strong>Issues</strong> and show only security issues. A test run gave four:</p>
     <div class="out"><div class="out-bar">Security issues, SonarQube Community 26.12</div><div class="out-body"><span class="bad-t">Critical</span>  AuthController.php:16      Weak hash algorithm (MD5)
@@ -460,10 +462,10 @@ cd SASTandDAST</div></div>
 <div class="lab-b">
   <div class="idea"><p><strong>What is dynamic testing?</strong> ZAP uses the app the way an attacker would. It follows links, fills in forms, sends hostile input and judges the replies. It can't see the code.</p></div>
   <div class="step"><h4><span>1</span>Open ZAP</h4>
-    <p>Find <strong>ZAP</strong> in your applications menu, or start it from a terminal:</p>
+    <p>The Ubuntu script installs it for you. On Windows, a Mac or other Linux systems, <a href="https://www.zaproxy.org/download/" target="_blank" rel="noopener">download ZAP</a>. Then find <strong>ZAP</strong> in your applications menu. On Linux you can also start it from a terminal:</p>
     <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap-launch">zaproxy</div></div></div>
   <div class="step"><h4><span>2</span>Start the attack</h4>
-    <p>On the <strong>Quick Start</strong> tab, choose <strong>Automated Scan</strong>, enter <code>http://localhost:4040</code> and click <strong>Attack</strong>.</p></div>
+    <p>On the <strong>Quick Start</strong> tab, choose <strong>Automated Scan</strong>, enter <code>http://localhost:5004</code> and click <strong>Attack</strong>.</p></div>
   <div class="step"><h4><span>3</span>Read the Alerts tab</h4>
     <p>Start with the red flags. Look for these three:</p>
     <ul class="list">
@@ -477,28 +479,30 @@ cd SASTandDAST</div></div>
 </details>
 
 <details class="lab" id="p-zap-api">
-<summary><span class="num">3</span><div><h3>Run ZAP from the terminal</h3><span class="s">The same scanner, driven by commands.</span><span class="cat">Dynamic testing. Tool: ZAP on port 8090</span></div><svg class="chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg></summary>
+<summary><span class="num">3</span><div><h3>Run ZAP from the terminal</h3><span class="s">The same scanner, driven by commands.</span><span class="cat">Dynamic testing. Tool: ZAP on port 5008</span></div><svg class="chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg></summary>
 <div class="lab-b">
   <div class="idea"><p><strong>Why bother?</strong> Teams don't click a button for every release. They run ZAP from a script in their build pipeline. The lab runs a second copy of ZAP in Docker for exactly this.</p></div>
   <div class="step"><h4><span>1</span>Check that ZAP answers</h4>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap1">curl "http://localhost:8090/JSON/core/view/version/?apikey=lab-api-key-2024"</div></div></div>
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap1">curl "http://localhost:5008/JSON/core/view/version/?apikey=lab-api-key-2024"</div></div></div>
   <div class="step"><h4><span>2</span>Crawl the shop</h4>
     <p>The address is <code>http://vulnshop</code> because this copy of ZAP runs inside Docker, next to the shop.</p>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap2">curl "http://localhost:8090/JSON/spider/action/scan/?apikey=lab-api-key-2024&amp;url=http://vulnshop"</div></div>
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap2">curl "http://localhost:5008/JSON/spider/action/scan/?apikey=lab-api-key-2024&amp;url=http://vulnshop"</div></div>
     <p>Wait about 20 seconds. The crawler fills in the shop's register form as it goes, so it can reach pages that need an account.</p></div>
   <div class="step"><h4><span>3</span>Start the attack</h4>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap3">curl "http://localhost:8090/JSON/ascan/action/scan/?apikey=lab-api-key-2024&amp;url=http://vulnshop"</div></div>
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap3">curl "http://localhost:5008/JSON/ascan/action/scan/?apikey=lab-api-key-2024&amp;url=http://vulnshop"</div></div>
     <p>This takes several minutes. Check how far it has got, as a percentage:</p>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap-status">curl "http://localhost:8090/JSON/ascan/view/status/?apikey=lab-api-key-2024"</div></div></div>
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap-status">curl "http://localhost:5008/JSON/ascan/view/status/?apikey=lab-api-key-2024"</div></div></div>
   <div class="step"><h4><span>4</span>List the high-risk alerts</h4>
-    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap4">curl -s "http://localhost:8090/JSON/core/view/alerts/?apikey=lab-api-key-2024" | python3 -c "
+    <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-zap4">curl -s "http://localhost:5008/JSON/core/view/alerts/?apikey=lab-api-key-2024" | python3 -c "
 import json, sys
 for a in json.load(sys.stdin)['alerts']:
     if a['risk'] == 'High':
         print(a['alert'], '|', a['url'], '|', a['param'])"</div></div>
+    <p>No Python? Open <a class="m" href="http://localhost:5008/OTHER/core/other/htmlreport/?apikey=lab-api-key-2024" target="_blank" rel="noopener">ZAP's own report</a> in your browser instead.</p>
     <div class="out"><div class="out-bar">Result from a test run</div><div class="out-body">SQL Injection | http://vulnshop/products/search?q=ZAP%27 | q
-SQL Injection | http://vulnshop/products/6/review | comment
-Cross Site Scripting (Reflected) | http://vulnshop/products/6/review | comment
+SQL Injection | http://vulnshop/products/3/review | rating
+Cross Site Scripting (Reflected) | http://vulnshop/products/1/review | comment
+<span class="dim">... the same review alert for the other products</span>
 <span class="dim">... and two alerts for outdated PHP and Apache versions</span></div></div></div>
 </div>
 </details>
@@ -508,6 +512,7 @@ Cross Site Scripting (Reflected) | http://vulnshop/products/6/review | comment
 <div class="lab-b">
   <div class="idea"><p><strong>How is this different from ZAP?</strong> ZAP attacks one app's pages and forms. Nessus checks the server for known flaws, missing patches and unsafe settings.</p></div>
   <div class="step"><h4><span>1</span>Check that Nessus is ready</h4>
+    <p>This exercise needs <a href="#extras">DVWA and Nessus</a>, so start both first.</p>
     <p><strong>Settings → Overview</strong> should show that the plugins are up to date. The first download takes 15 to 30 minutes.</p></div>
   <div class="step"><h4><span>2</span>Create the scan</h4>
     <p>Click <strong>New Scan → Basic Network Scan</strong>, give it a name and set the target to <code>dvwa</code>. If Nessus can't find that name, use the container's address instead:</p>
@@ -522,11 +527,11 @@ Cross Site Scripting (Reflected) | http://vulnshop/products/6/review | comment
 <div class="lab-b">
   <div class="idea"><p><strong>What is an IDOR?</strong> An insecure direct object reference is a page that shows a record because you asked for its number, without checking that it's yours. Scanners rarely spot it. The page loads normally, and only a person knows that Bob shouldn't see it.</p></div>
   <div class="step"><h4><span>1</span>Find Alice's order number</h4>
-    <p>Sign in to <a href="http://localhost:4040" target="_blank" rel="noopener">VulnShop</a> as <code><!--email_off-->alice@example.com<!--/email_off--></code> with <code>password123</code>. Open <strong>My Orders</strong>. She already has order 1.</p></div>
+    <p>Sign in to <a href="http://localhost:5004" target="_blank" rel="noopener">VulnShop</a> as <code><!--email_off-->alice@example.com<!--/email_off--></code> with <code>password123</code>. Open <strong>My Orders</strong>. She already has order 1.</p></div>
   <div class="step"><h4><span>2</span>Become Bob</h4>
-    <p>Log out, then sign in as <code><!--email_off-->bob@example.com<!--/email_off--></code> with <code>password123</code>. His orders page doesn't list order 1.</p></div>
+    <p>Click Alice's name at the top, choose <strong>Log out</strong>, then sign in as <code><!--email_off-->bob@example.com<!--/email_off--></code> with <code>password123</code>. His orders page doesn't list order 1.</p></div>
   <div class="step"><h4><span>3</span>Ask for it anyway</h4>
-    <p>Type <code>http://localhost:4040/order/1</code> into the address bar.</p>
+    <p>Type <code>http://localhost:5004/order/1</code> into the address bar.</p>
     <div class="out"><div class="out-bar">What Bob sees</div><div class="out-body">Order #1
 Ship to: Alice Johnson
 <span class="bad-t">Address: 123 Tech Street, Bangalore, KA 560001</span>
@@ -567,7 +572,7 @@ Ship to: Alice Johnson
       <tr><td>Information leaks<span class="cwe">CWE-200</span></td><td data-l="Where"><code>/debug-info</code> and server headers</td><td data-l="SonarQube"><b class="bad-t">Missed</b></td><td data-l="ZAP"><b class="warn-t">Partly</b>, headers only</td><td data-l="OWASP" class="m">A05</td></tr>
     </tbody>
   </table>
-  <p class="small">Tested on 30 December 2026 with SonarQube Community 26.12 and ZAP 2.17.1 on default settings, except that ZAP's DOM XSS check was skipped. Newer versions may report more. Nessus isn't in the table because it scans DVWA, not VulnShop. OWASP numbers are from the 2021 Top 10.</p>
+  <p class="small">Tested on 1 January 2027 with SonarQube Community 26.12 and ZAP 2.17.1 on default settings, except that ZAP's DOM XSS check was skipped. Newer versions may report more. Nessus isn't in the table because it scans DVWA, not VulnShop. OWASP numbers are from the 2021 Top 10.</p>
 
   <h3>What this tells you</h3>
   <p><strong>A clean scan doesn't mean a safe app.</strong> SonarQube marked VulnShop's quality gate as passed, with ten holes in it.</p>
@@ -578,12 +583,12 @@ Ship to: Alice Johnson
 
 <section id="manage">
   <h2>Start, stop and reset</h2>
-  <p class="sub">Your scans and settings are kept when you stop the lab. Run these from the <code>SASTandDAST</code> folder.</p>
+  <p class="sub">Your scans and settings are kept when you stop the lab. The <code>--profile "*"</code> part stops DVWA and Nessus too. Run these from the <code>SASTandDAST</code> folder.</p>
   <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-manage"><span class="dim"># Start the lab</span>
 docker compose up -d
 
 <span class="dim"># Stop it and keep your data</span>
-docker compose down
+docker compose --profile "*" down
 
 <span class="dim"># Start, stop or restart one service</span>
 docker compose up -d sonarqube
@@ -593,28 +598,29 @@ docker compose restart sonarqube
 <span class="dim"># Follow one service's logs</span>
 docker compose logs -f vulnshop
 
-<span class="dim"># Restart any container that has stopped</span>
+<span class="dim"># Restart anything unhealthy</span>
 bash healthcheck.sh --fix</div></div>
 
   <h3>Start again from zero</h3>
   <div class="note bad"><strong>This deletes everything:</strong> your SonarQube projects, Nessus setup, and all DVWA and VulnShop data.</div>
-  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-reset">docker compose down -v &amp;&amp; docker compose up -d</div></div>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-reset">docker compose --profile "*" down -v
+docker compose up -d</div></div>
 </section>
 
 <section id="architecture">
   <h2>What is running</h2>
-  <p class="sub">The lab is eight Docker containers. Three of them are databases that wait in the background.</p>
+  <p class="sub">The lab starts five Docker containers. Two of them are databases that wait in the background. DVWA and Nessus add three more.</p>
   <table>
     <thead><tr><th>Container</th><th>What it is</th><th>Port</th></tr></thead>
     <tbody>
-      <tr><td class="m">sonarqube</td><td>SonarQube Community</td><td data-l="Port" class="m">9000</td></tr>
-      <tr><td class="m">sonar-db</td><td>PostgreSQL 15, for SonarQube</td><td data-l="Port">None</td></tr>
-      <tr><td class="m">zap</td><td>OWASP ZAP without a window, for scripts</td><td data-l="Port" class="m">8090</td></tr>
-      <tr><td class="m">nessus</td><td>Nessus Essentials</td><td data-l="Port" class="m">8834</td></tr>
-      <tr><td class="m">dvwa</td><td>Damn Vulnerable Web Application</td><td data-l="Port" class="m">8888</td></tr>
-      <tr><td class="m">dvwa-db</td><td>MariaDB 10, for DVWA</td><td data-l="Port">None</td></tr>
-      <tr><td class="m">vulnshop</td><td>The Laravel shop</td><td data-l="Port" class="m">4040</td></tr>
+      <tr><td class="m">vulnshop</td><td>The Laravel shop</td><td data-l="Port" class="m">5004</td></tr>
       <tr><td class="m">vulnshop-db</td><td>MariaDB 10, for VulnShop</td><td data-l="Port">None</td></tr>
+      <tr><td class="m">sonarqube</td><td>SonarQube Community</td><td data-l="Port" class="m">5007</td></tr>
+      <tr><td class="m">sonar-db</td><td>PostgreSQL 15, for SonarQube</td><td data-l="Port">None</td></tr>
+      <tr><td class="m">zap</td><td>OWASP ZAP without a window, for scripts</td><td data-l="Port" class="m">5008</td></tr>
+      <tr><td class="m">dvwa</td><td>Damn Vulnerable Web Application, optional</td><td data-l="Port" class="m">5006</td></tr>
+      <tr><td class="m">dvwa-db</td><td>MariaDB 10, for DVWA, optional</td><td data-l="Port">None</td></tr>
+      <tr><td class="m">nessus</td><td>Nessus Essentials, optional</td><td data-l="Port" class="m">8834</td></tr>
     </tbody>
   </table>
 </section>
@@ -626,12 +632,13 @@ bash healthcheck.sh --fix</div></div>
     <tbody>
       <tr><td>"Docker daemon not running", but it is</td><td>Log out and back in, so your user can use Docker</td></tr>
       <tr><td>SonarQube shows 503</td><td>Wait 2 to 3 minutes while it starts</td></tr>
-      <tr><td>SonarQube keeps restarting</td><td>Run <code>sysctl vm.max_map_count</code>. If it's below 524288, run <code>sudo bash student-setup.sh</code> again.</td></tr>
+      <tr><td>SonarQube keeps restarting</td><td>It often needs more memory. In Docker Desktop, give Docker at least 6 GB under <strong>Settings → Resources</strong>.</td></tr>
       <tr><td>VulnShop doesn't load</td><td>It's usually waiting for its database. Check <code>docker compose logs vulnshop</code>.</td></tr>
       <tr><td>DVWA keeps sending you to setup.php</td><td>Click <strong>Create / Reset Database</strong> on that page, then sign in again</td></tr>
-      <tr><td>DVWA's attacks don't work</td><td>Its security level starts at Impossible. Set it to Low under <strong>DVWA Security</strong>.</td></tr>
+      <tr><td>DVWA's attacks don't work</td><td>Check that the level is Low under <strong>DVWA Security</strong>. Labs set up before 31 December 2026 start at Impossible.</td></tr>
       <tr><td>Nessus is blank or shows 503</td><td>Normal while it downloads plugins. Check <code>docker compose logs nessus</code>.</td></tr>
-      <tr><td>A port is already in use</td><td>Change the port in <code>.env</code>, then run <code>docker compose up -d</code></td></tr>
+      <tr><td>The addresses here don't match an older copy</td><td>The ports changed on 31 December 2026. Run <code>git pull</code>, then <code>docker compose --profile "*" down</code>, delete the old <code>.env</code> file and start again.</td></tr>
+      <tr><td>A port is already in use</td><td>Copy <code>.env.example</code> to <code>.env</code>, change the port there, then run <code>docker compose up -d</code></td></tr>
     </tbody>
   </table>
   <p>Still stuck? <a href="https://github.com/secretguard/SASTandDAST/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
