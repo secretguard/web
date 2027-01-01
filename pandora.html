@@ -300,7 +300,7 @@ td:first-child{color:var(--text);font-weight:600}
       <p class="lead">Pandora runs VulnShop, a deliberately vulnerable shop, on your own computer with SonarQube and OWASP ZAP beside it. Scan the code, scan the running app, then find by hand what neither one reported.</p>
       <div class="btns">
         <a class="btn primary" href="#setup">Start the lab</a>
-        <a class="btn" href="https://github.com/secretguard/SASTandDAST" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="https://github.com/secretguard/pandora" target="_blank" rel="noopener">View on GitHub</a>
       </div>
       <p class="facts">One command on Windows, Mac or Linux. Free, no sign-up.</p>
     </div>
@@ -388,8 +388,8 @@ AuthController.php, line 16</pre></div>
 
   <h3>1. Download the lab</h3>
   <p>On Windows, run the commands on this page in Git Bash, which comes with <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a>.</p>
-  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-clone">git clone https://github.com/secretguard/SASTandDAST.git
-cd SASTandDAST</div></div>
+  <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-clone">git clone https://github.com/secretguard/pandora.git
+cd pandora</div></div>
 
   <h3>2. Start it</h3>
   <p>With Docker running, use this on any system:</p>
@@ -444,7 +444,7 @@ cd SASTandDAST</div></div>
   <div class="step"><h4><span>1</span>Create a token</h4>
     <p>In <a href="http://localhost:5007" target="_blank" rel="noopener">SonarQube</a>, click your avatar, then <strong>My Account → Security</strong>. Generate a token called <code>vulnshop-scan</code> and copy it.</p></div>
   <div class="step"><h4><span>2</span>Run the scan</h4>
-    <p>Run this from the <code>SASTandDAST</code> folder, with your token on the last line. It takes under a minute once the scanner has downloaded.</p>
+    <p>Run this from the <code>pandora</code> folder, with your token on the last line. It takes under a minute once the scanner has downloaded.</p>
     <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-sonar-scan">docker compose run --rm -e SONAR_TOKEN=YOUR_TOKEN scan</div></div></div>
   <div class="step"><h4><span>3</span>Read the results</h4>
     <p>Open the <strong>vulnshop</strong> project, go to <strong>Issues</strong> and show only security issues. A test run gave four:</p>
@@ -583,7 +583,7 @@ Ship to: Alice Johnson
 
 <section id="manage">
   <h2>Start, stop and reset</h2>
-  <p class="sub">Your scans and settings are kept when you stop the lab. The <code>--profile "*"</code> part stops DVWA and Nessus too. Run these from the <code>SASTandDAST</code> folder.</p>
+  <p class="sub">Your scans and settings are kept when you stop the lab. The <code>--profile "*"</code> part stops DVWA and Nessus too. Run these from the <code>pandora</code> folder.</p>
   <div class="cmd"><div class="cmd-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="cmd-body" id="cmd-manage"><span class="dim"># Start the lab</span>
 docker compose up -d
 
@@ -637,11 +637,11 @@ docker compose up -d</div></div>
       <tr><td>DVWA keeps sending you to setup.php</td><td>Click <strong>Create / Reset Database</strong> on that page, then sign in again</td></tr>
       <tr><td>DVWA's attacks don't work</td><td>Check that the level is Low under <strong>DVWA Security</strong>. Labs set up before 31 December 2026 start at Impossible.</td></tr>
       <tr><td>Nessus is blank or shows 503</td><td>Normal while it downloads plugins. Check <code>docker compose logs nessus</code>.</td></tr>
-      <tr><td>The addresses here don't match an older copy</td><td>The ports changed on 31 December 2026. Run <code>git pull</code>, then <code>docker compose --profile "*" down</code>, delete the old <code>.env</code> file and start again.</td></tr>
+      <tr><td>The addresses here don't match an older copy</td><td>The ports and the project name changed around 1 January 2027. In your old copy, run <code>docker compose --profile "*" down</code> first, then delete that folder and download the lab again.</td></tr>
       <tr><td>A port is already in use</td><td>Copy <code>.env.example</code> to <code>.env</code>, change the port there, then run <code>docker compose up -d</code></td></tr>
     </tbody>
   </table>
-  <p>Still stuck? <a href="https://github.com/secretguard/SASTandDAST/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+  <p>Still stuck? <a href="https://github.com/secretguard/pandora/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
 </section>
 
 <nav class="sg-related" aria-label="Related pages">
