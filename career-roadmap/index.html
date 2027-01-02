@@ -205,8 +205,8 @@
     var roadmap = document.getElementById('roadmap');
     var status = document.getElementById('form-status');
     var btn = document.getElementById('roadmap-btn');
-    // Same endpoint as the homepage contact form: Atlas files it as a Docket lead.
-    var ATLAS_URL = 'https://atlas.sarathg.me/api/inquiry';
+    // Same endpoint as the homepage contact form: Docket saves a lead and emails it to Sarath.
+    var INQUIRY_URL = 'https://docket.sarathg.me/api/inquiry';
 
     function unlock(scroll) {
       roadmap.hidden = false;
@@ -224,7 +224,7 @@
       btn.disabled = true; btn.textContent = 'Sending...';
       if (!d.website) {
         try {
-          var res = await fetch(ATLAS_URL, {
+          var res = await fetch(INQUIRY_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
