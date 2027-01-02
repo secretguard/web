@@ -107,7 +107,7 @@
     + '<div class="sgf-inner">'
     + '  <div class="sgf-col">'
     + '    <div class="sgf-brand">Sarath G</div>'
-    + '    <p class="sgf-tagline">Penetration testing, application security, and corporate training — built from 9+ years in the field. Author of <em>Certified and Clueless</em>.</p>'
+    + '    <p class="sgf-tagline">Penetration testing, application security, and corporate training — built from 9+ years in the field. Author of <a href="/book/" data-sg-placement="footer-book" style="color:inherit;text-decoration:underline;text-underline-offset:3px"><em>Certified and Clueless</em></a>.</p>'
     + '    <div class="sgf-socials">' + socialsHtml + '</div>'
     + '  </div>'
     + '  <div class="sgf-col">'
