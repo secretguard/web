@@ -24,7 +24,7 @@
   <meta property="og:title" content="Certified and Clueless, a book by Sarath G" />
   <meta property="og:description" content="Why certified security people freeze on a real application, and how to fix it. Read Chapter 1 of Certified and Clueless by Sarath G free, no sign-up." />
   <meta property="og:url" content="https://sarathg.me/book/" />
-  <meta property="og:image" content="https://sarathg.me/assets/og/book.png?v=2" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/book.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Certified and Clueless, a book by Sarath G" />
@@ -32,78 +32,152 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Certified and Clueless, a book by Sarath G" />
   <meta name="twitter:description" content="Why certified security people freeze on a real application, and how to fix it. Read Chapter 1 of Certified and Clueless by Sarath G free, no sign-up." />
-  <meta name="twitter:image" content="https://sarathg.me/assets/og/book.png?v=2" />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/book.png?v=3" />
 
-  <!-- Theme resolved before first paint so there is no flash of the wrong one.
-       navbar.js owns the switch (toggles html.light, stores 'theme' in
-       localStorage). Site default is dark when no preference is stored. -->
-  <script>
-  (function(){try{
-    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
-  }catch(e){}})();
-  </script>
+  <!-- Always light: the page is designed around the white cover. The visitor's saved theme is left alone. -->
+  <script>document.documentElement.classList.add('light');</script>
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="/blog/blog.css?v=20261225" />
   <style>
-    @font-face { font-family: 'Source Serif 4'; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/gf/source-serif-4-normal-400-latin-a15d607a.woff2') format('woff2'); }
+    @font-face { font-family: 'Merriweather'; font-weight: 400; font-display: swap; src: url('/assets/fonts/gf/merriweather-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Merriweather'; font-weight: 400; font-style: italic; font-display: swap; src: url('/assets/fonts/gf/merriweather-latin-400-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Merriweather'; font-weight: 900; font-display: swap; src: url('/assets/fonts/gf/merriweather-latin-900-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Merriweather Sans'; font-weight: 300 800; font-display: swap; src: url('/assets/fonts/gf/merriweather-sans-latin-wght-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Shadows Into Light'; font-display: swap; src: url('/assets/fonts/gf/shadows-into-light-latin-400-normal.woff2') format('woff2'); }
 
-    .book-hero { padding: 3.5rem 0 3.5rem; border-bottom: 1px solid var(--b-subtle); margin-bottom: 3.5rem; }
-    .book-hero .wrap-wide { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem 4.5rem; align-items: center; }
-    .book-hero .breadcrumb { margin-bottom: 1.5rem; }
-    .book-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.06; letter-spacing: -0.03em; color: var(--t-primary); }
-    .book-sub { margin-top: 0.7rem; font-size: 1.2em; line-height: 1.45; color: var(--t-secondary); }
-    .book-lede { margin-top: 1.5rem; max-width: 36rem; }
-    .book-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
-    .btn-book { padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 600; line-height: 1.5; text-decoration: none; text-align: center; border: 1px solid transparent; }
-    .btn-book.main { background: #dc2626; color: #fff; }
-    .btn-book.main:hover { background: #b91c1c; }
-    .btn-book.alt { border-color: var(--b-medium); color: var(--t-primary); }
-    .btn-book.alt:hover { border-color: var(--link); }
-    .book-facts { margin-top: 1.5rem; font-size: 0.85em; color: var(--t-meta); }
+    /* Colours and artwork come from the printed cover. This page is always light. */
+    :root, html.light {
+      --blue: #3f60a0; --blue-deep: #2f4b84; --aqua: #e6f5f6; --ink: #17202e; --soft: #46505f; --line: #cdd8e0; --desk: #cfdde4;
+      --red: #3f60a0; --accent: #3f60a0; --link: #3f60a0;
+      --bg-page: #fff; --bg-section: #fff; --bg-card: #fff; --bg-card-solid: #fff;
+      --t-primary: #17202e; --t-secondary: #46505f; --t-muted: #5b6573; --t-faint: #5b6573; --b-subtle: #cdd8e0; --b-card: #cdd8e0; --b-medium: #b5c3cd;
+      --serif: 'Merriweather', Georgia, serif; --hand: 'Shadows Into Light', cursive;
+      --font-sans: 'Merriweather Sans', system-ui, sans-serif; --font-body: var(--font-sans); --font-display: var(--font-sans); --font-mono: var(--font-sans);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { padding-top: 64px; background: #fff; color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--blue); text-underline-offset: 0.2em; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    #sg-mode-btn, #sg-mode-btn-mob { display: none !important; }
+    body .sg-cta, body .sg-mobile-cta { background: var(--ink); }
+    body #sg-footer .sgf-cta-btn { background: var(--blue); }
+    .in { width: min(74rem, 100% - 3rem); margin-inline: auto; }
+    .btn { display: inline-block; padding: 0.95rem 1.6rem; font-weight: 600; line-height: 1.3; text-decoration: none; text-align: center; border: 2px solid #fff; }
+    .btn.solid { background: #fff; color: var(--ink); }
+    .btn.solid:hover { background: var(--aqua); border-color: var(--aqua); }
+    .btn.open { color: #fff; }
+    .btn.open:hover { background: #fff; color: var(--ink); }
+    .on-blue :focus-visible { outline-color: #fff; }
 
-    .book-cover { display: block; width: 100%; height: auto; border-radius: 3px 8px 8px 3px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+    /* Opening */
+    .open-sec { position: relative; background: var(--blue); color: #fff; }
+    .net { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .net::before { content: ''; position: absolute; right: -4rem; top: -12%; width: 62rem; aspect-ratio: 856 / 1332; background: url('/assets/book/network.webp') center / 100% 100%; opacity: 0.2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+    .open-sec .in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4rem; align-items: start; padding-top: 4.2rem; }
+    .open-copy { padding-bottom: 5rem; }
+    h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(3rem, 8.4vw, 7.6rem); line-height: 1.02; letter-spacing: -0.035em; }
+    .sub { margin-top: 1.4rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 1.9vw, 1.5rem); line-height: 1.5; }
+    .lede { margin-top: 2rem; max-width: 33rem; font-size: 1.1rem; }
+    .acts { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
 
-    .toc { list-style: none; padding: 0 !important; }
-    .prose .toc li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1.2rem; margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--b-card); }
-    .toc .n { color: var(--t-meta); font-size: 0.88em; padding-top: 0.15em; }
+    .book { position: relative; width: 21.5rem; margin: 0 1.2rem 4rem 0; perspective: 1500px; z-index: 2; }
+    .book-3d { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: rotateY(24deg) rotateX(2deg); }
+    .book-3d > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .book-3d .spine { position: absolute; left: 0; top: 0; height: 100%; width: 2rem; transform-origin: left; transform: rotateY(90deg); background: #dfe7ec url('/assets/book/spine.webp') center / 100% 100%; filter: brightness(0.86); }
+    .book-3d .front { box-shadow: inset 0 0 0 1px rgba(23,32,46,0.08); }
+    .book::after { content: ''; position: absolute; left: 4%; right: -6%; bottom: -1.4rem; height: 2.6rem; background: radial-gradient(closest-side, rgba(15,25,45,0.5), transparent); z-index: -1; }
 
-    .chapter { margin-top: 4rem !important; padding: 3rem clamp(1.3rem, 5vw, 4rem) 3.2rem; background: var(--bg-card); border: 1px solid var(--b-card); border-radius: 14px; scroll-margin-top: 88px; }
-    .chapter > .ch-kicker { font-size: 0.85em; color: var(--t-meta); }
-    .prose .chapter h2 { margin-top: 0.3rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
-    .chapter .ch-body { margin-top: 2rem; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.08em; line-height: 1.75; }
-    .chapter .ch-body > * + * { margin-top: 1.25rem; }
-    .prose .ch-end { margin-top: 2.4rem !important; font-size: 1.15em; line-height: 1.6; color: var(--t-primary); }
-    .prose .ch-rights { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--b-card); font-size: 0.82em; line-height: 1.6; color: var(--t-meta); }
+    /* Back cover */
+    .back { padding: 6.5rem 0; }
+    .back .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem 5rem; align-items: end; }
+    .back blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 3.7vw, 3.1rem); line-height: 1.35; letter-spacing: -0.015em; color: var(--blue); text-wrap: balance; }
+    .back p + p { margin-top: 1.1rem; }
 
-    .kv { display: grid; grid-template-columns: 1fr 2rem 1fr; gap: 1rem; align-items: center; margin: 2.4rem 0 !important; font-family: var(--font-body); font-size: 0.9em; }
-    .kv-col { height: 100%; padding: 1.2rem; border: 1px solid var(--b-medium); border-radius: 10px; }
-    .kv-on { border-color: var(--link); }
-    .prose .kv-h { font-weight: 650; color: var(--t-primary); }
-    .prose .kv ul { list-style: none; padding: 0; }
-    .prose .kv li { margin-top: 0.35rem; }
-    .kv-arrow { width: 2rem; color: var(--link); }
-    .kv figcaption { grid-column: 1 / -1; text-align: center; font-size: 0.9em; color: var(--t-meta); }
+    /* D A R E, laid out the way the cover does it */
+    .dare { background: var(--aqua); padding: 5rem 0 5.5rem; }
+    .dare h2, .toc-wrap h2, .buy h2, .reader h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .dare .intro { max-width: 40rem; margin-top: 1rem; }
+    .dare ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 3.5rem; }
+    .dare .mark { position: relative; height: 8.5rem; }
+    .dare .mark b { position: absolute; left: 0; bottom: 0; font-weight: 800; font-size: 5.6rem; line-height: 0.85; }
+    .dare .mark i { position: absolute; font-family: var(--hand); font-style: normal; font-size: 1.95rem; line-height: 1; white-space: nowrap; }
+    .dare .mark img { position: absolute; width: auto; }
+    .dare li:nth-child(odd) .mark i { left: 2.9rem; top: 0.1rem; } .dare li:nth-child(odd) .mark img { left: 1rem; top: 0.2rem; height: 3rem; }
+    .dare li:nth-child(even) .mark i { left: 6.2rem; top: 6.6rem; } .dare li:nth-child(even) .mark img { left: 4.6rem; top: 3.3rem; height: 3rem; }
+    .dare li p { margin-top: 1.3rem; max-width: 17rem; font-size: 1rem; line-height: 1.65; }
 
-    .shops { list-style: none !important; padding: 0 !important; border-bottom: 1px solid var(--b-card); }
-    .prose .shops li { margin: 0; border-top: 1px solid var(--b-card); }
-    .prose .shops a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 0; text-decoration: none; font-weight: 600; }
-    .shops span { font-weight: 400; color: var(--t-secondary); text-align: right; }
-    #buy { scroll-margin-top: 88px; }
+    /* Chapter 1, open on the desk */
+    .reader { background: var(--desk); padding: 5.5rem 0 6rem; }
+    .reader .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.6rem 2rem; margin-bottom: 2.4rem; }
+    .spread { position: relative; background: linear-gradient(90deg, #fff 0 42%, #eceff1 49.6%, #d5dbdf 50%, #f0f2f4 50.5%, #fff 57%); box-shadow: 0 1px 0 #b9c6ce, 0 4px 0 -1px #f7f9fa, 0 5px 0 -1px #b9c6ce, 0 22px 40px -12px rgba(30,50,70,0.35); padding: 2.6rem 4.2rem 3.8rem; font-family: var(--serif); }
+    .spread + .spread { margin-top: 2.6rem; }
+    .run { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8rem; text-align: center; font-family: var(--font-sans); font-size: 0.72rem; color: #5b6573; margin-bottom: 2.4rem; }
+    .leaves { columns: 2; column-gap: 8rem; font-size: 1rem; line-height: 1.85; orphans: 2; widows: 2; }
+    .leaves p + p { margin-top: 1.05rem; }
+    .leaves h3 { font-weight: 400; font-size: 1.5rem; line-height: 1.4; text-align: center; padding: 1.6rem 0 2.8rem; break-after: avoid; }
+    .leaves .last { margin-top: 2.4rem !important; text-align: center; font-style: italic; break-inside: avoid; }
+    .kv { break-inside: avoid; margin-bottom: 2rem; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.7; }
+    .kv-row { display: grid; grid-template-columns: 1fr 2.2rem 1fr; gap: 0.7rem; align-items: center; }
+    .kv-row > div { height: 100%; padding: 1rem 0.6rem 1.1rem; text-align: center; color: #fff; background: #5a6577; }
+    .kv-row > div:last-child { background: var(--blue); }
+    .kv ul { list-style: none; margin-top: 0.3rem; } .kv b { font-weight: 700; }
+    .kv figcaption { margin-top: 0.8rem; text-align: center; font-family: var(--serif); font-style: italic; font-size: 0.85rem; }
+    .rights { margin-top: 2rem; font-size: 0.85rem; color: #3b4656; }
 
+    /* Author and call */
+    .talk { background: var(--blue-deep); color: #fff; }
+    .talk .in { display: grid; grid-template-columns: 25rem minmax(0, 1fr); gap: 5rem; align-items: stretch; }
+    .talk img { width: 100%; height: 100%; min-height: 32rem; object-fit: cover; object-position: 50% 20%; }
+    .talk .say { align-self: center; padding: 4.5rem 0; }
+    .talk h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.9rem, 3.8vw, 3.1rem); line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+    .talk p { margin-top: 1.4rem; max-width: 34rem; }
+    .talk .acts { align-items: center; gap: 1rem 1.8rem; }
+    .talk .acts a:not(.btn) { color: #fff; }
+    .talk .who { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid rgba(255,255,255,0.3); font-size: 0.95rem; }
+
+    /* Contents and shops */
+    .end { padding: 6rem 0; }
+    .end .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4rem 6rem; align-items: start; }
+    .toc { list-style: none; margin-top: 1.8rem; font-family: var(--serif); font-size: 1rem; }
+    .toc li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.42rem 0; line-height: 1.5; }
+    .toc .n { flex: 0 0 1.7rem; color: var(--blue); } .toc .d { flex: 1; min-width: 1rem; border-bottom: 2px dotted #a9b7c2; transform: translateY(-0.25em); }
+    .buy { scroll-margin-top: 84px; }
+    .buy ul { list-style: none; margin-top: 1.8rem; display: grid; gap: 0.8rem; }
+    .buy .btn { display: flex; justify-content: space-between; gap: 1rem; background: var(--ink); border-color: var(--ink); color: #fff; }
+    .buy .btn:hover { background: var(--blue); border-color: var(--blue); }
+    .buy .btn span { font-weight: 400; }
+    .buy p { margin-top: 1.4rem; color: var(--soft); font-size: 0.95rem; }
+
+    @media (max-width: 1100px) {
+      .book { width: 17rem; }
+      .open-sec .in { column-gap: 2rem; }
+      .spread { padding-inline: 2.6rem; } .leaves, .run { column-gap: 5.2rem; }
+      .talk .in { grid-template-columns: 18rem minmax(0, 1fr); gap: 3rem; }
+      .dare ol { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 800px) {
-      .book-hero { padding: 2.2rem 0 2.8rem; margin-bottom: 2.5rem; }
-      .book-hero .wrap-wide { grid-template-columns: 1fr; max-width: var(--measure); }
-      .book-cover { width: 12rem; margin: 0 auto; }
+      .open-sec .in { grid-template-columns: 1fr; padding-top: 2.6rem; }
+      .open-copy { display: contents; }
+      h1 { font-size: clamp(2.9rem, 15.5vw, 5.6rem); order: 1; } .sub { order: 2; } .book { order: 3; } .lede { order: 4; } .acts { order: 5; }
+      .open-sec .acts { padding-bottom: 3.2rem; }
+      .book { width: 13.5rem; margin: 2.4rem auto 0.8rem; }
+      .back { padding: 4rem 0; } .back .in, .end .in { grid-template-columns: 1fr; }
+      .dare, .reader, .end { padding-block: 3.8rem; }
+      .spread { background: #fff; box-shadow: none; padding: 0 1.4rem; margin-inline: -0.6rem; }
+      .spread + .spread { margin-top: 0; padding-top: 1.05rem; }
+      .spread:first-of-type { padding-top: 1rem; } .spread:last-of-type { padding-bottom: 2.4rem; }
+      .run { display: none; } .leaves { columns: 1; } .kv { margin-top: 1.4rem; }
+      .talk .in { grid-template-columns: 1fr; gap: 0; width: 100%; }
+      .talk img { min-height: 0; aspect-ratio: 1; } .talk .say { padding: 2.8rem 1.5rem 3.4rem; }
     }
     @media (max-width: 520px) {
-      .btn-book { width: 100%; }
-      .prose .toc li { grid-template-columns: 1fr; }
-      .kv { grid-template-columns: 1fr; }
-      .kv-arrow { transform: rotate(90deg); margin: 0 auto; }
-      .chapter { margin-left: -0.8rem; margin-right: -0.8rem; padding-top: 2rem; }
+      .dare ol { grid-template-columns: 1fr; gap: 2.6rem; }
+      .btn { width: 100%; } .dare li p { max-width: none; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 
   <script type="application/ld+json">
@@ -199,147 +273,162 @@
 </head>
 <body>
 
-  <header class="book-hero">
-    <div class="wrap-wide">
-      <div>
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-        </nav>
-        <h1 class="book-title">Certified and Clueless</h1>
-        <p class="book-sub">From Knowing the Vulnerability to Understanding It</p>
-        <p class="book-lede">You can name the vulnerability and pass the exam, then sit in front of a real application and not know where to look. I wrote this book about why that happens and what closes the gap.</p>
-        <div class="book-actions">
-          <a class="btn-book main" href="#chapter-1" data-sg-placement="book-read">Read Chapter 1 free</a>
-          <a class="btn-book alt" href="#buy" data-sg-placement="book-buy-jump">Buy the paperback</a>
+  <main>
+    <header class="open-sec on-blue">
+      <div class="net"></div>
+      <div class="in">
+        <div class="open-copy">
+          <h1>Certified and Clueless</h1>
+          <p class="sub">From Knowing the Vulnerability to Understanding It</p>
+          <p class="lede">You can name the vulnerability and pass the exam, then sit in front of a real application and not know where to look. I wrote this book about why that happens and what closes the gap.</p>
+          <div class="acts">
+            <a class="btn solid" href="#chapter-1" data-sg-placement="book-read">Read Chapter 1</a>
+            <a class="btn open" href="#buy" data-sg-placement="book-buy-jump">Buy the paperback</a>
+          </div>
         </div>
-        <p class="book-facts">By Sarath G. First edition, 2026. 16 chapters. ISBN 978-93-6038-126-4.</p>
+        <div class="book"><div class="book-3d"><span class="spine" aria-hidden="true"></span><img class="front" src="/assets/book-cover.webp" width="680" height="1020" alt="Front cover of Certified and Clueless by Sarath G" /></div></div>
       </div>
-      <img class="book-cover" src="/assets/book-cover.webp" width="680" height="1020" alt="Front cover of Certified and Clueless by Sarath G" />
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap">
-    <article class="prose">
-
-      <h2 style="margin-top:0">What the book argues</h2>
-      <p>People don't freeze on a real target because they lack talent or effort. They freeze because of how they were trained: categories, checklists and labs that point at the answer. Understanding comes from taking a system apart, attacking it, watching the same attack fail against a fixed version, and then seeing it from the defender's side.</p>
-      <p>The book calls that sequence <a href="/dare.html">DARE</a>: Deconstruct, Attack, Remediate, Exchange. It isn't a certification guide or a set of attack tutorials, and it isn't against certifications. They have value. They just aren't the same thing as understanding.</p>
-
-      <h2>Who it is for</h2>
-      <p><strong>Learners</strong> who have the certificates and still don't feel ready for a live application. It shows you what real understanding looks like, and how to tell when you have it.</p>
-      <p><strong>Trainers</strong> whose learners finish the exercises, pass the assessment, and may still not have understood. It gives you a way to structure sessions inside the syllabus you already teach.</p>
-
-      <h2>What is inside</h2>
-      <ol class="toc">
-        <li><span class="n">Chapters 1–2</span><span>Where the gap comes from, and what years of training rooms showed me</span></li>
-        <li><span class="n">Chapters 3–7</span><span>The DARE Framework and its four stages: Deconstruct, Attack, Remediate, Exchange</span></li>
-        <li><span class="n">Chapters 8–11</span><span>DARE applied to SQL injection, missing rate limits, IDOR and XSS</span></li>
-        <li><span class="n">Chapters 12–15</span><span>For trainers: building lab environments, reading the room, short sessions, and training other trainers</span></li>
-        <li><span class="n">Chapter 16</span><span>Where to start with your own next session</span></li>
-      </ol>
-      <p>The worked examples use VulnShop, one of my free labs. It now comes as part of <a href="/pandora.html">Pandora</a>, so you can follow along.</p>
-
-      <section class="chapter" id="chapter-1" aria-labelledby="ch1-h">
-        <p class="ch-kicker">Chapter 1, in full. 6 min read</p>
-        <h2 id="ch1-h">The instruction problem</h2>
-        <div class="ch-body">
-        <p>The first time I noticed it, I thought it was the person.</p>
-        <p>He was a cybersecurity engineer for the defence department of a country in the Middle East. Three years in the domain. Government work, which means vetting, which means he was not someone who had slipped through. When I started the session, I asked him to walk me through how he would approach a web application, not exploit it, just map it. Understand it. Tell me what he sees.</p>
-        <p>He knew the terminology. He could name the vulnerability classes, cite the frameworks, describe the attack categories. But when I asked him to sit with the application and find something real, the fluency stopped. He was not slow. He was not careless. He simply had no instinct for where to look, because no one had ever made him look.</p>
-        <p>I told myself it was an individual thing. Some people learn differently.</p>
-        <p>Then I was in West Africa, training a room of application developers and security engineers at a central bank. Different continent, different sector, different stakes. Same pattern. The knowledge was there – OWASP, secure coding principles, vulnerability taxonomy but the moment I asked them to think like the person trying to break what they had built, something went blank. The other side of the equation did not exist for them.</p>
-        <p>Then Southeast Asia. A team of security engineers and managers at a commercial bank. All of them certified, experienced but with the same gap.</p>
-        <p>By that point I had stopped calling it an individual problem.</p>
-        <p>This was not about the people in those rooms. The people in those rooms were good at their jobs, credentialled by the industry, selected by institutions that take security seriously. What they had in common was not a personal failing. What they had in common was how they had been trained.</p>
-        <p>At first I thought it was fundamentals. Lack of proper hands-on experience. The kind of thing you fix by adding more practice, more labs, more time with real tools.</p>
-        <p>But that explanation started breaking down when I looked more carefully at what was actually happening.</p>
-        <p>These were not people who couldn’t do their jobs. Many of them were running penetration tests every week. They knew OWASP. They knew CIS benchmarks, NIST standards, ISO frameworks. They were not guessing – they were following structured, industry-recognised methodology and doing it correctly.</p>
-        <p>The gap was somewhere else entirely.</p>
-        <p>Ask them why a SQL injection works – not what it is, not where to look for it, but why the database behaves the way it does when you send that input – and the answer would slow down. Ask them what an analyst on the other side would see in the logs when that attack runs, and the room would go quiet. Ask them about a vulnerability that sits outside the standards they follow, something that doesn’t appear on any list, and you would often get nothing at all.</p>
-        <p>They knew how to follow the map. They had never learned to read the terrain.</p>
-        <p>The certifications taught categories. The courses taught checklists. The standards told them where to look and what to call what they found. But the understanding underneath – why vulnerabilities exist, how they behave, what they look like from the other side, what happens in the space the standards don’t cover – that had never been part of the training.</p>
-        <p>And the people who had it? The ones who could sit with an unknown system and actually find something the checklist didn’t point them to? Almost always, they were the ones who had gone beyond the training. Self-taught. Forums, communities, building things and breaking them on their own time. People who had never waited for a course to tell them what to try next.</p>
-        <p>That pattern told me something the credentials didn’t.</p>
-        <p>The gap wasn’t about ability. It wasn’t about effort. It tracked with one thing: how people had been trained.</p>
-        <p>The question was no longer why the gap existed. The question was why the training had been designed in a way that guaranteed it.</p>
-        <p>The training industry did not arrive here by accident. But it did not arrive here by design either. It arrived here because of how the incentives stacked up, quietly, over time.</p>
-        <p>Certifications are built around bodies of knowledge. The broader the certification, the more that knowledge has to cover. More domains, more topics, more pages. The time available to deliver it does not grow at the same rate. What grows is the pressure to complete – to get through the material, tick the objectives, prepare the candidate for the exam. The curriculum drives the clock. The learner follows.</p>
-        <p>In that environment, depth is the first casualty. You cannot spend three hours on why a vulnerability behaves the way it does when you have fourteen more topics before the week ends. You move. You cover. You complete.</p>
-        <p>The commercial structure reinforces this. Security knowledge has been divided into products – offensive, defensive, forensic, compliance. Each has its own certification, its own training path, its own market. That division makes business sense. It also means a professional who wants both perspectives has to buy both products, complete both programmes, invest twice. Most don’t. Most are sent by their organisations to complete one thing, get the credential, and return to work.</p>
-        <p>The standards are improving. The push toward hands-on training is real and it is the right direction. But hands-on without the conceptual foundation underneath it produces a different kind of incomplete. A learner can execute the technique without understanding why it works. They can find the vulnerability the lab told them to find without developing the instinct to find the one it didn’t mention. The practical skill is there. The helicopter view – what is this system actually doing, where are its real boundaries, what would someone with no checklist look for – is still missing.</p>
-        <p>None of this is a failure of intent. The people who built these programmes wanted to produce capable security professionals. The organisations that send their teams through them want the same thing. The gap is not in the wanting. It is in what the structure makes possible.</p>
-        <p>And the structure, as it stands, makes understanding optional.</p>
-        <figure class="kv" aria-labelledby="fig1">
-          <div class="kv-col">
-            <p class="kv-h">Knowledge</p>
-            <ul><li>SQLi</li><li>XSS</li><li>IDOR</li><li>Rate limiting</li><li>OWASP Top 10</li></ul>
-          </div>
-          <svg class="kv-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
-          <div class="kv-col kv-on">
-            <p class="kv-h">Understanding</p>
-            <ul><li>Why it works</li><li>How it breaks</li><li>How it is fixed</li><li>What defenders see</li><li>What attackers see</li></ul>
-          </div>
-          <figcaption id="fig1">Figure 1. Knowledge vs Understanding</figcaption>
-        </figure>
-        <p>I kept training.</p>
-        <p>Not because the gap was solvable with more slides or better labs or longer sessions. I kept training because I had seen what learning actually looks like when it works. Not the completion of a curriculum. Not a score on an assessment. Not a certificate with someone’s name on it.</p>
-        <p>The real thing is quieter than that. It is the moment a professional who has been staring at an application for twenty minutes suddenly sees it. Not the vulnerability the exercise told them to find – something else, something adjacent, something that wasn’t on the list. And they stop, and they look up, and you can see that they are not thinking about the exercise anymore. They are thinking about every system they have ever worked on.</p>
-        <p>That moment does not happen because of a leaderboard. It does not happen because a promotion depends on it. It happens because something in the training created the conditions for genuine understanding – and the understanding, when it arrives, has its own satisfaction. Its own weight. You cannot fake it and you cannot manufacture it with a multiple choice question.</p>
-        <p>What I kept seeing in those rooms – Middle East, West Africa, Southeast Asia, and every room before and after – was not a failure of the people sitting in them. It was the absence of that moment. Professionals who had completed everything the industry asked of them and had never once experienced what it actually feels like to understand something from the inside.</p>
-        <p class="ch-end">That is what I wanted to change. Not the certification. Not the standard. Not the vendor or the curriculum or the exam. Just that. The experience of actually learning.</p>
+    <section class="back" aria-label="From the back cover">
+      <div class="in">
+        <blockquote>“They knew how to follow the map. They had never learned to read the terrain.”</blockquote>
+        <div>
+          <p>This book is for the learner who has the certificates and still feels the gap in front of a real system, and for the trainer who knows something isn’t landing, even when the material is right.</p>
+          <p>It isn’t a certification guide, and it isn’t against certifications.</p>
         </div>
-        <p class="ch-rights">From <em>Certified and Clueless</em>. © 2026 Sarath G. All rights reserved. Please share the link to this page instead of copying the text.</p>
-      </section>
+      </div>
+    </section>
 
-      <aside class="call-box" aria-label="Free call">
-        <p class="call-box-title">Did you recognise yourself in this chapter?</p>
-        <p>Tell me what you have studied and where it stops working. In 15 minutes I will tell you what I would do next, and whether mentorship is worth it for you.</p>
-        <div class="call-box-actions">
-          <a class="call-box-main" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-book" target="_blank" rel="noopener" data-sg-placement="post-call">Book a free 15-minute call</a>
-          <a class="call-box-alt" href="/services/corporate-training.html" data-sg-placement="book-corporate">Training a team? See corporate training</a>
+    <section class="dare" aria-labelledby="dare-h">
+      <div class="in">
+        <h2 id="dare-h">The four letters on the cover</h2>
+        <p class="intro">DARE is the way of teaching I kept returning to in training rooms. The book explains each stage, then works through SQL injection, missing rate limits, IDOR and XSS. <a href="/dare.html">More about DARE</a></p>
+        <ol>
+          <li><div class="mark"><b aria-hidden="true">D</b><img src="/assets/book/arrow-1.webp" alt="" /><i>Deconstruct</i></div><p>Learn what the system is and what it trusts before you touch it.</p></li>
+          <li><div class="mark"><b aria-hidden="true">A</b><img src="/assets/book/arrow-3.webp" alt="" /><i>Attack</i></div><p>Break it yourself, then try a target where the same steps don’t work.</p></li>
+          <li><div class="mark"><b aria-hidden="true">R</b><img src="/assets/book/arrow-1.webp" alt="" /><i>Remediate</i></div><p>Run the same attack on the fixed version and watch it fail.</p></li>
+          <li><div class="mark"><b aria-hidden="true">E</b><img src="/assets/book/arrow-3.webp" alt="" /><i>Exchange</i></div><p>Change seats, and see your own attack arrive in the logs.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reader" id="chapter-1" aria-labelledby="read-h">
+      <div class="in">
+        <div class="top"><h2 id="read-h">Read the first chapter</h2><p>All of it, about six minutes</p></div>
+        <div class="spread">
+          <div class="run" aria-hidden="true"><span>CERTIFIED AND CLUELESS</span><span>CHAPTER 1: THE INSTRUCTION PROBLEM</span></div>
+          <div class="leaves">
+            <h3 id="ch1-h">Chapter 1: The instruction problem</h3>
+            <p>The first time I noticed it, I thought it was the person.</p>
+            <p>He was a cybersecurity engineer for the defence department of a country in the Middle East. Three years in the domain. Government work, which means vetting, which means he was not someone who had slipped through. When I started the session, I asked him to walk me through how he would approach a web application, not exploit it, just map it. Understand it. Tell me what he sees.</p>
+            <p>He knew the terminology. He could name the vulnerability classes, cite the frameworks, describe the attack categories. But when I asked him to sit with the application and find something real, the fluency stopped. He was not slow. He was not careless. He simply had no instinct for where to look, because no one had ever made him look.</p>
+            <p>I told myself it was an individual thing. Some people learn differently.</p>
+            <p>Then I was in West Africa, training a room of application developers and security engineers at a central bank. Different continent, different sector, different stakes. Same pattern. The knowledge was there – OWASP, secure coding principles, vulnerability taxonomy but the moment I asked them to think like the person trying to break what they had built, something went blank. The other side of the equation did not exist for them.</p>
+            <p>Then Southeast Asia. A team of security engineers and managers at a commercial bank. All of them certified, experienced but with the same gap.</p>
+            <p>By that point I had stopped calling it an individual problem.</p>
+            <p>This was not about the people in those rooms. The people in those rooms were good at their jobs, credentialled by the industry, selected by institutions that take security seriously. What they had in common was not a personal failing. What they had in common was how they had been trained.</p>
+            <p>At first I thought it was fundamentals. Lack of proper hands-on experience. The kind of thing you fix by adding more practice, more labs, more time with real tools.</p>
+            <p>But that explanation started breaking down when I looked more carefully at what was actually happening.</p>
+            <p>These were not people who couldn’t do their jobs. Many of them were running penetration tests every week. They knew OWASP. They knew CIS benchmarks, NIST standards, ISO frameworks. They were not guessing – they were following structured, industry-recognised methodology and doing it correctly.</p>
+            <p>The gap was somewhere else entirely.</p>
+            <p>Ask them why a SQL injection works – not what it is, not where to look for it, but why the database behaves the way it does when you send that input – and the answer would slow down. Ask them what an analyst on the other side would see in the logs when that attack runs, and the room would go quiet. Ask them about a vulnerability that sits outside the standards they follow, something that doesn’t appear on any list, and you would often get nothing at all.</p>
+            <p>They knew how to follow the map. They had never learned to read the terrain.</p>
+          </div>
         </div>
-      </aside>
+        <div class="spread">
+          <div class="run" aria-hidden="true"><span>CERTIFIED AND CLUELESS</span><span>CHAPTER 1: THE INSTRUCTION PROBLEM</span></div>
+          <div class="leaves">
+            <p>The certifications taught categories. The courses taught checklists. The standards told them where to look and what to call what they found. But the understanding underneath – why vulnerabilities exist, how they behave, what they look like from the other side, what happens in the space the standards don’t cover – that had never been part of the training.</p>
+            <p>And the people who had it? The ones who could sit with an unknown system and actually find something the checklist didn’t point them to? Almost always, they were the ones who had gone beyond the training. Self-taught. Forums, communities, building things and breaking them on their own time. People who had never waited for a course to tell them what to try next.</p>
+            <p>That pattern told me something the credentials didn’t.</p>
+            <p>The gap wasn’t about ability. It wasn’t about effort. It tracked with one thing: how people had been trained.</p>
+            <p>The question was no longer why the gap existed. The question was why the training had been designed in a way that guaranteed it.</p>
+            <p>The training industry did not arrive here by accident. But it did not arrive here by design either. It arrived here because of how the incentives stacked up, quietly, over time.</p>
+            <p>Certifications are built around bodies of knowledge. The broader the certification, the more that knowledge has to cover. More domains, more topics, more pages. The time available to deliver it does not grow at the same rate. What grows is the pressure to complete – to get through the material, tick the objectives, prepare the candidate for the exam. The curriculum drives the clock. The learner follows.</p>
+            <p>In that environment, depth is the first casualty. You cannot spend three hours on why a vulnerability behaves the way it does when you have fourteen more topics before the week ends. You move. You cover. You complete.</p>
+            <p>The commercial structure reinforces this. Security knowledge has been divided into products – offensive, defensive, forensic, compliance. Each has its own certification, its own training path, its own market. That division makes business sense. It also means a professional who wants both perspectives has to buy both products, complete both programmes, invest twice. Most don’t. Most are sent by their organisations to complete one thing, get the credential, and return to work.</p>
+            <p>The standards are improving. The push toward hands-on training is real and it is the right direction. But hands-on without the conceptual foundation underneath it produces a different kind of incomplete. A learner can execute the technique without understanding why it works. They can find the vulnerability the lab told them to find without developing the instinct to find the one it didn’t mention. The practical skill is there. The helicopter view – what is this system actually doing, where are its real boundaries, what would someone with no checklist look for – is still missing.</p>
+            <p>None of this is a failure of intent. The people who built these programmes wanted to produce capable security professionals. The organisations that send their teams through them want the same thing. The gap is not in the wanting. It is in what the structure makes possible.</p>
+            <p>And the structure, as it stands, makes understanding optional.</p>
+          </div>
+        </div>
+        <div class="spread">
+          <div class="run" aria-hidden="true"><span>CERTIFIED AND CLUELESS</span><span>CHAPTER 1: THE INSTRUCTION PROBLEM</span></div>
+          <div class="leaves">
+            <figure class="kv">
+            <div class="kv-row">
+              <div><b>Knowledge</b><ul><li>SQLi</li><li>XSS</li><li>IDOR</li><li>Rate limiting</li><li>OWASP Top 10</li></ul></div>
+              <svg viewBox="0 0 48 24" fill="currentColor" aria-hidden="true"><path d="M0 10h32V3l16 9-16 9v-7H0z"/></svg>
+              <div><b>Understanding</b><ul><li>Why it works</li><li>How it breaks</li><li>How it is fixed</li><li>What defenders see</li><li>What attackers see</li></ul></div>
+            </div>
+            <figcaption>Figure 1. Knowledge vs Understanding</figcaption>
+          </figure>
+            <p>I kept training.</p>
+            <p>Not because the gap was solvable with more slides or better labs or longer sessions. I kept training because I had seen what learning actually looks like when it works. Not the completion of a curriculum. Not a score on an assessment. Not a certificate with someone’s name on it.</p>
+            <p>The real thing is quieter than that. It is the moment a professional who has been staring at an application for twenty minutes suddenly sees it. Not the vulnerability the exercise told them to find – something else, something adjacent, something that wasn’t on the list. And they stop, and they look up, and you can see that they are not thinking about the exercise anymore. They are thinking about every system they have ever worked on.</p>
+            <p>That moment does not happen because of a leaderboard. It does not happen because a promotion depends on it. It happens because something in the training created the conditions for genuine understanding – and the understanding, when it arrives, has its own satisfaction. Its own weight. You cannot fake it and you cannot manufacture it with a multiple choice question.</p>
+            <p>What I kept seeing in those rooms – Middle East, West Africa, Southeast Asia, and every room before and after – was not a failure of the people sitting in them. It was the absence of that moment. Professionals who had completed everything the industry asked of them and had never once experienced what it actually feels like to understand something from the inside.</p>
+            <p class="last">That is what I wanted to change. Not the certification. Not the standard. Not the vendor or the curriculum or the exam. Just that. The experience of actually learning.</p>
+          </div>
+        </div>
+        <p class="rights">© 2026 Sarath G. All rights reserved. Please share the link to this page instead of copying the text.</p>
+      </div>
+    </section>
 
-      <h2 id="buy">Buy the paperback</h2>
-      <ul class="shops">
-        <li><a href="https://store.pothi.com/book/sarath-g-certified-and-clueless/" target="_blank" rel="noopener" data-sg-placement="book-buy">Pothi <span>India</span></a></li>
-        <li><a href="https://www.amazon.co.uk/Certified-Clueless-Knowing-Vulnerability-Understanding/dp/9360381268" target="_blank" rel="noopener" data-sg-placement="book-buy">Amazon UK <span>United Kingdom</span></a></li>
-        <li><a href="https://www.booktopia.com.au/certified-and-clueless-sarath-g/book/9789360381264.html" target="_blank" rel="noopener" data-sg-placement="book-buy">Booktopia <span>Australia</span></a></li>
-      </ul>
-      <p>Each shop sets its own price and delivery. Somewhere else? Search for ISBN 9789360381264.</p>
-    </article>
+    <section class="talk on-blue" aria-labelledby="talk-h">
+      <div class="in">
+        <img src="/assets/book/sarath-g.webp" width="600" height="800" alt="Sarath G speaking at a lectern" loading="lazy" />
+        <div class="say">
+          <h2 id="talk-h">Did you recognise yourself in that chapter?</h2>
+          <p>Tell me what you have studied and where it stops working. In 15 minutes I will tell you what I would do next, and whether mentorship is worth it for you.</p>
+          <div class="acts">
+            <a class="btn solid" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-book" target="_blank" rel="noopener" data-sg-placement="post-call">Book a free 15-minute call</a>
+            <a href="/services/corporate-training.html" data-sg-placement="book-corporate">Training a team?</a>
+          </div>
+          <p class="who">Sarath G is an application security consultant and trainer, with 9+ years of experience and 1,600+ hours of instruction across 10+ countries.</p>
+        </div>
+      </div>
+    </section>
 
-<nav class="sg-related" aria-label="Related pages">
-<style id="sg-related-css">
-/* sg-related: plain-HTML cross-links (crawlable without JS). Dark base, html.light override, same convention as navbar.js. */
-.sg-related{max-width:900px;margin:56px auto 40px;padding:0 20px;box-sizing:border-box;font-family:Inter,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
-.sg-related .sgr-box{background:#111418;border:1px solid #262b33;border-radius:16px;padding:24px 26px}
-.sg-related .sgr-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a1;margin:0 0 14px}
-.sg-related ul{list-style:none;margin:0;padding:0;display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.sg-related li a{display:block;color:#e6e9ee;font-weight:600;font-size:16px;text-decoration:none}
-.sg-related li a:hover{color:#4fffb0}
-.sg-related li span{display:block;color:#9aa3ad;font-size:14px;margin-top:2px}
-.sg-related .sgr-foot{margin:18px 0 0;padding-top:14px;border-top:1px solid #262b33;font-size:14px;color:#9aa3ad}
-.sg-related .sgr-foot a{color:#4fffb0;font-weight:600;text-decoration:none}
-.sg-related .sgr-foot a:hover{text-decoration:underline}
-html.light .sg-related .sgr-box{background:#f6f7f9;border-color:#d9dde3}
-html.light .sg-related .sgr-title{color:#5b6572}
-html.light .sg-related li a{color:#14171b}
-html.light .sg-related li a:hover,html.light .sg-related .sgr-foot a{color:#0b6b4a}
-html.light .sg-related li span,html.light .sg-related .sgr-foot{color:#4b5563}
-html.light .sg-related .sgr-foot{border-color:#d9dde3}
-</style>
-  <div class="sgr-box">
-    <p class="sgr-title">Keep going</p>
-    <ul>
-      <li><a href="/dare.html">The DARE Framework</a><span>The four stages from the book, explained</span></li>
-      <li><a href="/blog/certified-not-capable.html">Certified, but stuck on live targets?</a><span>How to practise, mostly with free labs</span></li>
-      <li><a href="/pandora.html">Pandora lab</a><span>Includes VulnShop, the store used in the book</span></li>
-    </ul>
-    <p class="sgr-foot">For trainers: <a href="https://dare.sarathg.me/">free DARE worksheets and planning tool</a></p>
-  </div>
-</nav>
-</main>
+    <section class="end">
+      <div class="in">
+        <div class="toc-wrap">
+          <h2>Contents</h2>
+          <ol class="toc">
+            <li><span class="n"></span><span class="t">Preface</span><span class="d" aria-hidden="true"></span><span class="p">ii</span></li>
+            <li><span class="n"></span><span class="t">Introduction</span><span class="d" aria-hidden="true"></span><span class="p">1</span></li>
+            <li><span class="n">1</span><span class="t">The instruction problem</span><span class="d" aria-hidden="true"></span><span class="p">3</span></li>
+            <li><span class="n">2</span><span class="t">Decade of watching people learn</span><span class="d" aria-hidden="true"></span><span class="p">9</span></li>
+            <li><span class="n">3</span><span class="t">DARE – The Framework</span><span class="d" aria-hidden="true"></span><span class="p">13</span></li>
+            <li><span class="n">4</span><span class="t">Deconstruct</span><span class="d" aria-hidden="true"></span><span class="p">21</span></li>
+            <li><span class="n">5</span><span class="t">Attack</span><span class="d" aria-hidden="true"></span><span class="p">25</span></li>
+            <li><span class="n">6</span><span class="t">Remediate</span><span class="d" aria-hidden="true"></span><span class="p">29</span></li>
+            <li><span class="n">7</span><span class="t">Exchange</span><span class="d" aria-hidden="true"></span><span class="p">34</span></li>
+            <li><span class="n">8</span><span class="t">Application of DARE – SQL Injection</span><span class="d" aria-hidden="true"></span><span class="p">39</span></li>
+            <li><span class="n">9</span><span class="t">Application of DARE – No Rate Limiting</span><span class="d" aria-hidden="true"></span><span class="p">46</span></li>
+            <li><span class="n">10</span><span class="t">Application of DARE – IDOR</span><span class="d" aria-hidden="true"></span><span class="p">53</span></li>
+            <li><span class="n">11</span><span class="t">Application of DARE – XSS</span><span class="d" aria-hidden="true"></span><span class="p">61</span></li>
+            <li><span class="n">12</span><span class="t">Building environments that teach</span><span class="d" aria-hidden="true"></span><span class="p">67</span></li>
+            <li><span class="n">13</span><span class="t">Reading the room</span><span class="d" aria-hidden="true"></span><span class="p">75</span></li>
+            <li><span class="n">14</span><span class="t">DARE under pressure</span><span class="d" aria-hidden="true"></span><span class="p">82</span></li>
+            <li><span class="n">15</span><span class="t">Scaling DARE</span><span class="d" aria-hidden="true"></span><span class="p">89</span></li>
+            <li><span class="n">16</span><span class="t">For the practitioner reading this</span><span class="d" aria-hidden="true"></span><span class="p">97</span></li>
+          </ol>
+        </div>
+        <div class="buy" id="buy">
+          <h2>Buy the paperback</h2>
+          <ul>
+            <li><a class="btn" href="https://store.pothi.com/book/sarath-g-certified-and-clueless/" target="_blank" rel="noopener" data-sg-placement="book-buy">Pothi <span>India</span></a></li>
+            <li><a class="btn" href="https://www.amazon.co.uk/Certified-Clueless-Knowing-Vulnerability-Understanding/dp/9360381268" target="_blank" rel="noopener" data-sg-placement="book-buy">Amazon <span>United Kingdom</span></a></li>
+            <li><a class="btn" href="https://www.booktopia.com.au/certified-and-clueless-sarath-g/book/9789360381264.html" target="_blank" rel="noopener" data-sg-placement="book-buy">Booktopia <span>Australia</span></a></li>
+          </ul>
+          <p>First edition, 2026. 6 × 9 inches, 113 pages. Anywhere else, ask for ISBN 978-93-6038-126-4.</p>
+          <p>The examples use VulnShop, which is free to run with my <a href="/pandora.html">Pandora lab</a>. Trainers can use the <a href="https://dare.sarathg.me/">free DARE worksheets</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script src="/navbar.js?v=20261230f" defer></script>
   <script src="/footer.js?v=20270102" defer></script>
