@@ -24,7 +24,7 @@
   <meta property="og:title" content="Certified and Clueless, a book by Sarath G" />
   <meta property="og:description" content="Why certified security people freeze on a real application, and how to fix it. Read Chapter 1 of Certified and Clueless by Sarath G free, no sign-up." />
   <meta property="og:url" content="https://sarathg.me/book/" />
-  <meta property="og:image" content="https://sarathg.me/assets/og/book.png" />
+  <meta property="og:image" content="https://sarathg.me/assets/og/book.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Certified and Clueless, a book by Sarath G" />
@@ -32,7 +32,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Certified and Clueless, a book by Sarath G" />
   <meta name="twitter:description" content="Why certified security people freeze on a real application, and how to fix it. Read Chapter 1 of Certified and Clueless by Sarath G free, no sign-up." />
-  <meta name="twitter:image" content="https://sarathg.me/assets/og/book.png" />
+  <meta name="twitter:image" content="https://sarathg.me/assets/og/book.png?v=2" />
 
   <!-- Theme resolved before first paint so there is no flash of the wrong one.
        navbar.js owns the switch (toggles html.light, stores 'theme' in
@@ -63,11 +63,7 @@
     .btn-book.alt:hover { border-color: var(--link); }
     .book-facts { margin-top: 1.5rem; font-size: 0.85em; color: var(--t-meta); }
 
-    /* The book's own title page, set in type. Not the cover. */
-    .title-page { aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 1.6rem; background: #fbfaf7; color: #1d1d1d; border-radius: 3px 8px 8px 3px; border-left: 7px solid #dc2626; box-shadow: 0 18px 50px rgba(0,0,0,0.35); font-family: 'Source Serif 4', Georgia, serif; }
-    .title-page b { font-weight: 600; font-size: 1.65rem; line-height: 1.2; }
-    .title-page i { margin-top: 0.9rem; font-size: 1rem; line-height: 1.45; }
-    .title-page span { margin-top: 3.2rem; font-size: 1rem; }
+    .book-cover { display: block; width: 100%; height: auto; border-radius: 3px 8px 8px 3px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
 
     .toc { list-style: none; padding: 0 !important; }
     .prose .toc li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1.2rem; margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--b-card); }
@@ -99,7 +95,7 @@
     @media (max-width: 800px) {
       .book-hero { padding: 2.2rem 0 2.8rem; margin-bottom: 2.5rem; }
       .book-hero .wrap-wide { grid-template-columns: 1fr; max-width: var(--measure); }
-      .title-page { display: none; }
+      .book-cover { width: 12rem; margin: 0 auto; }
     }
     @media (max-width: 520px) {
       .btn-book { width: 100%; }
@@ -124,7 +120,7 @@
       "mainEntity": {
         "@id": "https://sarathg.me/#certified-and-clueless"
       },
-      "primaryImageOfPage": "https://sarathg.me/assets/og/book.png",
+      "primaryImageOfPage": "https://sarathg.me/assets/og/book.png?v=2",
       "datePublished": "2027-01-02",
       "dateModified": "2027-01-02"
     },
@@ -137,6 +133,7 @@
         "@id": "https://sarathg.me/#sarath"
       },
       "isbn": "9789360381264",
+      "image": "https://sarathg.me/assets/book-cover.jpg",
       "inLanguage": "en",
       "datePublished": "2026",
       "about": [
@@ -217,7 +214,7 @@
         </div>
         <p class="book-facts">By Sarath G. First edition, 2026. 16 chapters. ISBN 978-93-6038-126-4.</p>
       </div>
-      <div class="title-page" aria-hidden="true"><b>Certified and Clueless</b><i>From Knowing the Vulnerability to Understanding It</i><span>Sarath G</span></div>
+      <img class="book-cover" src="/assets/book-cover.webp" width="680" height="1020" alt="Front cover of Certified and Clueless by Sarath G" />
     </div>
   </header>
 
