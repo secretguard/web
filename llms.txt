@@ -52,6 +52,7 @@
 - [How to start in cybersecurity: choose your path](https://sarathg.me/start.html)
 - [Cybersecurity career roadmap: from zero to first job](https://sarathg.me/career-roadmap/)
 - [All labs](https://labs.sarathg.me/)
+- [Certified and Clueless, the book by Sarath G: Chapter 1 free, and where to buy it](https://sarathg.me/book/)
 - [DARE Framework](https://dare.sarathg.me/)
 - [Parallax attack and defend game](https://parallax.sarathg.me/)
 - [Blockchain lab](https://blockchain.sarathg.me/)
