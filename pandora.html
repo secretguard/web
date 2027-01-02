@@ -81,6 +81,7 @@
 }
   </script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lab-path.css?v=20270102">
 <style>
 /* Pandora lab page. Same design as midas.html, with blue as the lab's own colour.
    In results, red means a scanner missed the flaw and green means it found it.
@@ -292,7 +293,7 @@ td:first-child{color:var(--text);font-weight:600}
 <body style="padding-top:64px">
 <script src="navbar.js?v=20261230f" defer></script>
 
-<main>
+<main class="lp-pandora">
 <header class="hero">
   <div class="wrap">
     <div>
@@ -338,6 +339,17 @@ AuthController.php, line 16</pre></div>
     </div>
   </div>
 </header>
+
+<nav class="lp-band" aria-label="The three labs, in order">
+  <div class="lp-in">
+    <p class="lp-title">Three free labs, one path</p>
+    <ol class="lp-steps">
+      <li><a href="/midas.html"><span class="lp-n" aria-hidden="true">1</span><span><b>Attack</b><small>Midas: break a store</small></span></a></li>
+      <li><a href="/aegis.html"><span class="lp-n" aria-hidden="true">2</span><span><b>Fix</b><small>Aegis: repair the code</small></span></a></li>
+      <li><span class="lp-here" aria-current="page"><span class="lp-n" aria-hidden="true">3</span><span><b>Automate</b><small>Pandora: scan for flaws</small></span></span></li>
+    </ol>
+  </div>
+</nav>
 
 <div class="layout">
 <nav class="toc" aria-label="On this page">
@@ -581,6 +593,13 @@ Ship to: Alice Johnson
   <p><strong>The two tools overlap very little.</strong> Only the CSRF weakness showed up in both lists. That's why teams run both.</p>
   <p><strong>The rest needs a person.</strong> Whether Bob may see order 1 is a rule about the business. A scanner can't know it, and a tester has to ask.</p>
   <p>Next, practise writing one of these up. <a href="/sample-review/">See a finding, reviewed and corrected</a>.</p>
+  <div class="lp-next">
+    <h3>Last step: talk it through with me</h3>
+    <p>You have reached the end of the path: attack, fix, automate. Book a free 15-minute call, tell me what you finished and where you got stuck, and I will tell you what I would learn next in your place.</p>
+    <div class="lp-act">
+      <a class="lp-btn" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-lab-path-pandora" data-sg-placement="lab-path-call">Book a free 15-minute call</a>
+    </div>
+  </div>
 </section>
 
 <section id="manage">
@@ -649,8 +668,6 @@ docker compose up -d</div></div>
 <nav class="sg-related" aria-label="Related pages">
   <h2>Keep going</h2>
   <ul>
-    <li><a href="/midas.html">API security lab (Midas)</a><span>Break BOLA, JWT and auth flaws in a real app</span></li>
-    <li><a href="/aegis.html">Secure coding lab (Aegis)</a><span>Find seven flaws in a store, then fix the code</span></li>
     <li><a href="/services/application-security.html">Application security consulting</a><span>How this looks when it is your job</span></li>
     <li><a href="/blog/it-to-cybersecurity.html">From IT support to cybersecurity</a><span>What transfers, what you build from scratch</span></li>
   </ul>

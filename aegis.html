@@ -39,6 +39,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lab-path.css?v=20270102">
 <style>
 :root {
   --bg:#0b0d12; --surface:#141821; --surface2:#1c212c;
@@ -417,7 +418,7 @@ code.inline{ font-size:0.88em; padding:0.14rem 0.5rem; border-radius:5px; }
 <body style="padding-top:64px">
 <script src="navbar.js?v=20261230f" defer></script>
 
-<main>
+<main class="lp-aegis">
 <!-- HERO -->
 <div class="hero">
   <div class="hero-dots"></div>
@@ -440,6 +441,17 @@ code.inline{ font-size:0.88em; padding:0.14rem 0.5rem; border-radius:5px; }
     <div><div class="stat-n">free</div><div class="stat-l">forever</div></div>
   </div>
 </div>
+
+<nav class="lp-band" aria-label="The three labs, in order">
+  <div class="lp-in">
+    <p class="lp-title">Three free labs, one path</p>
+    <ol class="lp-steps">
+      <li><a href="/midas.html"><span class="lp-n" aria-hidden="true">1</span><span><b>Attack</b><small>Midas: break a store</small></span></a></li>
+      <li><span class="lp-here" aria-current="page"><span class="lp-n" aria-hidden="true">2</span><span><b>Fix</b><small>Aegis: repair the code</small></span></span></li>
+      <li><a href="/pandora.html"><span class="lp-n" aria-hidden="true">3</span><span><b>Automate</b><small>Pandora: scan for flaws</small></span></a></li>
+    </ol>
+  </div>
+</nav>
 
 <!-- WHY -->
 <section class="section" id="about">
@@ -837,14 +849,20 @@ for e in cart_data:
     </table>
   </div>
   <div class="callout info" style="margin-top:1.5rem"><span class="callout-icon">ℹ</span><span><strong>Want more?</strong> The store still has a cross-site request forgery gap on the "add to cart" action and ships one deliberately outdated dependency. Finding and fixing those, with the pattern above, is a good next exercise.</span></div>
+  <div class="lp-next">
+    <h3>Next: let the tools look</h3>
+    <p>You found these flaws by hand. In Pandora you run two scanners, SonarQube and ZAP, on a vulnerable shop and see which flaws they catch and which they miss.</p>
+    <div class="lp-act">
+      <a class="lp-btn" href="/pandora.html">Go to step 3, Pandora</a>
+      <a class="lp-call" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-lab-path-aegis" data-sg-placement="lab-path-call">Stuck? Book a free 15-minute call</a>
+    </div>
+  </div>
 </section>
 
 <nav class="sg-related" aria-label="Related pages">
   <div class="sgr-box">
     <p class="sgr-title">Keep going</p>
     <ul>
-      <li><a href="/midas.html">API security lab (Midas)</a><span>Break BOLA, JWT and broken auth in a real API</span></li>
-      <li><a href="/pandora.html">SAST &amp; DAST lab (Pandora)</a><span>Scan, triage and fix code the way AppSec teams do</span></li>
       <li><a href="/sample-review/">A finding, marked</a><span>How a flaw like these should be written up</span></li>
       <li><a href="/blog/developer-qa-to-appsec.html">From developer or QA to AppSec</a><span>Turn fixing flaws into a career move</span></li>
     </ul>
