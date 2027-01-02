@@ -402,6 +402,13 @@ code.inline{ font-size:0.88em; padding:0.14rem 0.5rem; border-radius:5px; }
 /* Warn banner */
 .warn-banner{ font-size:0.98rem; line-height:1.7; border-radius:12px; padding:1.1rem 1.3rem; }
 
+/* Light theme: these use fixed pale text made for dark, so give them dark text */
+html.light .callout.info{ color:#1e40af; }
+html.light .callout.success,html.light .fix .cmp-body{ color:#065f46; }
+html.light .vuln .cmp-body{ color:#9f1239; }
+html.light .warn-banner{ color:#854d0e; }
+html.light .cmd-body{ color:var(--text); }
+
 /* "Keep going" related-links block */
 .sg-related{ max-width:var(--maxw); margin:8px auto 56px; padding:0 2rem; box-sizing:border-box; font-family:var(--body); line-height:1.6; }
 .sg-related .sgr-box{ background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:30px 32px; }
