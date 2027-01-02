@@ -41,6 +41,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lab-path.css?v=20270102">
 <style>
 /* Midas lab page. Gold is the lab's own colour (links, buttons, headings).
    Red always means the vulnerable store, green always means the fixed one.
@@ -263,7 +264,7 @@ td:first-child{color:var(--text);font-weight:600}
 <body style="padding-top:64px">
 <script src="navbar.js?v=20261230f" defer></script>
 
-<main>
+<main class="lp-midas">
 <header class="hero">
   <div class="wrap">
     <div>
@@ -320,6 +321,17 @@ td:first-child{color:var(--text);font-weight:600}
     </div>
   </div>
 </header>
+
+<nav class="lp-band" aria-label="The three labs, in order">
+  <div class="lp-in">
+    <p class="lp-title">Three free labs, one path</p>
+    <ol class="lp-steps">
+      <li><span class="lp-here" aria-current="page"><span class="lp-n" aria-hidden="true">1</span><span><b>Attack</b><small>Midas: break a store</small></span></span></li>
+      <li><a href="/aegis.html"><span class="lp-n" aria-hidden="true">2</span><span><b>Fix</b><small>Aegis: repair the code</small></span></a></li>
+      <li><a href="/pandora.html"><span class="lp-n" aria-hidden="true">3</span><span><b>Automate</b><small>Pandora: scan for flaws</small></span></a></li>
+    </ol>
+  </div>
+</nav>
 
 <div class="layout">
 <nav class="toc" aria-label="On this page">
@@ -1039,13 +1051,21 @@ done</div>
     </tbody>
   </table>
   <p>None of the fixes is complicated: one ownership check, one endpoint removed, one stronger secret, one line of code deleted. The hard part is remembering to add these checks in the first place.</p>
+  <div class="lp-next">
+    <h3>Next: fix it yourself</h3>
+    <p>You have seen what the flaws give away. In Aegis you get the code of another small store, find seven flaws in it, and change the code until each one is gone.</p>
+    <div class="lp-act">
+      <a class="lp-btn" href="/aegis.html">Go to step 2, Aegis</a>
+      <a class="lp-call" href="https://meet.sarathg.me/?type=scoping&amp;focus=1&amp;utm_source=sarathg.me&amp;utm_medium=referral&amp;utm_campaign=call-lab-path-midas" data-sg-placement="lab-path-call">Stuck? Book a free 15-minute call</a>
+    </div>
+  </div>
 </section>
 
 <nav class="sg-related" aria-label="Related pages">
   <h2>Keep going</h2>
   <ul>
     <li><a href="/sample-review/">A Midas finding, marked</a><span>How the order bug should be written up, and what a review says</span></li>
-    <li><a href="/pandora.html">SAST &amp; DAST lab (Pandora)</a><span>Scan, triage and fix code the way AppSec teams do</span></li>
+    <li><a href="/blog/api-returns-200-bug-fixed.html">The API returns 200. Is the bug fixed?</a><span>How to check a fix without trusting the status code</span></li>
     <li><a href="/offsec_medtech.html">Active Directory attack lab (MedTech)</a><span>SQL injection to domain admin across ten hosts</span></li>
     <li><a href="/blog/certified-not-capable.html">Certified but can't hack a live target?</a><span>Close the gap between the exam and the box</span></li>
   </ul>
